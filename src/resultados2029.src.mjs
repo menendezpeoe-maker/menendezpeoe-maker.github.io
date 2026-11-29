@@ -6,14 +6,14 @@
 // provs: { <id de provincia>: { escrutado, participacion, validos, cands: [[siglas, votos, escaños]] } }, con los mismos id que resultados2023.
 export const RES2029 = {
  "estado": "provisional",
- "hora": "2026-11-29T22:27",
+ "hora": "2026-11-29T23:18",
  "fuente": {
   "url": "https://resultados.29neleccionesgenerales.es/",
   "label": "Ministerio del Interior: resultados provisionales del 29N"
  },
  "total": {
-  "escrutado": 83.18,
-  "participacion": 79.56,
+  "escrutado": 96.81,
+  "participacion": 79.57,
   "escanos": 350
  },
  "parties": [
@@ -21,92 +21,92 @@ export const RES2029 = {
    "PP",
    "Partido Popular",
    133,
-   7385818,
-   32.3
+   8882104,
+   32.54
   ],
   [
    "PSOE",
    "Partido Socialista Obrero Español",
-   117,
-   6660853,
-   29.12
+   115,
+   7882594,
+   28.88
   ],
   [
    "VOX",
    "Vox",
-   51,
-   3633663,
-   15.89
+   52,
+   4383348,
+   16.06
   ],
   [
    "FA",
    "Frente Amplio",
    10,
-   1132821,
-   4.95
+   1390955,
+   5.09
   ],
   [
    "ERC",
    "Esquerra Republicana de Catalunya",
    11,
-   723619,
-   3.16
-  ],
-  [
-   "EH BILDU",
-   "Euskal Herria Bildu",
-   7,
-   485412,
-   2.12
+   826152,
+   3.02
   ],
   [
    "ADELANTE ANDALUCÍA",
    "Adelante Andalucía",
    4,
-   445432,
-   1.94
+   519877,
+   1.9
+  ],
+  [
+   "EH BILDU",
+   "Euskal Herria Bildu",
+   7,
+   511099,
+   1.87
   ],
   [
    "JxCat",
    "Junts per Catalunya",
    5,
-   368713,
-   1.61
+   418216,
+   1.53
   ],
   [
    "COMPROMIS-EUPV-PODEM-ERPV",
    "Compromís: Front Valencià",
    3,
-   340340,
-   1.48
+   387912,
+   1.42
+  ],
+  [
+   "BNG",
+   "Bloque Nacionalista Galego",
+   3,
+   276059,
+   1.01
   ],
   [
    "EAJ-PNV",
    "Euzko Alderdi Jeltzalea-Partido Nacionalista Vasco",
    3,
-   246219,
-   1.07
-  ],
-  [
-   "BNG",
-   "Bloque Nacionalista Galego",
-   2,
-   233774,
-   1.02
+   255844,
+   0.93
   ],
   [
    "UPN-PP",
    "Unión del Pueblo Navarro en coalición con el Partido Popular",
    2,
-   101085,
-   0.44
+   115118,
+   0.42
   ],
   [
    "CCa-1ºCAN",
    "Coalición Canaria-Municipalistas Primero Canarias",
    2,
-   36598,
-   0.16
+   102826,
+   0.37
   ]
  ],
  "provs": {}
