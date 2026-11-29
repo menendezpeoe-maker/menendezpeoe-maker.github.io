@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="26" fill="#111318"/><path d="M29 16h45l18 18v70H29z" fill="#FFFFFF"/><path d="M74 16v18h18" fill="#D2D5CC"/><rect x="34" y="55" width="53" height="23" rx="3" fill="#F6DD2F"/><rect x="37" y="86" width="36" height="5" rx="2.5" fill="#111318"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Mirada Política">
+  <rect width="32" height="32" rx="7" fill="#0f1115"/>
+  <circle cx="5" cy="19" r="2.1" fill="#ffffff"/><circle cx="6.47" cy="13.5" r="2.1" fill="#ffffff"/><circle cx="10.5" cy="9.47" r="2.1" fill="#ffffff"/><circle cx="16" cy="8" r="2.1" fill="#ffffff"/><circle cx="21.5" cy="9.47" r="2.1" fill="#ffffff"/><circle cx="25.53" cy="13.5" r="2.1" fill="#ffffff"/><circle cx="27" cy="19" r="2.1" fill="#ffffff"/>
+  <path d="M4.5 22.5 Q16 30.5 27.5 22.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="16" cy="19.5" r="5.2" fill="#F5D90A"/><circle cx="16" cy="19.5" r="2.1" fill="#0f1115"/></svg>

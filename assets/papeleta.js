@@ -6,7 +6,7 @@
 
 // ───────────────────────────── Configuración
 // Dirección pública que se comparte cuando la web no se está usando desde ella misma
-const PUBLIC_URL = "https://test29n.es/";
+const PUBLIC_URL = "https://miradapolitica.es/";
 // Aportaciones voluntarias: solo enlaces públicos de pago. Una opción vacía no se muestra.
 // Nunca van aquí datos bancarios, claves ni credenciales: el cobro y su confirmación ocurren en PayPal y Stripe.
 const DONATE = {
@@ -2285,7 +2285,7 @@ async function shareNative() {
   const file = new File([SH.blobs.story], "test-29n-resultado.png", { type: "image/png" });
   try {
     await navigator.share({ files: [file], text: SH.text, title: "Mi resultado del Test 29N" });
-    shareStatus("Listo. Si la app no incluye el texto, el enlace va en la imagen: test29n.es.", "ok");
+    shareStatus("Listo. Si la app no incluye el texto, el enlace va en la imagen: miradapolitica.es.", "ok");
   } catch (e) {
     if (e.name === "AbortError") shareStatus("Has cerrado el menú de compartir.");
     else shareStatus("Tu móvil no ha podido abrir el menú de compartir. Usa WhatsApp o «Descargar imagen PNG».", "warn");
@@ -2880,7 +2880,7 @@ function drawPartyPanel() {
         <p class="pp-k">${total} posturas</p>
         <div class="stack" role="img" aria-label="${nDoc} documentadas, ${info.est} estimadas y ${nUnk} sin postura conocida, de ${total}"><span class="sk-d" style="--w:${dpc}%"></span><span class="sk-e" style="--w:${epc}%"></span><span class="sk-u" style="--w:${upc}%"></span></div>
         <ul class="stack-l pp-leg"><li><i class="sk-d"></i><span><b>${nDoc}</b> documentadas${info.src === nDoc ? ", todas con fuente" : ` (${info.src} con fuente enlazada)`}</span></li><li><i class="sk-e"></i><span><b>${info.est}</b> estimadas</span></li><li><i class="sk-u"></i><span><b>${nUnk}</b> sin postura conocida</span></li></ul>
-        ${p.props && p.props.length ? `<details class="pp-props"><summary><b>Algunas de sus propuestas</b><span>${Math.min(4, p.props.length)} propuestas · ficha completa con fuentes</span></summary><ul>${p.props.slice(0, 4).map((x) => `<li>${esc(x.t)}</li>`).join("")}</ul><p class="pp-link"><a href="https://test29n.es/partidos/${pid}/" target="_blank" rel="noopener noreferrer">Ficha completa con todas las fuentes (se abre en test29n.es)</a></p></details>` : `<p class="pp-link"><a href="https://test29n.es/partidos/${pid}/" target="_blank" rel="noopener noreferrer">Ficha completa con todas las fuentes (se abre en test29n.es)</a></p>`}
+        ${p.props && p.props.length ? `<details class="pp-props"><summary><b>Algunas de sus propuestas</b><span>${Math.min(4, p.props.length)} propuestas · ficha completa con fuentes</span></summary><ul>${p.props.slice(0, 4).map((x) => `<li>${esc(x.t)}</li>`).join("")}</ul><p class="pp-link"><a href="https://miradapolitica.es/partidos/${pid}/" target="_blank" rel="noopener noreferrer">Ficha completa con todas las fuentes (se abre en miradapolitica.es)</a></p></details>` : `<p class="pp-link"><a href="https://miradapolitica.es/partidos/${pid}/" target="_blank" rel="noopener noreferrer">Ficha completa con todas las fuentes (se abre en miradapolitica.es)</a></p>`}
       </div>
       <section class="pp-card pp-sec" aria-labelledby="pp-dh"><h4 id="pp-dh">Su perfil en siete dimensiones</h4><ul class="dprof">${dimRows}</ul><p class="pp-key">Calculado con todas sus posturas del banco; las estimadas pesan menos. Es una lectura del test, no una etiqueta.</p></section>
     </div>
@@ -2992,7 +2992,7 @@ addEventListener("beforeprint", () => {
   PRINT_OPENED = $$(PRINT_SEL).map((d, i) => (d.open ? -1 : i)).filter((i) => i >= 0);
   $$(PRINT_SEL).forEach((d) => { d.open = true; });
   const h = $("#print-head") || Object.assign(document.createElement("p"), { id: "print-head", className: "print-only" });
-  h.textContent = `Test 29N · Resultado del ${new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })} · test29n.es`;
+  h.textContent = `Test 29N · Resultado del ${new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })} · miradapolitica.es`;
   $("#v-results").prepend(h);
 });
 addEventListener("afterprint", () => { const all = $$(PRINT_SEL); PRINT_OPENED.forEach((i) => { if (all[i]) all[i].open = false; }); PRINT_OPENED = []; PRINTING = false; });
