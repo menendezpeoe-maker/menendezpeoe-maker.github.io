@@ -6,14 +6,14 @@
 // provs: { <id de provincia>: { escrutado, participacion, validos, cands: [[siglas, votos, escaños]] } }, con los mismos id que resultados2023.
 export const RES2029 = {
  "estado": "provisional",
- "hora": "2026-11-29T23:18",
+ "hora": "2026-11-29T23:30",
  "fuente": {
   "url": "https://resultados.29neleccionesgenerales.es/",
   "label": "Ministerio del Interior: resultados provisionales del 29N"
  },
  "total": {
-  "escrutado": 96.81,
-  "participacion": 79.57,
+  "escrutado": 97.92,
+  "participacion": 79.56,
   "escanos": 350
  },
  "parties": [
@@ -21,92 +21,92 @@ export const RES2029 = {
    "PP",
    "Partido Popular",
    133,
-   8882104,
+   8999680,
    32.54
   ],
   [
    "PSOE",
    "Partido Socialista Obrero Español",
    115,
-   7882594,
-   28.88
+   7983459,
+   28.87
   ],
   [
    "VOX",
    "Vox",
    52,
-   4383348,
+   4443069,
    16.06
   ],
   [
    "FA",
    "Frente Amplio",
    10,
-   1390955,
+   1409068,
    5.09
   ],
   [
    "ERC",
    "Esquerra Republicana de Catalunya",
    11,
-   826152,
-   3.02
+   834916,
+   3.01
   ],
   [
    "ADELANTE ANDALUCÍA",
    "Adelante Andalucía",
    4,
-   519877,
+   526583,
    1.9
   ],
   [
    "EH BILDU",
    "Euskal Herria Bildu",
    7,
-   511099,
-   1.87
+   512547,
+   1.85
   ],
   [
    "JxCat",
    "Junts per Catalunya",
    5,
-   418216,
-   1.53
+   422820,
+   1.52
   ],
   [
    "COMPROMIS-EUPV-PODEM-ERPV",
    "Compromís: Front Valencià",
    3,
-   387912,
-   1.42
+   390820,
+   1.41
   ],
   [
    "BNG",
    "Bloque Nacionalista Galego",
    3,
-   276059,
+   280504,
    1.01
   ],
   [
    "EAJ-PNV",
    "Euzko Alderdi Jeltzalea-Partido Nacionalista Vasco",
    3,
-   255844,
-   0.93
+   256729,
+   0.92
   ],
   [
    "UPN-PP",
    "Unión del Pueblo Navarro en coalición con el Partido Popular",
    2,
-   115118,
+   116170,
    0.42
   ],
   [
    "CCa-1ºCAN",
    "Coalición Canaria-Municipalistas Primero Canarias",
    2,
-   102826,
-   0.37
+   109659,
+   0.39
   ]
  ],
  "provs": {}
