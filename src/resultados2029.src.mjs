@@ -6,100 +6,107 @@
 // provs: { <id de provincia>: { escrutado, participacion, validos, cands: [[siglas, votos, escaños]] } }, con los mismos id que resultados2023.
 export const RES2029 = {
  "estado": "provisional",
- "hora": "2026-11-29T21:09",
+ "hora": "2026-11-29T22:27",
  "fuente": {
   "url": "https://resultados.29neleccionesgenerales.es/",
   "label": "Ministerio del Interior: resultados provisionales del 29N"
  },
  "total": {
-  "escrutado": 13.14,
-  "participacion": 78.43,
-  "escanos": 334
+  "escrutado": 83.18,
+  "participacion": 79.56,
+  "escanos": 350
  },
  "parties": [
   [
-   "PSOE",
-   "Partido Socialista Obrero Español",
-   114,
-   731507,
-   30.63
-  ],
-  [
    "PP",
    "Partido Popular",
-   126,
-   713901,
-   29.89
+   133,
+   7385818,
+   32.3
+  ],
+  [
+   "PSOE",
+   "Partido Socialista Obrero Español",
+   117,
+   6660853,
+   29.12
   ],
   [
    "VOX",
    "Vox",
-   47,
-   325965,
-   13.65
-  ],
-  [
-   "EH BILDU",
-   "Euskal Herria Bildu",
-   8,
-   175060,
-   7.33
-  ],
-  [
-   "EAJ-PNV",
-   "Euzko Alderdi Jeltzalea-Partido Nacionalista Vasco",
-   3,
-   102178,
-   4.27
+   51,
+   3633663,
+   15.89
   ],
   [
    "FA",
    "Frente Amplio",
    10,
-   79891,
-   3.34
+   1132821,
+   4.95
   ],
   [
    "ERC",
    "Esquerra Republicana de Catalunya",
    11,
-   49232,
-   2.06
+   723619,
+   3.16
+  ],
+  [
+   "EH BILDU",
+   "Euskal Herria Bildu",
+   7,
+   485412,
+   2.12
   ],
   [
    "ADELANTE ANDALUCÍA",
    "Adelante Andalucía",
    4,
-   28700,
-   1.2
-  ],
-  [
-   "COMPROMIS-EUPV-PODEM-ERPV",
-   "Compromís: Front Valencià",
-   3,
-   26921,
-   1.12
+   445432,
+   1.94
   ],
   [
    "JxCat",
    "Junts per Catalunya",
    5,
-   26687,
-   1.11
+   368713,
+   1.61
+  ],
+  [
+   "COMPROMIS-EUPV-PODEM-ERPV",
+   "Compromís: Front Valencià",
+   3,
+   340340,
+   1.48
+  ],
+  [
+   "EAJ-PNV",
+   "Euzko Alderdi Jeltzalea-Partido Nacionalista Vasco",
+   3,
+   246219,
+   1.07
   ],
   [
    "BNG",
    "Bloque Nacionalista Galego",
    2,
-   26422,
-   1.1
+   233774,
+   1.02
   ],
   [
    "UPN-PP",
    "Unión del Pueblo Navarro en coalición con el Partido Popular",
-   1,
-   7834,
-   0.32
+   2,
+   101085,
+   0.44
+  ],
+  [
+   "CCa-1ºCAN",
+   "Coalición Canaria-Municipalistas Primero Canarias",
+   2,
+   36598,
+   0.16
   ]
  ],
  "provs": {}
