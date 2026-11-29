@@ -113,8 +113,9 @@ legend { padding: 0; }
 .site-head { border-bottom: 2px solid var(--ink); background: var(--paper); }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; flex-wrap: wrap; padding-block: 8px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; }
-.brand-mark { width: 34px; height: 34px; color: var(--ink); }
-.brand-word { font-family: var(--f-disp); font-stretch: 125%; font-weight: 900; font-size: 20px; letter-spacing: -.01em; }
+.brand-mark { width: 44px; height: 28px; color: var(--ink); flex: none; }
+.brand-word { font-family: var(--f-disp); font-stretch: 100%; font-weight: 800; font-size: 19px; letter-spacing: -.01em; white-space: nowrap; }
+.brand-word span { font-weight: 600; }
 .brand-ed { font-family: var(--f-disp); font-stretch: 100%; font-weight: 800; font-size: 13px; padding: 2px 7px 1px; border: 2px solid var(--ink); border-radius: var(--r1); }
 .head-nav { display: flex; gap: 2px; flex-wrap: wrap; }
 @media (max-width: 560px) { .head-nav { width: 100%; border-top: 1px solid var(--rule); padding-top: 6px; margin-inline: -6px; } .navlink .lg { display: none; } }
@@ -1327,3 +1328,12 @@ details.sp-area[open] { border-color: var(--ink); }
 .ex-steps li { counter-increment: ex; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; padding: 14px 16px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r2, 10px); font-size: 16px; line-height: 1.55; }
 .ex-steps li::before { content: counter(ex); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mark); color: var(--mark-ink, #111318); font-weight: 800; font-size: 14px; }
 .vota-card a, .otras a { color: var(--ink); text-decoration-thickness: 2px; text-decoration-color: var(--mark); text-underline-offset: 3px; }
+
+/* Resultados del 29N en la portada (desde el 29 nov por la noche) */
+.res29 { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; gap: 8px; }
+.res29 li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr) auto; grid-template-areas: "n b e" "n v v"; gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--sheet-2); }
+.r29-n { grid-area: n; display: grid; } .r29-n small { color: var(--ink-2, #434955); font-size: 12px; line-height: 1.25; }
+.r29-b { grid-area: b; height: 10px; border-radius: 5px; background: var(--rule); overflow: hidden; } .r29-b i { display: block; height: 100%; background: var(--ink); border-radius: 5px; }
+.r29-e { grid-area: e; white-space: nowrap; } .r29-e b { font-size: 20px; }
+.r29-v { grid-area: v; font-size: 13px; color: var(--ink-2, #434955); }
+@media (max-width: 560px) { .res29 li { grid-template-columns: 1fr auto; grid-template-areas: "n e" "b b" "v v"; } }

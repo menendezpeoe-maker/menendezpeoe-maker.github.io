@@ -7,11 +7,11 @@ import { readFileSync, readdirSync, statSync, cpSync, mkdtempSync, rmSync, exist
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { DOMINIO } from "../sitio.mjs";
+import { DOMINIO, DOMINIO_ANTERIOR } from "../sitio.mjs";
 
 const ROOT = new URL("../", import.meta.url).pathname;
 const VIEJOS = [...new Set([DOMINIO, "test29n.es"])];
-const RE = new RegExp(`(?:${VIEJOS.map((d) => d.replace(/\./g, "\\.")).join("|")})(?!@)`, "g");
+const RE = new RegExp(`(?<!antiguas de )(?:${VIEJOS.map((d) => d.replace(/\./g, "\\.")).join("|")})(?!@)`, "g"); // única mención permitida del dominio anterior: el aviso de /sobre/ (sale de DOMINIO_ANTERIOR)
 const TEXTO = /\.(html|js|mjs|css|json|xml|txt|webmanifest|md|svg)$/;
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); console.log(`${c ? "✓" : "✗"} ${m}`); };

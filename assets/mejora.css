@@ -477,8 +477,8 @@ html:has(body.in-quiz) { scroll-padding-top: 124px; }
 }
 @media (max-width: 560px) {
   .site-head .head-row { min-height: 0; padding-block: 2px 0; row-gap: 0; }
-  .brand-mark { width: 28px; height: 28px; }
-  .brand-word { font-size: 18px; }
+  .brand-mark { width: 36px; height: 23px; }
+  .brand-word { font-size: 17px; }
   .head-nav { border-top: 0; }
 }
 

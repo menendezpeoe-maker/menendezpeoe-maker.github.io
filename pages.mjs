@@ -7,13 +7,14 @@ import { SEATS, SEATS_SOURCE, SENATE, LOREG_URL } from "./src/escanos.src.mjs";
 import { RES2023 } from "./src/resultados2023.src.mjs";
 // Títulos: Google muestra entero hasta unos 60 caracteres. Si se pasan, se acortan por pasos (de menos a más) sin tocar el principio,
 // que es lo que se busca: primero el sufijo de marca (el sitio ya se identifica por el dominio), luego coletillas.
-const TT_STEPS = [[/ · Test 29N$/, ""], [/, tema a tema$/, ""], [/(cada partido) el 29N$/, "$1"], [/ para el 29N: /, " 29N: "], [/ 29N: ¿con qué partido coincides\?$/, ": ¿con qué partido coincides?"], [/: qué piensa cada partido$/, ": qué dice cada partido", true]];  // true: solo si así cabe
+const TT_STEPS = [[/ · Mirada Política$/, ""], [/, tema a tema$/, ""], [/(cada partido) el 29N$/, "$1"], [/ para el 29N: /, " 29N: "], [/ 29N: ¿con qué partido coincides\?$/, ": ¿con qué partido coincides?"], [/: qué piensa cada partido$/, ": qué dice cada partido", true]];  // true: solo si así cabe
 const tt = (s) => { for (const [re, to, onlyIfFits] of TT_STEPS) { if (s.length <= 60) break; const t = s.replace(re, to); if (!onlyIfFits || t.length <= 60) s = t; } return s; };
 import { GLOSARIO } from "./src/glosario.src.mjs";
 import { EXPLICADORES } from "./src/explicadores.src.mjs";
 import { TOPICS } from "./src/temas.src.mjs";
 import { PROGRAMAS } from "./src/programas.src.mjs";
 import { DEBATES } from "./src/debates.src.mjs";
+import { DOMINIO_ANTERIOR } from "./sitio.mjs";
 const METH = JSON.parse(readFileSync("src/metodologia.json", "utf8"));
 // Candidaturas proclamadas y cabezas de lista del BOE (qa/herramientas/boe-cabezas.mjs, 3 nov 2026)
 const CANDS = JSON.parse(readFileSync("src/candidaturas.json", "utf8"));
@@ -86,14 +87,14 @@ export function buildPages({ OUT, SITE, head, statsJs, arribaJs, owner }) {
   // Programa del 29N de cada candidatura (src/programas.src.mjs): enlace oficial o «aún no publicado»
   const PROG = PROGRAMAS.publicados, progChecked = fmtDate(PROGRAMAS.comprobado);
   const progReviewed = (pid) => PROG[pid] ? B.questions.filter((q) => q.src?.[pid]?.[0]?.split("#")[0] === PROG[pid].url).length : 0;
-  const progDD = (pid) => PROG[pid] ? `<a href="${esc(PROG[pid].url)}" target="_blank" rel="noopener noreferrer">${esc(PROG[pid].titulo)}</a> (${esc(fmtDate(PROG[pid].fecha))})` : `Aún no publicado (comprobado el ${esc(progChecked)}). <a href="/programas/">Estado de todos los programas</a>`;
+  const progDD = (pid) => PROG[pid] ? `<a href="${esc(PROG[pid].url)}" target="_blank" rel="noopener noreferrer">${esc(PROG[pid].titulo)}</a> (${esc(fmtDate(PROG[pid].fecha))})` : `Sin programa localizado (comprobado el ${esc(progChecked)}). <a href="/programas/">Estado de todos los programas</a>`;
   const header = `<a class="skip" href="#main">Saltar al contenido</a>
 <header class="site-head"><div class="wrap head-row">
-  <a class="brand" href="/" aria-label="Test 29N, ir al test" style="text-decoration:none;color:inherit"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 4h20l7 7v25H7z" style="fill:var(--sheet)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 4v7h7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="11" y="20" width="19" height="7" rx="1.5" style="fill:var(--mark)"/><path d="M12 31h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span class="brand-word">Test</span><span class="brand-ed">29N</span></a>
+  <a class="brand" href="/" aria-label="Mirada Política, ir al inicio" style="text-decoration:none;color:inherit"><svg class="brand-mark" viewBox="0 0 100 64" aria-hidden="true"><circle cx="27" cy="40" r="3.3" fill="currentColor"/><circle cx="28.75" cy="31.2" r="3.3" fill="currentColor"/><circle cx="33.74" cy="23.74" r="3.3" fill="currentColor"/><circle cx="41.2" cy="18.75" r="3.3" fill="currentColor"/><circle cx="50" cy="17" r="3.3" fill="currentColor"/><circle cx="58.8" cy="18.75" r="3.3" fill="currentColor"/><circle cx="66.26" cy="23.74" r="3.3" fill="currentColor"/><circle cx="71.25" cy="31.2" r="3.3" fill="currentColor"/><circle cx="73" cy="40" r="3.3" fill="currentColor"/><circle cx="18.5" cy="40" r="3.3" fill="currentColor"/><circle cx="19.78" cy="31.13" r="3.3" fill="currentColor"/><circle cx="23.5" cy="22.97" r="3.3" fill="currentColor"/><circle cx="29.37" cy="16.19" r="3.3" fill="currentColor"/><circle cx="36.91" cy="11.35" r="3.3" fill="currentColor"/><circle cx="45.52" cy="8.82" r="3.3" fill="currentColor"/><circle cx="54.48" cy="8.82" r="3.3" fill="currentColor"/><circle cx="63.09" cy="11.35" r="3.3" fill="currentColor"/><circle cx="70.63" cy="16.19" r="3.3" fill="currentColor"/><circle cx="76.5" cy="22.97" r="3.3" fill="currentColor"/><circle cx="80.22" cy="31.13" r="3.3" fill="currentColor"/><circle cx="81.5" cy="40" r="3.3" fill="currentColor"/><circle cx="10" cy="40" r="3.3" fill="currentColor"/><circle cx="11" cy="31.1" r="3.3" fill="currentColor"/><circle cx="13.96" cy="22.64" r="3.3" fill="currentColor"/><circle cx="18.73" cy="15.06" r="3.3" fill="currentColor"/><circle cx="25.06" cy="8.73" r="3.3" fill="currentColor"/><circle cx="32.64" cy="3.96" r="3.3" fill="currentColor"/><circle cx="41.1" cy="1" r="3.3" fill="currentColor"/><circle cx="50" cy="0" r="3.3" fill="currentColor"/><circle cx="58.9" cy="1" r="3.3" fill="currentColor"/><circle cx="67.36" cy="3.96" r="3.3" fill="currentColor"/><circle cx="74.94" cy="8.73" r="3.3" fill="currentColor"/><circle cx="81.27" cy="15.06" r="3.3" fill="currentColor"/><circle cx="86.04" cy="22.64" r="3.3" fill="currentColor"/><circle cx="89" cy="31.1" r="3.3" fill="currentColor"/><circle cx="90" cy="40" r="3.3" fill="currentColor"/> <path d="M6 44 Q50 70 94 44" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/> <circle cx="50" cy="42" r="12" fill="#F5D90A"/><circle cx="50" cy="42" r="5" fill="currentColor"/></svg><span class="brand-word">Mirada <span>Política</span></span></a>
   <nav class="head-nav sp-nav" aria-label="Secciones"><a class="navlink" href="/">Test</a><a class="navlink" href="/partidos/">Partidos</a><a class="navlink" href="/programas/">Programas</a><a class="navlink" href="/temas/">Temas</a><a class="navlink" href="/debates/">Debates</a><a class="navlink" href="/comparar/"><span class="lg">Comparar propuestas</span><span class="sm">Comparar</span></a><a class="navlink nav-circ" href="/provincias/">Mi circunscripción</a><a class="navlink nav-x" href="/metodologia/">Cómo funciona</a></nav>
 </div></header>`;
   const footer = `<footer class="site-foot"><div class="wrap foot-row">
-  <p><b>Test 29N</b> · Herramienta independiente y orientativa, sin vínculo con ningún partido. No es una recomendación de voto.</p>
+  <p><b>Mirada Política</b> · Información política independiente y Test 29N, sin vínculo con ningún partido. No es una recomendación de voto.</p>
   <p class="muted"><a href="/partidos/">Partidos</a> · <a href="/programas/">Programas</a> · <a href="/debates/">Debates</a> · <a href="/comparar/">Comparar</a> · <a href="/temas/">Temas</a> · <a href="/tests/">Tests por tema</a> · <a href="/preguntas/">Preguntas</a> · <a href="/votar/">Cómo votar</a> · <a href="/calendario/">Calendario</a> · <a href="/provincias/">Provincias</a> · <a href="/escanos/">Escaños</a> · <a href="/glosario/">Glosario</a> · <a href="/explicado/">Explicado en 1 minuto</a> · <a href="/metodologia/">Metodología</a> · <a href="/sobre/">Sobre el proyecto</a> · <a href="/prensa/">Prensa</a> · Datos actualizados el ${esc(updated)}</p>
 </div></footer>
 ${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
@@ -108,7 +109,7 @@ ${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
     const url = SITE + path.replace(/^\//, "");
     const crumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ name: "Test político 29N", url: SITE }, ...crumbs].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) };
     const extra = `<link rel="canonical" href="${url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Test 29N"><meta property="og:locale" content="es_ES">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Mirada Política"><meta property="og:locale" content="es_ES">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}og.png">
@@ -155,7 +156,7 @@ ${footer}
     const others = live.filter((x) => x !== pid).map((x) => `<a href="/partidos/${x}/">${esc(P[x].ab)}</a>`).join(" · ");
     page({
       path: `/partidos/${pid}/`,
-      title: tt(`${p.name}: programa y propuestas para el 29N, tema a tema · Test 29N`),
+      title: tt(`${p.name}: programa y propuestas para el 29N, tema a tema · Mirada Política`),
       desc: `Las posturas de ${p.name} en ${known.length} cuestiones del 29N (vivienda, impuestos, inmigración, sanidad…), con fuentes. Compara con las tuyas en el test.`,
       crumbs: [{ name: "Partidos", url: `${SITE}partidos/` }, { name: p.name, url: `${SITE}partidos/${pid}/` }],
       body: `<header class="sp-head"><div class="phead">${logo(pid)}<div style="display:grid;gap:4px;min-width:0"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">${esc(p.name)}: qué propone, tema a tema</h1></div></div>
@@ -223,7 +224,7 @@ ${S.items.map(row).join("")}
     const items = qs.map((q) => qBlock(q)).join("");
     page({
       path: `/temas/${slug(a.name)}/`,
-      title: tt(`${a.name}: qué piensa cada partido el 29N · Test 29N`),
+      title: tt(`${a.name}: qué piensa cada partido el 29N · Mirada Política`),
       desc: `${qs.length} cuestiones sobre ${a.name.toLowerCase()} con contexto neutral y la postura de cada candidatura el 29N, con fuentes cuando las hay.`,
       crumbs: [{ name: "Temas", url: `${SITE}temas/` }, { name: a.name, url: `${SITE}temas/${slug(a.name)}/` }],
       body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">${esc(a.name)}: qué piensa cada partido</h1>
@@ -246,7 +247,7 @@ ${cta("Descubre con qué candidatura coincides más")}
     const qLink = (x) => `<a href="/preguntas/${x.id.toLowerCase()}/">${esc(x.short)}</a>`;
     page({
       path: `/preguntas/${q.id.toLowerCase()}/`,
-      title: tt(`${q.short}: qué piensa cada partido · Test 29N`),
+      title: tt(`${q.short}: qué piensa cada partido · Mirada Política`),
       desc: `${q.short}: la postura de ${known.length} candidaturas el 29N, con contexto neutral${nSrc ? ` y ${nSrc} ${nSrc === 1 ? "fuente enlazada" : "fuentes enlazadas"}` : ""}. Compara con tu opinión.`,
       crumbs: [{ name: "Temas", url: `${SITE}temas/` }, { name: a.name, url: `${SITE}temas/${slug(a.name)}/` }, { name: q.short, url: `${SITE}preguntas/${q.id.toLowerCase()}/` }],
       body: `<header class="sp-head"><p class="label">${esc(a.letter)} · ${esc(a.name)} · Elecciones generales del 29N</p><h1 class="h1">${esc(q.short)}: qué piensa cada partido</h1>
@@ -260,7 +261,7 @@ ${cta("¿Y tú qué opinas? Responde el test")}
 
   page({
     path: "/preguntas/",
-    title: `Las ${B.questions.length} preguntas del test, partido a partido · Test 29N`,
+    title: `Las ${B.questions.length} preguntas del test, partido a partido · Mirada Política`,
     desc: `Todas las cuestiones del Test 29N para las elecciones generales del 29N, cada una con su contexto neutral y la postura de cada candidatura.`,
     crumbs: [{ name: "Preguntas", url: `${SITE}preguntas/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Qué piensa cada partido, pregunta a pregunta</h1>
@@ -288,7 +289,7 @@ ${B.areas.map((a) => `<section aria-labelledby="pa-${a.id}"><h2 class="h3" id="p
     const others = PAIRS.filter((x) => x[0] !== a || x[1] !== b).map(([x, y]) => `<a href="${pairPath(x, y)}">${esc(P[x].ab)} y ${esc(P[y].ab)}</a>`).join(" · ");
     page({
       path: pairPath(a, b),
-      title: tt(`${A.ab} y ${Bp.ab}: diferencias y coincidencias para el 29N · Test 29N`),
+      title: tt(`${A.ab} y ${Bp.ab}: diferencias y coincidencias para el 29N · Mirada Política`),
       desc: `Comparativa neutral de ${A.name} y ${Bp.name} en ${both.length} cuestiones del 29N: dónde coinciden, dónde chocan y su posición en siete dimensiones.`,
       crumbs: [{ name: "Comparar", url: `${SITE}comparar/` }, { name: `${A.ab} y ${Bp.ab}`, url: `${SITE}comparar/${a}-${b}/` }],
       body: `<header class="sp-head"><div class="phead"><span class="pair">${logo(a)}${logo(b)}</span><div style="display:grid;gap:4px;min-width:0"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">${esc(A.ab)} y ${esc(Bp.ab)}: en qué coinciden y en qué se diferencian</h1></div></div>
@@ -304,7 +305,7 @@ ${cta(`¿Estás más cerca de ${esc(A.ab)} o de ${esc(Bp.ab)}?`)}
   }
   page({
     path: "/comparar/",
-    title: "Comparar partidos del 29N, dos a dos · Test 29N",
+    title: "Comparar partidos del 29N, dos a dos · Mirada Política",
     desc: "En qué coinciden y en qué se diferencian las principales candidaturas de las elecciones generales del 29N, con los mismos datos y fuentes que el test.",
     crumbs: [{ name: "Comparar", url: `${SITE}comparar/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Comparar partidos, dos a dos</h1>
@@ -328,7 +329,7 @@ ${cta("Compárate tú con cualquier candidatura")}`
   const nSrcOpen = rowsOpen.filter((r) => r.fuente_url).length, nSrcInfOpen = rowsOpen.filter((r) => r.fuente_url && r.estimada).length, nEstOpen = rowsOpen.filter((r) => r.estimada).length;
   page({
     path: "/datos/",
-    title: "Datos abiertos: posturas de los partidos del 29N en CSV y JSON · Test 29N",
+    title: "Datos abiertos: posturas de los partidos del 29N en CSV y JSON · Mirada Política",
     desc: `Descarga gratis las ${rowsOpen.length} posturas de las candidaturas del Test 29N en CSV y JSON, con fuentes y licencia CC BY 4.0, para periodistas, docentes e investigadores.`,
     crumbs: [{ name: "Datos abiertos", url: `${SITE}datos/` }],
     body: `<header class="sp-head"><p class="label">Para periodistas, docentes e investigadores</p><h1 class="h1">Datos abiertos</h1>
@@ -384,7 +385,7 @@ el.addEventListener("click", (e) => {
 q();
 })();
 `);
-  writeFileSync(`${OUT}/insertar/index.html`, `${head("Mini test de 5 preguntas · Test 29N", "Mini test político de 5 preguntas del Test 29N para insertar en otras webs, sin cookies ni rastreo.", '<meta name="robots" content="noindex">\n', "/")}
+  writeFileSync(`${OUT}/insertar/index.html`, `${head("Mini test de 5 preguntas · Mirada Política", "Mini test político de 5 preguntas del Test 29N para insertar en otras webs, sin cookies ni rastreo.", '<meta name="robots" content="noindex">\n', "/")}
 <body class="mini-body">
 <main class="mini-wrap"><h1 class="mini-brand"><a href="${SITE}" target="_blank" rel="noopener"><b>Test</b> 29N</a> · Mini test político · Elecciones generales del 29N</h1>
 <div id="mini" aria-live="polite"><noscript><p>El mini test necesita JavaScript. <a href="${SITE}" target="_blank" rel="noopener">Haz el test completo en ${HOST}</a>.</p></noscript></div>
@@ -453,7 +454,7 @@ ${r23Css}${res23(pr)}
   }
   page({
     path: "/provincias/",
-    title: "Las 52 circunscripciones del 29N: escaños y candidaturas · Test 29N",
+    title: "Las 52 circunscripciones del 29N: escaños y candidaturas · Mirada Política",
     desc: "Cuántos diputados elige cada provincia en las elecciones generales del 29 de noviembre de 2026 y qué candidaturas se presentan en cada una.",
     crumbs: [{ name: "Provincias", url: `${SITE}provincias/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Las 52 circunscripciones</h1>
@@ -520,7 +521,7 @@ rows(prov().parties);
 `);
   page({
     path: "/escanos/",
-    title: "Simulador de elecciones 29N: escaños con la ley D'Hondt · Test 29N",
+    title: "Simulador de elecciones 29N: escaños con la ley D'Hondt · Mirada Política",
     desc: "Calcula cómo se reparten los diputados de cada provincia con la ley D'Hondt y la barrera del 3 %, con los votos que tú quieras. Sin encuestas ni estimaciones.",
     crumbs: [{ name: "Simulador de escaños", url: `${SITE}escanos/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Simulador de escaños</h1>
@@ -552,7 +553,7 @@ rows(prov().parties);
     const lc = t.label.toLowerCase();
     page({
       path: `/tests/${k}/`,
-      title: tt(`Test de ${lc} para el 29N: ¿con qué partido coincides? · Test 29N`),
+      title: tt(`Test de ${lc} para el 29N: ¿con qué partido coincides? · Mirada Política`),
       desc: `${qs.length} preguntas sobre ${lc} para comparar tus ideas con las candidaturas del 29N. Gratis, en 2 minutos y sin registro.`,
       crumbs: [{ name: "Tests por tema", url: `${SITE}tests/` }, { name: t.label, url: `${SITE}tests/${k}/` }],
       body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Test de ${esc(lc)}</h1>
@@ -567,7 +568,7 @@ ${cta("¿Prefieres el test completo?")}`
   }
   page({
     path: "/tests/",
-    title: "Tests políticos por tema: vivienda, inmigración, impuestos y más · Test 29N",
+    title: "Tests políticos por tema: vivienda, inmigración, impuestos y más · Mirada Política",
     desc: "Tests cortos de 6 o 7 preguntas sobre vivienda, inmigración, impuestos y economía, sanidad, energía o territorio para comparar tus ideas con las candidaturas del 29N.",
     crumbs: [{ name: "Tests por tema", url: `${SITE}tests/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Tests políticos por tema</h1>
@@ -579,7 +580,7 @@ ${cta("O responde el test completo")}`
   // ── Confianza (T8): sobre el proyecto y metodología
   // /correcciones/ ya no es pública (28 oct 2026): aviso sin indexar que lleva a /sobre/
   mkdirSync(`${OUT}/correcciones`, { recursive: true });
-  writeFileSync(`${OUT}/correcciones/index.html`, `${head("Página trasladada · Test 29N", "Esta página se ha trasladado a «Sobre el proyecto» del Test 29N.", `<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=/sobre/">\n`, "/")}<body><main class="wrap"><h1>Página trasladada</h1><p><a href="/sobre/">Ir a «Sobre el proyecto»</a></p></main></body></html>\n`);
+  writeFileSync(`${OUT}/correcciones/index.html`, `${head("Página trasladada · Mirada Política", "Esta página se ha trasladado a «Sobre el proyecto» del Test 29N.", `<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=/sobre/">\n`, "/")}<body><main class="wrap"><h1>Página trasladada</h1><p><a href="/sobre/">Ir a «Sobre el proyecto»</a></p></main></body></html>\n`);
   page({
     path: "/sobre/",
     title: "Sobre el Test 29N: quién lo hace, financiación y correcciones",
@@ -587,6 +588,7 @@ ${cta("O responde el test completo")}`
     crumbs: [{ name: "Sobre el proyecto", url: `${SITE}sobre/` }],
     body: `<header class="sp-head"><p class="label">Transparencia</p><h1 class="h1">Sobre el proyecto</h1>
   <p class="lede">El Test 29N es un test político gratuito para las elecciones generales del 29 de noviembre de 2026. Ayuda a comparar tus ideas con las de las candidaturas de tu provincia, tema a tema. No te dice a quién votar.</p></header>
+<section aria-labelledby="h-nombre"><h2 class="h2" id="h-nombre">Mirada Política</h2><p>Desde la noche electoral del 29 de noviembre de 2026, la web se llama <b>Mirada Política</b> y está en ${esc(HOST)}. Es la misma web, con los mismos datos, las mismas reglas de neutralidad y el Test 29N, que sigue disponible. Las direcciones antiguas de ${DOMINIO_ANTERIOR} llevan a la página equivalente.</p></section>
 <section aria-labelledby="h-quien"><h2 class="h2" id="h-quien">Quién lo hace</h2><p>Lo hace una persona a título particular que firma como <b>«Dery»</b>, sin vínculo con ningún partido, medio, empresa ni institución. «Dery» es un apodo. El proyecto lo ha desarrollado una sola persona, y cada fuente se comprueba antes de enlazarla.</p></section>
 <section aria-labelledby="h-porque"><h2 class="h2" id="h-porque">Por qué existe</h2><p>Porque es difícil saber qué propone cada partido en cada tema. El test reúne las posturas de las candidaturas, explica el contexto de cada pregunta de forma neutral y enlaza las fuentes para que cualquiera pueda comprobarlas.</p></section>
 <section aria-labelledby="h-dinero"><h2 class="h2" id="h-dinero">Cómo se financia</h2><p>Es gratuito y no tiene publicidad. No tiene financiación externa: lo ha pagado su autor con su propio dinero. Si quieres apoyarlo, aportar es opcional y no cambia ningún resultado. No recibe dinero de partidos ni de instituciones.</p></section>
@@ -619,7 +621,7 @@ ${cta("Haz el test")}`
   // ── Glosario electoral
   page({
     path: "/glosario/",
-    title: "Glosario electoral del 29N: términos explicados · Test 29N",
+    title: "Glosario electoral del 29N: términos explicados · Mirada Política",
     desc: "Qué es la ley D'Hondt, la barrera del 3 %, el voto en blanco, la jornada de reflexión o la investidura: explicados de forma sencilla y con su base legal.",
     crumbs: [{ name: "Glosario", url: `${SITE}glosario/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Glosario electoral</h1>
@@ -633,7 +635,7 @@ ${cta("Pon a prueba tus ideas")}`
   const exSrc = (src) => src.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`).join(" · ");
   page({
     path: "/explicado/",
-    title: "Explicado en 1 minuto: investidura, moción de censura, D'Hondt… · Test 29N",
+    title: "Explicado en 1 minuto: investidura, moción de censura, D'Hondt… · Mirada Política",
     desc: "Cómo funcionan la investidura, la moción de censura, la cuestión de confianza, la ley D'Hondt, las leyes, los decretos-ley y los presupuestos, paso a paso y con su artículo.",
     crumbs: [{ name: "Explicado en 1 minuto", url: `${SITE}explicado/` }],
     body: `<header class="sp-head"><p class="label">Política española, sin tecnicismos</p><h1 class="h1">Explicado en 1 minuto</h1>
@@ -646,7 +648,7 @@ ${cta("Pon a prueba tus ideas")}`
     const nx = EXPLICADORES[(i + 1) % EXPLICADORES.length];
     page({
       path: `/explicado/${id}/`,
-      title: /^Cómo/.test(t) ? `${t}, explicado en 1 minuto · Test 29N` : `${t}: cómo funciona, explicado en 1 minuto · Test 29N`,
+      title: /^Cómo/.test(t) ? `${t}, explicado en 1 minuto · Mirada Política` : `${t}: cómo funciona, explicado en 1 minuto · Mirada Política`,
       desc: `${sub}: ${steps[0]}`.slice(0, 158),
       crumbs: [{ name: "Explicado en 1 minuto", url: `${SITE}explicado/` }, { name: t, url: `${SITE}explicado/${id}/` }],
       ld: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: /^Cómo/.test(t) ? `¿${t}?` : `${t}: ¿cómo funciona?`, acceptedAnswer: { "@type": "Answer", text: steps.join(" ") } }] },
@@ -663,7 +665,7 @@ ${cta("Pon a prueba tus ideas")}`
   // ── Índices
   page({
     path: "/partidos/",
-    title: "Partidos y candidaturas del 29N: sus posturas, tema a tema · Test 29N",
+    title: "Partidos y candidaturas del 29N: sus posturas, tema a tema · Mirada Política",
     desc: `Qué proponen las ${live.length} candidaturas de las elecciones generales del 29 de noviembre de 2026 en vivienda, impuestos, inmigración, sanidad y otros temas, con fuentes.`,
     crumbs: [{ name: "Partidos", url: `${SITE}partidos/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Las candidaturas y sus posturas</h1>
@@ -768,7 +770,7 @@ ${dbPast.length ? `<ul class="db-list">${dbList(dbPast)}</ul>` : `<p>Aún no se 
 <li>«Grabación completa» solo cuando la cadena o el canal la publican entera; «programa emitido» es el programa tal como se emitió, sin afirmar que la entrevista no esté editada; «fragmento» es un extracto publicado por el medio, con su crónica.</li>
 <li>El contexto resume de qué se habló según la fuente. No valoramos los debates ni decimos quién gana, y lo que se dice en una entrevista no cambia por sí solo las posturas del test: estas salen de programas, votaciones y declaraciones con fuente (<a href="/metodologia/">metodología</a>).</li>
 <li>Los enlaces llevan a la web de cada medio; no incrustamos vídeos para que la página cargue rápido y no comparta datos con terceros.</li><li>Revisamos esta página a diario hasta el 27 de noviembre. El 28 (jornada de reflexión) y el 29 no se actualiza; lo de esos días se añadirá el 30.</li></ul></section>
-${cta("Prepara el debate: compara tus ideas con las candidaturas")}
+${cta("Compara tus ideas con las candidaturas")}
 <script src="/debates/debates.js" defer></script>`
   });
 
@@ -786,7 +788,7 @@ ${cta("Prepara el debate: compara tus ideas con las candidaturas")}
   const progRow = (pid) => { const p = P[pid], pub = PROG[pid], noList = PROGRAMAS.sinLista.includes(pid);
     return `<li data-q="${esc(pgKeys(pid))}" data-p="${pgProvs(pid)}" data-pub="${pub ? 1 : 0}"><a class="pg-party" href="/partidos/${pid}/">${logo(pid)}<span><b>${esc(p.name)}</b><span class="small muted">${esc(p.ab !== p.name ? `${p.ab} · ` : "")}${esc(scopeText(p))}</span></span></a><div class="pg-st">${pub
       ? `<span class="pg-tag ok">Publicado</span><span class="small">${esc(pub.titulo)}, ${esc(fmtDate(pub.fecha))}.</span>${progStages(pid)}${progBtns(pid, pub)}`
-      : `<span class="pg-tag">Aún no publicado</span>${noList ? `<span class="small">No figura en la proclamación de candidaturas al Congreso (<a href="${esc(PROGRAMAS.boe.url)}" target="_blank" rel="noopener noreferrer">${esc(PROGRAMAS.boe.label)}</a>).</span>` : `<span class="small"><a href="/partidos/${pid}/#h-pos">Ver sus posturas actuales</a></span>`}`}</div></li>`; };
+      : `<span class="pg-tag">Sin programa localizado</span>${noList ? `<span class="small">No figura en la proclamación de candidaturas al Congreso (<a href="${esc(PROGRAMAS.boe.url)}" target="_blank" rel="noopener noreferrer">${esc(PROGRAMAS.boe.label)}</a>).</span>` : `<span class="small"><a href="/partidos/${pid}/#h-pos">Ver sus posturas actuales</a></span>`}`}</div></li>`; };
   const pgKey = (pid) => { const d = PROG[pid].alta || PROG[pid].fecha; return d.length === 7 ? `${d}-00` : d; };
   const latest = live.filter((pid) => PROG[pid]).sort((a, b) => pgKey(b).localeCompare(pgKey(a)) || live.indexOf(a) - live.indexOf(b)).slice(0, 4);
   mkdirSync(`${OUT}/programas`, { recursive: true });
@@ -812,7 +814,7 @@ ${cta("Prepara el debate: compara tus ideas con las candidaturas")}
 `);
   page({
     path: "/programas/",
-    title: "Programas electorales del 29N: cuáles se han publicado · Test 29N",
+    title: "Programas electorales del 29N: cuáles se han publicado · Mirada Política",
     desc: `Estado del programa electoral de cada candidatura del 29N: ${nPub ? `${nPub} publicados` : "ninguno publicado aún"}, con el enlace oficial y las posturas revisadas con él. Comprobado el ${progChecked}.`,
     crumbs: [{ name: "Programas electorales", url: `${SITE}programas/` }],
     ld: { "@context": "https://schema.org", "@type": "ItemList", name: "Programas electorales del 29N", itemListElement: live.map((pid, i) => ({ "@type": "ListItem", position: i + 1, name: `Programa electoral de ${P[pid].name}`, url: PROG[pid]?.url || `${SITE}partidos/${pid}/` })) },
@@ -833,7 +835,7 @@ ${cta("Compara tus ideas con las de cada candidatura")}
   });
   page({
     path: "/temas/",
-    title: "Los grandes temas de las elecciones del 29N, partido a partido · Test 29N",
+    title: "Los grandes temas de las elecciones del 29N, partido a partido · Mirada Política",
     desc: `Vivienda, impuestos, inmigración, sanidad, modelo territorial y más: ${B.questions.length} cuestiones con contexto neutral y la postura de cada partido para el 29N.`,
     crumbs: [{ name: "Temas", url: `${SITE}temas/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Los temas del 29N, partido a partido</h1>
@@ -848,11 +850,12 @@ ${cta("Responde tú y compara")}
   const officialNote = `<p class="small muted">Información de fuentes oficiales, revisada el ${esc(reviewed)}. Ante cualquier duda, prevalece lo que digan la Junta Electoral Central y el Ministerio del Interior. Esta información no sustituye a sus comunicaciones.</p>`;
   page({
     path: "/votar/",
-    title: "Cómo votar el 29N: documentos, dónde votar y voto por correo · Test 29N",
+    title: "Cómo votar el 29N: documentos, dónde votar y voto por correo · Mirada Política",
     desc: "Guía práctica para votar el 29N: quién puede votar, qué llevar, dónde te toca, voto por correo, desde el extranjero y accesible. Con enlaces oficiales.",
     crumbs: [{ name: "Cómo votar", url: `${SITE}votar/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Cómo votar el 29N</h1>
   <p class="lede">Lo esencial para votar, explicado de forma sencilla y con el enlace a la fuente oficial de cada dato. Las fechas completas están en el <a href="/calendario/">calendario electoral</a>.</p></header>
+<p class="note-box" role="note"><b>Las elecciones del 29 de noviembre ya se han celebrado.</b> Esta guía queda como referencia de cómo se votó. Los resultados están en la <a href="/">portada</a> y el calendario de lo que viene, en el <a href="/calendario/">calendario electoral</a>.</p>
 ${officialNote}
 <nav class="sp-toc small" aria-label="En esta página">${VOTAR.secciones.map((x) => `<a href="#${x.id}">${esc(x.titulo)}</a>`).join(" · ")}</nav>
 ${VOTAR.secciones.map((x) => `<section id="${x.id}" aria-labelledby="h-${x.id}"><h2 class="h2" id="h-${x.id}">${esc(x.titulo)}</h2>${x.pasos.map((t) => `<p>${esc(t)}</p>`).join("")}${x.fuentes.length ? `<p class="small muted">Fuente oficial: ${x.fuentes.map(srcA).join(" · ")}</p>` : ""}</section>`).join("")}
@@ -860,15 +863,15 @@ ${cta("¿Aún no sabes con quién coincides?")}`
   });
   page({
     path: "/calendario/",
-    title: "Calendario electoral del 29N: fechas oficiales · Test 29N",
+    title: "Calendario electoral del 29N: fechas oficiales · Mirada Política",
     desc: "Fechas oficiales del 29N: voto por correo, candidaturas, campaña, jornada de reflexión, votación y constitución de las Cortes, con su fuente.",
     crumbs: [{ name: "Calendario electoral", url: `${SITE}calendario/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Calendario electoral del 29N</h1>
-  <p class="lede">Las fechas del proceso, tal y como las fijan el real decreto de convocatoria y la normativa electoral. Cada una enlaza a su fuente oficial.</p></header>
+  <p class="lede">Las fechas del proceso, tal y como las fijan el real decreto de convocatoria y la normativa electoral. Cada una enlaza a su fuente oficial. Las que ya han pasado salen en gris; lo que viene ahora es el escrutinio general (4 a 7 de diciembre) y la constitución de las Cortes (23 de diciembre).</p></header>
 ${officialNote}
-<ol class="cal">${VOTAR.calendario.map((c) => `<li${c.fecha < VOTAR.revisado ? ' class="past"' : ""}><time datetime="${esc(c.fecha)}">${esc(c.cuando)}</time><div><b>${esc(c.hito)}</b>${c.nota ? `<span class="small">${esc(c.nota)}</span>` : ""}<span class="small muted">Fuente: ${srcA(c.fuente)}${c.fuente2 ? ` · ${srcA(c.fuente2)}` : ""}</span></div></li>`).join("")}</ol>
+<ol class="cal">${VOTAR.calendario.map((c) => `<li${c.fecha <= "2026-11-29" ? ' class="past"' : ""}><time datetime="${esc(c.fecha)}">${esc(c.cuando)}</time><div><b>${esc(c.hito)}</b>${c.nota ? `<span class="small">${esc(c.nota)}</span>` : ""}<span class="small muted">Fuente: ${srcA(c.fuente)}${c.fuente2 ? ` · ${srcA(c.fuente2)}` : ""}</span></div></li>`).join("")}</ol>
 <p class="small muted">Más detalles prácticos en <a href="/votar/">Cómo votar el 29N</a>. Fechas de los debates de la campaña en <a href="/debates/">Debates electorales del 29N</a>.</p>
-${cta("Prepara tu voto: compara tus ideas con las candidaturas")}`
+${cta("Compara tus ideas con las candidaturas")}`
   });
 
   // ── Prensa y difusión
@@ -877,7 +880,7 @@ ${cta("Prepara tu voto: compara tus ideas con las candidaturas")}`
   const embedText = `<a href="${SITE}">Test 29N</a>: test político gratuito para las elecciones generales del 29N. Compara tus respuestas con las candidaturas de tu provincia, tema a tema.`;
   page({
     path: "/prensa/",
-    title: "Prensa y difusión · Test 29N",
+    title: "Prensa y difusión · Mirada Política",
     desc: "Información sobre el Test 29N para medios, creadores y docentes: qué es, cómo funciona, imágenes y un botón para enlazarlo desde tu web.",
     crumbs: [{ name: "Prensa", url: `${SITE}prensa/` }],
     body: `<header class="sp-head"><p class="label">Para medios, creadores y docentes</p><h1 class="h1">Prensa y difusión</h1>

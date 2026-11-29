@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSyn
 import { createHash } from "node:crypto";
 import { buildPages } from "./pages.mjs";
 import { PROGRAMAS } from "./src/programas.src.mjs";
+import { RES2029 } from "./src/resultados2029.src.mjs";
 import { SITE, HOST } from "./sitio.mjs";
 const fmtDateEs = (iso) => { const M = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]; const [y, m, d] = String(iso).split("-").map(Number); return `${d} de ${M[m - 1]} de ${y}`; };
 
@@ -71,7 +72,8 @@ const page = readFileSync("papeleta-29n.html", "utf8");
 const body = page.slice(page.indexOf('<a class="skip"'))
   .replace('<script src="assets/papeleta.js" defer></script>', "")
   .replace('<script src="assets/mejora.js" defer></script>', "")
-  .replace("<!--PROG_STATS-->", (() => { const PD = JSON.parse(readFileSync("data/partidos.json", "utf8")); const live = PD.order.filter((pid) => !PD.parties.find((x) => x.id === pid)?.out); const n = live.filter((pid) => PROGRAMAS.publicados[pid]).length; const f = String(PROGRAMAS.comprobado).split("-").map(Number); const fecha = `${f[2]} de ${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][f[1] - 1]}`; return `<b>${n} de ${live.length}</b> candidaturas lo han publicado ya. Posturas revisadas con los programas del 29N publicados hasta el ${fecha}.`; })())
+  .replace("    <!--RES29-->", res29Block())
+  .replace("<!--PROG_STATS-->", (() => { const PD = JSON.parse(readFileSync("data/partidos.json", "utf8")); const live = PD.order.filter((pid) => !PD.parties.find((x) => x.id === pid)?.out); const n = live.filter((pid) => PROGRAMAS.publicados[pid]).length; const f = String(PROGRAMAS.comprobado).split("-").map(Number); const fecha = `${f[2]} de ${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][f[1] - 1]}`; return `<b>${n} de ${live.length}</b> candidaturas publicaron su programa. Posturas revisadas con los programas del 29N publicados hasta el ${fecha}.`; })())
   .replace(/<span id="foot-version">[^<]*<\/span>/, `<span id="foot-version">Preguntas y posturas actualizadas el ${fmtDateEs(JSON.parse(readFileSync("data/preguntas.json", "utf8")).updated)}</span>`)
   .replace('</p>\n  </div>\n</footer>', '</p>\n    <details class="foot-more"><summary>Más información</summary><nav aria-label="Más información"><a href="programas/">Programas</a><a href="debates/">Debates</a><a href="calendario/">Calendario</a><a href="provincias/">Provincias</a><a href="glosario/">Glosario</a><a href="sobre/">Sobre el proyecto</a><a href="prensa/">Prensa</a></nav></details>\n  </div>\n</footer>')
   .trim();
@@ -106,7 +108,7 @@ ${extra}<link rel="preload" href="${B}assets/fonts/${FONT_MAIN}" as="font" type=
 </head>`;
 const social = `<link rel="canonical" href="${SITE}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Test 29N">
+<meta property="og:site_name" content="Mirada Política">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="${SITE}">
 <meta property="og:title" content="${TITLE}">
@@ -146,7 +148,7 @@ const NET_JS = `(function(){var c=navigator.connection;if(c&&(c.saveData||/^(slo
 // en móvil 4G simulado la portada aparece hacia 1 s en lugar de 2,5 s (LCP), con el mismo resultado sin saltos.
 const NET_HASH = createHash("sha256").update(NET_JS).digest("base64");
 const FONTS_LINK = `<link rel="stylesheet" href="${FONTS_HREF}">`;
-const siteLd = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Test 29N", alternateName: ["Test político 29N", "Test electoral 29N"], url: SITE, inLanguage: "es" })}</script>`;
+const siteLd = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Mirada Política", alternateName: ["Test 29N", "Test político 29N", "Test electoral 29N"], url: SITE, inLanguage: "es" })}</script>`;
 let headIndex = head(TITLE, DESC, social + faqLd + siteLd).replace(/<link rel="preload" href="[^"]*assets\/fonts\/[^"]*" as="font"[^>]*>\n?/, "");
 if (!headIndex.includes(FONTS_LINK) || !headIndex.includes("script-src 'self'")) throw new Error("No encuentro el enlace de las tipografías o la CSP de la portada");
 headIndex = headIndex.replace(FONTS_LINK, `<script>${NET_JS}</script><noscript>${FONTS_LINK}</noscript>`).replace("script-src 'self'", `script-src 'self' 'sha256-${NET_HASH}'`);
@@ -162,7 +164,7 @@ ${body}
 `);
 
 // Página 404 con la misma identidad
-writeFileSync(`${OUT}/404.html`, `${head("Página no encontrada · Test 29N", "La página que buscas no existe. Vuelve al test político Test 29N.", '<meta name="robots" content="noindex">\n', SITE)}
+writeFileSync(`${OUT}/404.html`, `${head("Página no encontrada · Mirada Política", "La página que buscas no existe. Vuelve al test político Test 29N.", '<meta name="robots" content="noindex">\n', SITE)}
 <body>
 <header class="site-head"><div class="wrap head-row"><a class="brand" href="${SITE}" style="text-decoration:none;color:inherit"><span class="brand-word">Test</span><span class="brand-ed">29N</span></a></div></header>
 <main class="wrap narrow state-msg" id="main">
@@ -175,7 +177,7 @@ writeFileSync(`${OUT}/404.html`, `${head("Página no encontrada · Test 29N", "L
 </html>
 `);
 
-writeFileSync(`${OUT}/site.webmanifest`, JSON.stringify({ name: "Test 29N", short_name: "Test 29N", lang: "es", start_url: SITE, scope: SITE, display: "standalone", background_color: "#F2F3EE", theme_color: "#111318", icons: [{ src: `${SITE}icon-512.png`, sizes: "512x512", type: "image/png" }, { src: `${SITE}apple-touch-icon.png`, sizes: "180x180", type: "image/png" }] }, null, 1));
+writeFileSync(`${OUT}/site.webmanifest`, JSON.stringify({ name: "Mirada Política · Test 29N", short_name: "Mirada Política", lang: "es", start_url: SITE, scope: SITE, display: "standalone", background_color: "#F2F3EE", theme_color: "#111318", icons: [{ src: `${SITE}icon-512.png`, sizes: "512x512", type: "image/png" }, { src: `${SITE}apple-touch-icon.png`, sizes: "180x180", type: "image/png" }] }, null, 1));
 // llms.txt: resumen para asistentes de IA que citan la web (qué es, cómo se calcula y dónde están los datos con fuentes)
 writeFileSync(`${OUT}/llms.txt`, `# Test 29N
 
@@ -223,3 +225,36 @@ writeFileSync(`${OUT}/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 if (!HOST.endsWith(".github.io")) writeFileSync(`${OUT}/CNAME`, `${HOST}\n`);
 writeFileSync(`${OUT}/README.md`, `# Test 29N\n\nTest político sobre los debates reales de España para las elecciones generales del 29 de noviembre de 2026.\n\n- Web pública: ${SITE}\n- Todo se calcula en el navegador: sin servidor, sin base de datos, sin registro y sin cookies. Las respuestas se guardan solo en el almacenamiento local del navegador de cada persona.\n- Preguntas y posturas de los partidos: \`data/preguntas.json\` y \`data/partidos.json\`.\n- Herramienta independiente y orientativa; no es una recomendación de voto.\n`);
 console.log(`dist/ generado para ${SITE} (css ${v.css}, js ${v.js})`);
+
+// Portada después del 29N: resultados (provisionales de Interior o definitivos del BOE) y «Qué viene ahora». Sin colores de partido, ordenado por escaños.
+function res29Block() {
+  const R = RES2029, n0 = (x) => Number(x).toLocaleString("es-ES"), p1 = (x) => Number(x).toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+  const src = `<a href="${R.fuente.url}" target="_blank" rel="noopener noreferrer">${R.fuente.label}</a>`;
+  const hora = R.hora ? (() => { const [d, t] = R.hora.split("T"), [y, m, dd] = d.split("-").map(Number); return `${dd} de ${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m - 1]}, ${t} h`; })() : "";
+  const ahora = `<ul class="vota-list">
+          <li><b>4 – 7 de diciembre</b><span>Escrutinio general en las juntas electorales provinciales: los resultados pasan a ser oficiales.</span></li>
+          <li><b>23 de diciembre</b><span>Se constituyen el Congreso y el Senado a las 10:00 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742" target="_blank" rel="noopener noreferrer">Real Decreto 806/2026</a>).</span></li>
+          <li><b>Después</b><span>El rey propone un candidato y el Congreso vota la investidura. <a href="explicado/investidura/">Cómo funciona la investidura</a>.</span></li>
+          <li><b>El test sigue abierto</b><span>Las posturas de cada candidatura no cambian con el resultado. <a href="#setup">Hacer el test</a>.</span></li>
+        </ul>`;
+  let res = "";
+  if (R.estado !== "sin" && R.parties.length) {
+    const T = R.total, ps = R.parties.filter((x) => x[2] > 0).sort((a, b) => b[2] - a[2] || b[3] - a[3]);
+    res = `<p class="small muted">${R.estado === "provisional" ? `Datos provisionales con el ${p1(T.escrutado)} % escrutado${hora ? ` (dato del ${hora})` : ""}. No son oficiales hasta el escrutinio general.` : "Resultados oficiales del escrutinio general."} Participación: ${p1(T.participacion)} %. Fuente: ${src}.</p>
+        <ol class="res29">${ps.map(([s, nom, e, v, pct]) => `<li><span class="r29-n"><b>${s}</b><small>${nom}</small></span><span class="r29-b" aria-hidden="true"><i style="width:${(e / 350 * 100 * 2.2).toFixed(1)}%"></i></span><span class="r29-e"><b>${e}</b> escaños</span><span class="r29-v">${n0(v)} votos · ${p1(pct)} %</span></li>`).join("")}</ol>
+        <p class="small muted">Mayoría absoluta: 176 escaños. Solo candidaturas con escaño; el resto, en la web de Interior.</p>`;
+  }
+  return `    <section class="wrap band vota-band" id="res29" aria-labelledby="res29-h">
+      <div class="vota-card">
+        <div class="vota-head">
+          <p class="vota-date"><b>29</b><span>nov</span></p>
+          <div><h2 id="res29-h" class="h2">${res ? "Resultados del 29N" : "Las elecciones del 29N ya se han celebrado"}</h2>
+          <p class="small muted">${res ? "Escaños en el Congreso de los Diputados, ordenados de más a menos." : `Los resultados, en cuanto se publiquen: ${src}.`}</p></div>
+        </div>
+        ${res}
+        <h3 class="h3" style="margin:18px 0 10px">Qué viene ahora</h3>
+        ${ahora}
+      </div>
+    </section>
+`;
+}

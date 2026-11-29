@@ -26,7 +26,7 @@ for (const [w, h] of [[360, 780], [390, 844], [1280, 900]]) {
   await page.goto(BASE); await page.waitForSelector("#start-btn:not([disabled])");
   const a = await navOf(page);
   ok(want.every((t) => a.some((x) => x.t === t)) && a.every((x) => x.h >= 34 && x.r <= w), `portada: menú con ${a.map((x) => x.t).join(" · ")}`);
-  const homeCount = (await (await page.request.get(SP)).text()).match(/<b>(\d+) de (\d+)<\/b> candidaturas lo han publicado/)?.slice(1, 3).join("/");  // portada publicada (dist o web real)
+  const homeCount = (await (await page.request.get(SP)).text()).match(/<b>(\d+) de (\d+)<\/b> candidaturas (?:lo han publicado|publicaron)/)?.slice(1, 3).join("/");  // portada publicada (dist o web real)
   const sb = await page.locator("#start-alt").boundingBox();
   if (w < 500) ok(sb && sb.y + sb.height <= h, `portada: «Elegir otra versión» sigue en la primera pantalla (${Math.round(sb.y + sb.height)} px)`);
   ok(!(await overflow(page)), "portada sin desplazamiento horizontal");
