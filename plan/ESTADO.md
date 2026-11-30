@@ -1,5 +1,11 @@
 # Estado del plan (lo más reciente arriba)
 
+## 30 nov 2026 (16:40) · Resultados del 29N al 99,99 % por provincias y «Mayorías posibles» (PUBLICADO)
+- Datos: web de resultados de Interior (cierre del recuento provisional, 30 nov 03:12; 99,99 % escrutado; participación 79,52 %), leídos desde el navegador del titular; las 52 provincias suman 350 escaños. Contrastado con la tabla de The Objective (mismas cifras). `src/resultados2029.src.mjs`.
+- Portada: bloque «Mayorías posibles (solo aritmética)» bajo los resultados (sumas de escaños, sin pactos ni previsiones; regla de investidura, CE art. 99). Fichas de provincia: resultados del 29N por provincia.
+- Bing Webmaster Tools: miradapolitica.es verificado (BingSiteAuth.xml generado por publish.mjs) y sitemap enviado. GitHub Pages: «Enforce HTTPS» activado. Search Console: sitemap correcto (246). IndexNow 200 (246 URL). Buzón correcciones@miradapolitica.es creado en IONOS como reenvío al correo público del proyecto.
+- Secciones tocadas: portada, 52 fichas de provincia, sitemap/lastmod.
+
 ## 30 nov 2026 (revisión diaria, última) · /debates/: Zaragoza de Aragón TV emitido
 - Aplicada la cola de plan/DEBATES.md: debate de los cabezas de lista por Zaragoza (Aragón TV y Aragón Radio, 25 nov, 22:50) pasa a «emitido» con participantes, `partidos`, contexto y vídeo completo de Aragón Play (1 h 14 min), fuente CARTV del 24 nov. `revisado` 30 nov.
 - Sin cambios (bloqueos de la nube): Canarias (YouTube 429), Galicia (TVG, Radio Galega), SER. Anotado en la cola; la rutina diaria termina hoy y la cola queda cerrada.
