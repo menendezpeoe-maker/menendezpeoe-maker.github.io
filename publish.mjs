@@ -226,6 +226,17 @@ if (!HOST.endsWith(".github.io")) writeFileSync(`${OUT}/CNAME`, `${HOST}\n`);
 writeFileSync(`${OUT}/README.md`, `# Test 29N\n\nTest político sobre los debates reales de España para las elecciones generales del 29 de noviembre de 2026.\n\n- Web pública: ${SITE}\n- Todo se calcula en el navegador: sin servidor, sin base de datos, sin registro y sin cookies. Las respuestas se guardan solo en el almacenamiento local del navegador de cada persona.\n- Preguntas y posturas de los partidos: \`data/preguntas.json\` y \`data/partidos.json\`.\n- Herramienta independiente y orientativa; no es una recomendación de voto.\n`);
 console.log(`dist/ generado para ${SITE} (css ${v.css}, js ${v.js})`);
 
+// «Mayorías posibles»: solo aritmética con los escaños publicados (sin pactos, encuestas ni preferencias).
+function mayorias(ps) {
+  const E = Object.fromEntries(ps.map((x) => [x[0], x[2]])), sum = (ks) => ks.reduce((a, k) => a + (E[k] || 0), 0);
+  if (!E.PP || !E.PSOE) return "";
+  const resto = ps.map((x) => x[0]).filter((k) => !["PP", "PSOE", "VOX", "UPN-PP"].includes(k));
+  const filas = [["PP + PSOE", sum(["PP", "PSOE"])], ["PP + VOX", sum(["PP", "VOX"])], ["PP + VOX + UPN-PP", sum(["PP", "VOX", "UPN-PP"])], [`PSOE + ${resto.join(" + ")}`, sum(["PSOE", ...resto])]].filter((f) => f[1]);
+  return `<h3 class="h3" style="margin:18px 0 10px">Mayorías posibles (solo aritmética)</h3>
+        <ul class="vota-list">${filas.map(([n, e]) => `<li><b>${e} escaños</b><span>${n}: ${e >= 176 ? `${e - 176} por encima de la mayoría absoluta` : `le faltan ${176 - e} para la mayoría absoluta`}.</span></li>`).join("")}</ul>
+        <p class="small muted">Son sumas de escaños, no pactos ni previsiones. En la investidura, la primera votación exige mayoría absoluta (176); si no se alcanza, en la segunda basta con más síes que noes, así que las abstenciones también cuentan (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a99" target="_blank" rel="noopener noreferrer">art. 99 de la Constitución</a>). <a href="explicado/investidura/">Cómo funciona la investidura</a>.</p>`;
+}
+
 // Portada después del 29N: resultados (provisionales de Interior o definitivos del BOE) y «Qué viene ahora». Sin colores de partido, ordenado por escaños.
 function res29Block() {
   const R = RES2029, n0 = (x) => Number(x).toLocaleString("es-ES"), p1 = (x) => Number(x).toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
@@ -242,7 +253,8 @@ function res29Block() {
     const T = R.total, ps = R.parties.filter((x) => x[2] > 0).sort((a, b) => b[2] - a[2] || b[3] - a[3]);
     res = `<p class="small muted">${R.estado === "provisional" ? `Datos provisionales con el ${p1(T.escrutado)} % escrutado${hora ? ` (dato del ${hora})` : ""}. No son oficiales hasta el escrutinio general.` : "Resultados oficiales del escrutinio general."} Participación: ${p1(T.participacion)} %. Fuente: ${src}.</p>
         <ol class="res29">${ps.map(([s, nom, e, v, pct]) => `<li><span class="r29-n"><b>${s}</b><small>${nom}</small></span><span class="r29-b" aria-hidden="true"><i style="width:${(e / 350 * 100 * 2.2).toFixed(1)}%"></i></span><span class="r29-e"><b>${e}</b> escaños</span><span class="r29-v">${n0(v)} votos · ${p1(pct)} %</span></li>`).join("")}</ol>
-        <p class="small muted">Mayoría absoluta: 176 escaños. Solo candidaturas con escaño; el resto, en la web de Interior.</p>`;
+        <p class="small muted">Mayoría absoluta: 176 escaños. Solo candidaturas con escaño; el resto, en la web de Interior.</p>
+        ${mayorias(ps)}`;
   }
   return `    <section class="wrap band vota-band" id="res29" aria-labelledby="res29-h">
       <div class="vota-card">
