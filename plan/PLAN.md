@@ -336,3 +336,16 @@ Objetivo del titular: que Test 29N sea la web más completa y la primera en esta
   - /programas/ y fichas de CHA, Drago, JMM, MÉS y PAV: «Aún no publicado (comprobado el 21 de noviembre de 2026)». Comprueba una última vez si publicaron programa; si no, cambia el texto a «No publicó programa para el 29N (comprobado el …)».
   - Textos de portada, /calendario/, /prensa/ y /sobre/ que hablan del 29N en futuro («Las convoca…», «La campaña va del 13 al 27»): pásalos a pasado con los resultados.
 - Desactiva cualquier tarea programada de este plan que siga activa. **No desactives** «Aviso previo cambio de dominio» ni «Cambio de dominio a miradapolitica.es» (30 nov, 20:00 y 22:00): no son de este plan y están autorizadas por el titular.
+
+## Después del 29N (plan para el titular, escrito en P1 el 30 nov 2026; sin ejecutar y sin tareas programadas)
+Punto de partida: las elecciones ya se han celebrado; la web (ya en miradapolitica.es desde el 29 nov, con test29n.es redirigiendo con 301) muestra los resultados provisionales de Interior y aviso de que el escrutinio general (4–7 dic) los hará oficiales. Nunca convertir la web en un medio de noticias u opinión: solo datos oficiales y posturas con fuente, neutralidad y sin recomendar voto.
+
+**Datos para decidir (los aporta el titular, la nube no puede entrar):** visitas, embudo (inicio → test-empezado → test-terminado → compartir → reto) y referentes de GoatCounter de la campaña; Search Console (consultas, páginas, provincias) de test29n.es y miradapolitica.es; qué páginas y canales (`?ref=`) trajeron más tráfico. Con eso se decide cuál de estas fases merece primero el esfuerzo.
+
+1. **Diciembre · «¿Qué partidos coinciden más?»:** matriz de coincidencia entre candidaturas con las 107 posturas documentadas (solo las con fuente), y **simulador de mayorías** con los escaños oficiales (BOE/Junta Electoral Central cuando estén; antes, Interior marcado como provisional). Sin encuestas ni predicciones.
+2. **De enero a marzo · «¿Votan lo que prometieron?»:** posturas comparadas con las votaciones nominales del nuevo Congreso (datos abiertos del Congreso), en revisiones mensuales cortas; cada comparación enlaza la votación oficial y el programa del 29N. Un partido solo se marca «incumple» o «cumple» con una votación sobre la medida exacta.
+3. **Primavera de 2027 · tests autonómicos** para las elecciones de mayo de 2027 (las comunidades que voten): empezar a preparar el banco de preguntas y los programas en enero; mismas reglas de fuentes y neutralidad.
+4. **Todo el año · test general al día y «modo aula»** para profesores (sin registro, sin guardar respuestas; pensado para proyectar y debatir en clase).
+5. **Dominio:** decisión ya tomada y ejecutada (miradapolitica.es, 29 nov). Pendiente de seguimiento: Cambio de dirección en Search Console, alta en Bing y comprobar la renovación de test29n.es para que la redirección no caduque.
+
+Mantenimiento mientras tanto: fecha de «datos actualizados» automática, comprobación de enlaces de fuentes cada mes, y revisión de programas/posturas cuando un partido cambie de posición con fuente primaria.
