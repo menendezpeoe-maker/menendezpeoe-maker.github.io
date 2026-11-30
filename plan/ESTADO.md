@@ -1,5 +1,10 @@
 # Estado del plan (lo más reciente arriba)
 
+## 30 nov 2026 (revisión diaria, última) · /debates/: Zaragoza de Aragón TV emitido
+- Aplicada la cola de plan/DEBATES.md: debate de los cabezas de lista por Zaragoza (Aragón TV y Aragón Radio, 25 nov, 22:50) pasa a «emitido» con participantes, `partidos`, contexto y vídeo completo de Aragón Play (1 h 14 min), fuente CARTV del 24 nov. `revisado` 30 nov.
+- Sin cambios (bloqueos de la nube): Canarias (YouTube 429), Galicia (TVG, Radio Galega), SER. Anotado en la cola; la rutina diaria termina hoy y la cola queda cerrada.
+- Secciones tocadas: /debates/ (ficha, recuento de emitidos) y sitemap. Pruebas: qa/debates, qa/barrido y pasada completa.
+
 ## 30 nov 2026 (P1, mañana) · Después de las elecciones: plan «Después del 29N» y tareas programadas
 - **Ya hecho por el hilo del titular el 29 nov (no se repite):** enlace a Interior, aviso en portada de que las elecciones se han celebrado («Qué viene ahora: 4–7 de diciembre, escrutinio general») y resultados provisionales (97,92 %) en portada.
 - **Resultados al 100 % y por provincia: NO hechos en esta tanda.** La web de Interior (`resultados.29neleccionesgenerales.es`) responde 403 a cualquier acceso automatizado desde la nube (probado con `curl` y con WebFetch); no se ha eludido. Queda para el hilo del portátil del titular a las 20:00 (aviso «lun 19:40»), que lee Interior desde su Chrome, rellena `src/resultados2029.src.mjs` (`provs`) y publica. «Comparar tu resultado con el voto oficial de tu provincia» depende de esos datos.
