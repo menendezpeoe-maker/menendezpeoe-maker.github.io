@@ -201,6 +201,8 @@ Cada postura de partido (escala de 1 a 5) cita su fuente: programa electoral, vo
 - [Preguntas (JSON)](${SITE}data/preguntas.json)
 `);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+// Verificación de Bing Webmaster Tools para miradapolitica.es (no quitar).
+writeFileSync(`${OUT}/BingSiteAuth.xml`, `<?xml version="1.0"?>\n<users>\n\t<user>9ECAC2BFD0230D4D942C827B66BB8C6D</user>\n</users>\n`);
 // Páginas estáticas por candidatura, por tema y de prensa (pages.mjs), con los mismos datos que el test
 const pages = buildPages({ OUT, SITE, head, statsJs: v.stats, arribaJs: v.arriba, owner: OWNER_M ? { name: OWNER_M[1], email: OWNER_M[2] } : null });
 // Fecha de última modificación real de cada página (sitemap): solo cambia cuando cambia su contenido.
