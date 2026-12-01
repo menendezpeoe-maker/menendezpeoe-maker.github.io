@@ -1337,3 +1337,35 @@ details.sp-area[open] { border-color: var(--ink); }
 .r29-e { grid-area: e; white-space: nowrap; } .r29-e b { font-size: 20px; }
 .r29-v { grid-area: v; font-size: 13px; color: var(--ink-2, #434955); }
 @media (max-width: 560px) { .res29 li { grid-template-columns: 1fr auto; grid-template-areas: "n e" "b b" "v v"; } }
+
+/* ════ Rediseño Mirada Política (3 dic 2026): cabecera, menú, franja del Congreso, pie y barra inferior del móvil, como la prueba aprobada */
+.site-head { border-bottom: 0; position: sticky; top: 0; z-index: 40; }
+.head-row { flex-wrap: nowrap; min-height: 60px; gap: 16px; }
+.mp-nav { display: flex; gap: 2px; flex: 1; justify-content: center; overflow-x: auto; scrollbar-width: none; }
+.mp-nav .navlink { white-space: nowrap; font-size: 14px; padding: 8px 9px; }
+.mp-cta { flex: none; background: var(--mark); color: var(--mark-ink); font-weight: 750; font-size: 14px; padding: 9px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.mp-cta:hover { filter: brightness(.96); }
+.mp-franja { display: flex; height: 4px; }
+.mp-franja i { display: block; height: 100%; }
+.sp h1, .sp .h1, .sp .h2 { font-family: var(--f-read); font-weight: 600; letter-spacing: -.015em; }
+.mp-foot { margin-top: 56px; border-top: 1px solid var(--rule); }
+.mp-foot-g { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 20px 28px; padding-block: 26px 32px; font-size: 13.5px; color: var(--ink-2); }
+.mp-foot-g a { display: block; padding: 3px 0; color: var(--ink-2); text-decoration: none; }
+.mp-foot-g a:hover { color: var(--ink); text-decoration: underline; }
+.mp-foot-b { font-family: var(--f-read); font-weight: 600; font-size: 18px; color: var(--ink); margin: 0 0 6px; }
+.mp-bar { display: none; }
+@media (max-width: 900px) {
+  .mp-nav { display: none; }
+  .mp-foot-g { grid-template-columns: 1fr 1fr; }
+  .mp-foot-g > div:first-child { grid-column: 1 / -1; }
+  body:has(.mp-bar) { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .mp-bar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--sheet); border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .mp-bar a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 7px; font-size: 11px; font-weight: 650; color: var(--ink-2); text-decoration: none; border-top: 2px solid transparent; }
+  .mp-bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .mp-bar a[aria-current="page"] { color: var(--ink); border-top-color: var(--ink); }
+  .mp-bar a:last-child svg { background: var(--mark); border-radius: 6px; color: var(--mark-ink); }
+  .mp-cta { padding: 8px 12px; font-size: 13px; }
+}
+@media (max-width: 380px) { .mp-cta { display: none; } }
+.mp-nav .navlink, .mp-bar a { text-decoration: none; }
+.mp-bar a[aria-current="page"] { background: none; }
