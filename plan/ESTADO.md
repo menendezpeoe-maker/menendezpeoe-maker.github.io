@@ -1,5 +1,12 @@
 # Estado del plan (lo más reciente arriba)
 
+## 1 dic 2026 · Revisión completa de la prueba del rediseño (versión que se implementa el 3 dic)
+- Prueba revisada en los archivos del proyecto (test29n/auditoria/propuesta-mirada/prueba/index.html; copia anterior index-antes-revision-1dic.html). Barrido automático de las 29 vistas y de todas sus pestañas a 390 y 1366 px: 0 errores de JavaScript, 0 imágenes rotas, 0 «undefined/NaN».
+- Datos: resultados oficiales provisionales de Interior (99,99 %, 30 nov 03:12) en portada, Resultados, Instituciones e Histórico (2026: PP 132), con las 52 provincias; nueva pestaña Senado (209 electos, 99,38 %); «Mayorías posibles» (solo aritmética); Gobierno en funciones con el cese de Óscar Puente y el despacho de Transportes de Carlos Cuerpo (RD 974 y 975/2026).
+- Errores corregidos: al pulsar una provincia desde Resultados se abría el selector en vez de la ficha; «Presupuestos» llevaba a un explicador inexistente; botón «Leer una edición de muestra» llevaba a Explicado; sello «100 % escrutado» fijo; escrutinio general «4 dic» en Gobierno (es 4–7 dic); titular «PSOE queda segunda».
+- Repetidos quitados: bloque «Del programa al voto» de la portada (igual que la página Promesas y votos), enlace duplicado «Quién la hace» en el pie, etiquetas «Archivo 29N» y «En 1 minuto» repetidas en cada tarjeta. Quitada la maqueta de «La semana» con hechos inventados.
+- Pendiente para el 3 dic: censo, blancos y nulos (escrutinio general) y Senado por provincia.
+
 ## 30 nov 2026 (16:40) · Resultados del 29N al 99,99 % por provincias y «Mayorías posibles» (PUBLICADO)
 - Datos: web de resultados de Interior (cierre del recuento provisional, 30 nov 03:12; 99,99 % escrutado; participación 79,52 %), leídos desde el navegador del titular; las 52 provincias suman 350 escaños. Contrastado con la tabla de The Objective (mismas cifras). `src/resultados2029.src.mjs`.
 - Portada: bloque «Mayorías posibles (solo aritmética)» bajo los resultados (sumas de escaños, sin pactos ni previsiones; regla de investidura, CE art. 99). Fichas de provincia: resultados del 29N por provincia.
