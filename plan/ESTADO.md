@@ -1,5 +1,10 @@
 # Estado del plan (lo más reciente arriba)
 
+## 1 dic 2026 (22:30) · Censo, blancos y nulos en la prueba
+- Desde el Chrome del titular (Interior, escrutinio nocturno 99,99 %, 30 nov 03:12): censo 35.953.542, votantes 28.593.848, blancos 359.232, nulos 303.309, válidos 28.290.539; también por las 52 provincias (válidos de cada una cotejados con la fuente).
+- Añadidos a `D.res29` de la prueba final (project files test29n/auditoria/propuesta-mirada/prueba/index.html): la pestaña Participación queda completa (79,53 % sobre censo). Barrido: 0 errores. Pendiente al portar: llevar estos campos a `src/resultados2029.src.mjs`.
+- Secciones tocadas: solo la prueba (resultados/participación). Web publicada sin cambios.
+
 ## 1 dic 2026 · Revisión completa de la prueba del rediseño (versión que se implementa el 3 dic)
 - Prueba revisada en los archivos del proyecto (test29n/auditoria/propuesta-mirada/prueba/index.html; copia anterior index-antes-revision-1dic.html). Barrido automático de las 29 vistas y de todas sus pestañas a 390 y 1366 px: 0 errores de JavaScript, 0 imágenes rotas, 0 «undefined/NaN».
 - Datos: resultados oficiales provisionales de Interior (99,99 %, 30 nov 03:12) en portada, Resultados, Instituciones e Histórico (2026: PP 132), con las 52 provincias; nueva pestaña Senado (209 electos, 99,38 %); «Mayorías posibles» (solo aritmética); Gobierno en funciones con el cese de Óscar Puente y el despacho de Transportes de Carlos Cuerpo (RD 974 y 975/2026).
