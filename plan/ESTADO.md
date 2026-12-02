@@ -1,5 +1,10 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2 dic 2026 (20:00) · Revisión crítica de ChatGPT aplicada a la prueba
+- Informe y triaje en project files test29n/rediseno-datos/revision-chatgpt-2dic.md. Aplicadas en la prueba: participación oficial 79,52 % (censo de mesas escrutadas 35.957.796), abstenciones, CE 99.3/100, nuevo art. 23 del Reglamento del Congreso (BOE-A-2026-16353), límites del Gobierno en funciones (Ley 50/1997, art. 21), Suárez 1976, pregunta de vivienda neutra, test «Ampliada», fórmula de coincidencia, proclamación, generales 2030.
+- Rechazado tras comprobar: Senado 208 (son 209, RD 806/2026 art. 3.2, Ibiza y Formentera por separado).
+- Al portar: cambiar también la pregunta de vivienda en src y la nota de grupos en pages.mjs. Web publicada sin cambios.
+
 ## 1 dic 2026 (22:30) · Censo, blancos y nulos en la prueba
 - Desde el Chrome del titular (Interior, escrutinio nocturno 99,99 %, 30 nov 03:12): censo 35.953.542, votantes 28.593.848, blancos 359.232, nulos 303.309, válidos 28.290.539; también por las 52 provincias (válidos de cada una cotejados con la fuente).
 - Añadidos a `D.res29` de la prueba final (project files test29n/auditoria/propuesta-mirada/prueba/index.html): la pestaña Participación queda completa (79,53 % sobre censo). Barrido: 0 errores. Pendiente al portar: llevar estos campos a `src/resultados2029.src.mjs`.
