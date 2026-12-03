@@ -105,7 +105,7 @@ export const QUESTIONS = [
 
 // ───────────── B · Vivienda y urbanismo
 { id: "B01", area: "viv", prio: 1, type: "likert", dim: "eco", dir: -1, lr: -1,
-  text: "El Estado debería poder limitar el precio del alquiler en las zonas donde los precios se han disparado.",
+  text: "El Estado debería poder limitar el precio del alquiler en las zonas declaradas de mercado residencial tensionado.",
   short: "Topes al alquiler en zonas tensionadas",
   ctx: "La Ley de Vivienda de 2023 permite a las comunidades declarar «zonas de mercado tensionado» y limitar allí las rentas; Cataluña fue la primera en aplicarla. Sus defensores señalan bajadas de precio en los contratos afectados; sus críticos, que se reduce la oferta de alquiler habitual y crece el de temporada. El debate es si limitar precios ayuda más que construir o dar incentivos fiscales.",
   ley: "Ley 12/2023, por el derecho a la vivienda",

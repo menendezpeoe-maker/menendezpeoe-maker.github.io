@@ -201,7 +201,7 @@ Cada postura de partido (escala de 1 a 5) cita su fuente: programa electoral, vo
 - [Preguntas (JSON)](${SITE}data/preguntas.json)
 `);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
-// Verificación de Bing Webmaster Tools para miradapolitica.es (no quitar).
+// Verificación de Bing Webmaster Tools del dominio actual (no quitar).
 writeFileSync(`${OUT}/BingSiteAuth.xml`, `<?xml version="1.0"?>\n<users>\n\t<user>9ECAC2BFD0230D4D942C827B66BB8C6D</user>\n</users>\n`);
 // Páginas estáticas por candidatura, por tema y de prensa (pages.mjs), con los mismos datos que el test
 const pages = buildPages({ OUT, SITE, head, statsJs: v.stats, arribaJs: v.arriba, owner: OWNER_M ? { name: OWNER_M[1], email: OWNER_M[2] } : null });
@@ -236,7 +236,7 @@ function mayorias(ps) {
   const filas = [["PP + PSOE", sum(["PP", "PSOE"])], ["PP + VOX", sum(["PP", "VOX"])], ["PP + VOX + UPN-PP", sum(["PP", "VOX", "UPN-PP"])], [`PSOE + ${resto.join(" + ")}`, sum(["PSOE", ...resto])]].filter((f) => f[1]);
   return `<h3 class="h3" style="margin:18px 0 10px">Mayorías posibles (solo aritmética)</h3>
         <ul class="vota-list">${filas.map(([n, e]) => `<li><b>${e} escaños</b><span>${n}: ${e >= 176 ? `${e - 176} por encima de la mayoría absoluta` : `le faltan ${176 - e} para la mayoría absoluta`}.</span></li>`).join("")}</ul>
-        <p class="small muted">Son sumas de escaños, no pactos ni previsiones. En la investidura, la primera votación exige mayoría absoluta (176); si no se alcanza, en la segunda basta con más síes que noes, así que las abstenciones también cuentan (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a99" target="_blank" rel="noopener noreferrer">art. 99 de la Constitución</a>). <a href="explicado/investidura/">Cómo funciona la investidura</a>.</p>`;
+        <p class="small muted">Son sumas de escaños, no pactos ni previsiones. En la investidura, la primera votación exige mayoría absoluta (176); si no se alcanza, en la segunda basta con más síes que noes, las abstenciones no son votos a favor, pero al no sumar noes pueden facilitar esa mayoría (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229#a99" target="_blank" rel="noopener noreferrer">art. 99 de la Constitución</a>). <a href="explicado/investidura/">Cómo funciona la investidura</a>.</p>`;
 }
 
 // Portada después del 29N: resultados (provisionales de Interior o definitivos del BOE) y «Qué viene ahora». Sin colores de partido, ordenado por escaños.
