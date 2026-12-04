@@ -1,5 +1,11 @@
 # Estado del plan (lo más reciente arriba)
 
+## 3 dic 2026 · Correcciones verificadas (publicación 22:00) y cambio de calendario del rediseño
+- Titular (3 dic 19:42) eligió «Fase 1 hoy, resto antes del lunes». Al probar, el menú nuevo solo en interiores dejaba dos menús distintos (regla «menú único») y enlaces a secciones aún inexistentes: se publica hoy solo lo verificado; menú, pie y barra móvil van con la portada nueva en la fase 2 (antes del lunes 7), rama rediseno-3dic.
+- Cambios: «Mayorías posibles» (las abstenciones no son votos a favor, CE 99); pregunta de vivienda neutra («zonas declaradas de mercado residencial tensionado»); comentario de Bing sin el dominio (qa dominio).
+- QA: paginas, posturas, e2e, menu, debates, indices OK. src/correcciones.json que reescribe la batería no se sube (registro sin motivos).
+- Secciones tocadas: portada (Mayorías posibles), pregunta de vivienda en test, temas y fichas, metodología (fecha).
+
 ## 2 dic 2026 (20:00) · Revisión crítica de ChatGPT aplicada a la prueba
 - Informe y triaje en project files test29n/rediseno-datos/revision-chatgpt-2dic.md. Aplicadas en la prueba: participación oficial 79,52 % (censo de mesas escrutadas 35.957.796), abstenciones, CE 99.3/100, nuevo art. 23 del Reglamento del Congreso (BOE-A-2026-16353), límites del Gobierno en funciones (Ley 50/1997, art. 21), Suárez 1976, pregunta de vivienda neutra, test «Ampliada», fórmula de coincidencia, proclamación, generales 2030.
 - Rechazado tras comprobar: Senado 208 (son 209, RD 806/2026 art. 3.2, Ibiza y Formentera por separado).
