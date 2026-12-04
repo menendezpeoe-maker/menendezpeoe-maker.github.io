@@ -53,7 +53,8 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   // En el primer dibujo se respeta la dirección de entrada (?prov=, #mi-test=…); después, cada vista con ruta propia pone la suya.
   const SYNC = `let SYNC0 = true; function syncUrl() { try { const want = ${JSON.stringify(PATHS)}[S.v] || "/";
   if (SYNC0) { SYNC0 = false; return; } if (location.pathname + location.search + location.hash !== want) history.replaceState(history.state, "", want);
-  const t = S.v === "inicio" ? "" : pageTitle(); document.title = (t ? t + " · " : "") + "Mirada Política"; } catch (_) {} }\n`;
+  const t = S.v === "inicio" ? "" : pageTitle(); document.title = (t ? t + " · " : "") + "Mirada Política";
+  if (window.__mpc) window.__mpc("/app/" + S.v, document.title); } catch (_) {} }\n`;
   // Resultados compartidos con el test anterior (/#r2…): se abren en el test nuevo con las mismas respuestas
   const Q = JSON.parse(readFileSync("data/preguntas.json", "utf8")).questions.map((q) => q.id);
   const P = JSON.parse(readFileSync("data/partidos.json", "utf8")).regions.flatMap((r) => r.provs.map((p) => p.id));
@@ -64,7 +65,7 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   if (!a.length) return;
   history.replaceState(null, "", location.pathname + location.search + "#mi-test=" + encodeURIComponent(["v1", "completa", P[parseInt(m[1], 36)] || "", a.join("."), imp.join("."), ids.join(".")].join("|")));
 } catch (_) {} })();\n`;
-  js = PRE + SYNC + js;
+  js = PRE + js;
   // El dominio solo se escribe en sitio.mjs (qa/dominio.mjs)
   js = js.replaceAll("miradapolitica.es", new URL(SITE).host);
   // Arranque por ruta y enlaces antiguos del test
@@ -76,7 +77,9 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
 } catch (_) {} })();\n`;
   const ANCHOR = "applyUI();\ndraw();";
   if (!js.includes(ANCHOR)) throw new Error("mirada: falta el arranque applyUI/draw");
-  js = js.replace(ANCHOR, BOOT + ANCHOR);
+  // Acceso de solo lectura para qa/mirada.mjs (la aplicación vive dentro de una función)
+  const HOOK = "window.__mp = { go: (v, x) => go(v, x), st: () => S, ta: () => TA, imp: () => TIMP, views: () => Object.keys(VIEWS), d: () => D };\n";
+  js = js.replace(ANCHOR, SYNC + BOOT + HOOK + ANCHOR);
   css += "\n/* producción: pie con todas las páginas */\n.sm2{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.sm2 div{display:flex;flex-wrap:wrap;gap:6px 16px}.sm2 a{color:var(--ink2);font-size:13.5px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.sm2 a:hover{color:var(--ink);text-decoration-color:currentColor}.sm2-u{margin:10px 0 0;font-size:12.5px;color:var(--ink3)}\n";
   writeFileSync(`${OUT}/assets/mirada.css`, css);
   writeFileSync(`${OUT}/assets/mirada.js`, js);

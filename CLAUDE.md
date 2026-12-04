@@ -33,7 +33,8 @@ node indexnow.mjs                               # tras publicar
 Baterías (también se pueden lanzar sueltas con `NODE_PATH=$(npm root -g) node qa/<batería>.mjs`): `confianza temas territorio votar opendata seo growth summary quick onboarding e2e share sections profiles map support audit features explain stats comparar resultados recorrido menu debates rendimiento`. Tras cambiar posturas: `node qa/correcciones.mjs` y `NODE_PATH=$(npm root -g) node qa/metodologia.mjs` (servidor :8765) antes de publicar. La batería `share` solo pasa del todo en el dominio real.
 
 ## Mapa del código
-- `assets/papeleta.js`: lógica del test y cálculo de afinidad · `assets/papeleta.css`: estilos.
+- Portada, /test/, /resultados/ y /actualidad/ (desde el rediseño de dic 2026): la aplicación `app/mirada.html` (copia de la prueba aprobada), que `mirada.mjs` parte en `assets/mirada.{css,js}` con rutas propias. Enlaces antiguos del test (`/?tema=`, `/?prov=`, `/#r2…`) siguen funcionando.
+- `assets/papeleta.js`: test anterior (ya no se publica; solo `_local.html` y el grupo `legado`) · `assets/papeleta.css`: estilos de las páginas estáticas.
 - `sitio.mjs`: el dominio de la web (único sitio donde se escribe; `qa/dominio.mjs` lo comprueba).
 - `pages.mjs`: páginas estáticas · `src/*.src.mjs` (contenido) → `build.mjs` → `data/*.json` · `publish.mjs` → `dist/`.
 - Ver secciones sin leer el archivo: `grep -n "// ──" assets/papeleta.js pages.mjs` y `grep -n "^/\* " assets/papeleta.css`.
@@ -45,5 +46,5 @@ Pasa las pruebas con `node qa/run.mjs` (solo detalla lo que falla), no con bater
 |---|---|
 | Posturas o preguntas (`src/`) | `posturas` (incluye `correcciones` y `metodologia`, que reescriben `src/*.json`) |
 | Páginas estáticas (`pages.mjs`) | `paginas` (necesita `dist/` servido en :8766) |
-| Test, cálculo o resultado (`assets/`) | `test` |
-| Compartir, contador o apoyo | `difusion` (`share` solo pasa del todo en el dominio real) |
+| Aplicación (`app/mirada.html`, `mirada.mjs`) | `test` (batería `mirada`, necesita `dist/` servido en :8766) |
+| Contador o apoyo | `difusion` |

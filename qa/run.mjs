@@ -3,13 +3,14 @@
 import { spawnSync, execSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
-const TODAS = "dominio confianza temas territorio votar opendata seo growth summary quick onboarding e2e share sections profiles map support audit features explain stats comparar resultados recorrido menu debates rendimiento indices".split(" ");
+const TODAS = "mirada dominio confianza temas territorio votar opendata seo growth summary quick onboarding e2e share sections profiles map support audit features explain stats comparar resultados recorrido menu debates rendimiento indices".split(" ");
 const GRUPOS = {
   todas: TODAS,
   posturas: "correcciones metodologia quick profiles confianza".split(" "), // tras cambiar posturas (escriben src/*.json)
   paginas: "dominio seo votar territorio temas growth opendata confianza indices".split(" "),  // páginas estáticas (pages.mjs)
-  test: "onboarding quick e2e summary sections profiles map explain features audit comparar resultados recorrido menu debates".split(" "), // flujo y resultado
-  difusion: "share stats support".split(" "), // compartir, contador y apoyo (share: solo pasa del todo en el dominio real)
+  test: ["mirada"], // aplicación de Mirada Política (portada, /test/, /resultados/, /actualidad/): todas las vistas, rutas y enlaces antiguos
+  legado: "share onboarding quick e2e summary sections profiles map explain features audit comparar resultados recorrido menu debates".split(" "), // test anterior (papeleta.js, ya no se publica; con _local.html)
+  difusion: "stats support".split(" "), // contador y apoyo (share, del test anterior, está en «legado»)
 };
 
 const args = process.argv.slice(2);

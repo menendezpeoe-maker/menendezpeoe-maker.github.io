@@ -1,4 +1,4 @@
-// Pruebas del contador de visitas (GoatCounter). La web se sirve bajo su dirección pública real pero desde la
+// Pruebas del contador de visitas (GoatCounter, assets/stats.js y las vistas de mirada.js). La web se sirve bajo su dirección pública real pero desde la
 // copia local (dist/), y las peticiones al contador se interceptan: no sale ninguna visita real.
 // Uso: NODE_PATH=$(npm root -g) node qa/stats.mjs   (LOCAL: servidor de dist/, por defecto :8766)
 // STATS_CODE: código real ya publicado (comprueba también la CSP); si no, se simula «prueba».
@@ -30,7 +30,7 @@ async function open({ code = CODE, real = false } = {}) {
     const u = new URL(route.request().url());
     const r = await fetch(LOCAL + u.pathname + u.search);
     let body = Buffer.from(await r.arrayBuffer());
-    if (u.pathname.endsWith("papeleta.js")) body = Buffer.from(body.toString().replace(/goatcounter: "[^"]*"/, `goatcounter: ${JSON.stringify(code)}`));
+    if (u.pathname.endsWith("stats.js")) body = Buffer.from(code ? body.toString().replace(/https:\/\/[a-z0-9-]+\.goatcounter\.com/g, `https://${code}.goatcounter.com`) : "");
     await route.fulfill({ status: r.status, headers: { "content-type": r.headers.get("content-type") || "text/html" }, body });
   });
   await ctx.route("https://*.goatcounter.com/**", (route) => { hits.push(new URL(route.request().url())); route.fulfill({ status: 200, contentType: "image/gif", body: Buffer.from("R0lGODlhAQABAAAAACw=", "base64") }); });
@@ -40,64 +40,44 @@ async function open({ code = CODE, real = false } = {}) {
   return { ctx, page, hits };
 }
 const paths = (hits) => hits.map((u) => u.searchParams.get("p"));
-const clean = (hits) => hits.every((u) => [...u.searchParams.keys()].every((k) => ["p", "t", "s", "rnd", "e", "r"].includes(k)) && !/r2[0-9a-z]{6}|madrid|Mujer|PSOE|%25/i.test(u.search));
+const clean = (hits) => hits.every((u) => [...u.searchParams.keys()].every((k) => ["p", "t", "s", "rnd", "e", "r"].includes(k)) && !/mi-test|r2[0-9a-z]{6}|madrid|sevilla|PSOE|%25/i.test(u.search));
+const ready = (page) => page.waitForSelector("#app h1");
 
-console.log("Visitas y pasos del test");
+// Desde el rediseño (dic 2026) la portada es la aplicación de Mirada Política: stats.js cuenta la página de entrada
+// y mirada.js cada vista a la que se navega («/app/<vista>»), nunca las respuestas del test.
+console.log("Visitas");
 {
   const { ctx, page, hits } = await open();
-  await page.goto(PUBLIC + "/"); await page.waitForSelector("#start-btn:not([disabled])"); await page.waitForTimeout(400);
+  await page.goto(PUBLIC + "/"); await ready(page); await page.waitForTimeout(400);
   ok(JSON.stringify(paths(hits)) === '["/"]' && hits[0].host === `${CODE}.goatcounter.com`, "abrir la web cuenta una visita al inicio");
-  await page.check("input[name=mode][value=expres]", { force: true }).catch(() => {});
-  await page.click("#start-btn"); await page.waitForSelector("#v-quiz:not([hidden])"); await page.waitForTimeout(300);
-  ok(paths(hits).includes("test-empezado") && hits.find((u) => u.searchParams.get("p") === "test-empezado").searchParams.get("e") === "true", "empezar el test cuenta «test empezado»");
-  const total = Number(/de (\d+)/.exec(await page.textContent("#q-count"))[1]);
-  for (let i = 0; i < total; i++) { await page.keyboard.press(String(1 + (i % 5))); await page.waitForTimeout(350); }
-  await page.waitForSelector("#v-prios:not([hidden])"); await page.selectOption("#f-prov", "madrid"); await page.click("#prio-skip"); await page.waitForSelector("#r-pols"); await page.waitForTimeout(300);
-  ok(paths(hits).filter((p) => p === "test-terminado").length === 1, "terminarlo cuenta «test terminado» una vez");
-  await page.reload(); await page.waitForSelector("#r-pols"); await page.waitForTimeout(300);
-  ok(paths(hits).filter((p) => p === "test-terminado").length === 1, "volver a abrir los resultados no lo cuenta otra vez");
-  ok(clean(hits), "nunca se envían respuestas, provincia, sexo, partido ni el enlace con respuestas");
-  await page.click("#r-support a.btn").catch(() => {}); await page.waitForTimeout(300);
-  ok(paths(hits).includes("donar-apple-pay"), "un clic en donar se cuenta, sin datos del test");
-  await page.click(".head-nav [data-go='method']");
-  ok(/GoatCounter/.test(await page.innerText("#m-priv")) && !/Sin cookies, analítica/.test(await page.innerText("#m-priv")), "el aviso de privacidad explica el contador");
-  await ctx.close();
-}
-{
-  const { ctx, page, hits } = await open();
-  await page.goto(PUBLIC + "/"); await page.waitForSelector("#start-btn:not([disabled])");
-  await page.evaluate((s) => localStorage.setItem("papeleta29n.v2", JSON.stringify(s)), done);
-  await page.reload(); await page.waitForSelector("#r-share");
-  await ctx.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.click("#r-share details summary"); await page.click("#sh-full"); await page.waitForTimeout(200);
-  const link = (await page.evaluate(() => navigator.clipboard.readText())).match(/#r2[0-9a-z]+/)[0];
-  const p2 = await ctx.newPage(); await p2.goto(PUBLIC + "/" + link); await p2.waitForSelector("#r-pols"); await p2.waitForTimeout(300);
-  ok(paths(hits).includes("/compartido") && clean(hits), "abrir un resultado compartido se cuenta como «/compartido», sin su contenido");
-  ok(paths(hits).filter((p) => p === "compartir").length === 1, "usar un botón de compartir cuenta «compartir» una vez");
-  await page.click('#r-summary [data-act="challenge"]'); await page.waitForTimeout(200);
-  ok(paths(hits).includes("reto"), "«Reta a un amigo» cuenta «reto»");
-  ok(await p2.locator("#r-useful").count() === 0, "en un resultado compartido no se pregunta si ha sido útil");
-  await page.click('#r-useful [data-useful="si"]'); await page.waitForTimeout(200);
-  ok(paths(hits).includes("util-si") && /Gracias/.test(await page.textContent("#r-useful")) && clean(hits), "«¿Te ha resultado útil?» cuenta «util-si», da las gracias y no envía datos del test");
-  await page.reload(); await page.waitForSelector("#r-share");
-  ok(await page.locator("#r-useful").count() === 0, "una vez respondida, no se vuelve a preguntar");
+  await page.evaluate(() => __mp.go("resultados")); await page.waitForTimeout(200);
+  ok(paths(hits).includes("/app/resultados"), "navegar dentro de la aplicación cuenta la vista («/app/resultados»)");
+  await page.goto(PUBLIC + "/test/?prov=madrid"); await ready(page); await page.waitForTimeout(300);
+  await page.click("#app .tbm a >> nth=0").catch(() => {}); await page.waitForTimeout(200);
+  for (let i = 0; i < 6; i++) { await page.click("#app input[type=radio] >> nth=1", { force: true }).catch(() => {}); await page.waitForTimeout(150); }
+  ok(paths(hits).includes("/test/") && clean(hits), "abrir el test cuenta «/test/» y nunca envía respuestas ni provincia");
+  const link = "#mi-test=" + encodeURIComponent("v1|rapida|madrid|A013.A024||");
+  await page.goto(PUBLIC + "/" + link); await ready(page); await page.waitForTimeout(300);
+  ok(clean(hits), "abrir un resultado guardado no envía su contenido");
+  await page.goto(PUBLIC + "/partidos/pp/"); await page.waitForSelector("main h1"); await page.waitForTimeout(200);
+  await page.click("main a.btn-primary[href^='/test/'] >> nth=0").catch(() => {}); await page.waitForTimeout(300);
+  ok(paths(hits).includes("cta-partidos"), "el botón al test de una página estática cuenta «cta-partidos»");
   await ctx.close();
 }
 
 console.log("Sin código, no se cuenta nada");
 {
   const { ctx, page, hits } = await open({ code: "" });
-  await page.goto(PUBLIC + "/"); await page.waitForSelector("#start-btn:not([disabled])");
-  await page.evaluate((s) => localStorage.setItem("papeleta29n.v2", JSON.stringify(s)), done);
-  await page.reload(); await page.waitForSelector("#r-pols"); await page.waitForTimeout(300);
-  ok(hits.length === 0 && /Sin cookies, analítica ni publicidad/.test(await page.evaluate(() => { document.querySelector("[data-go='method']").click(); return document.querySelector("#m-priv").innerText; })), "sin código: ninguna petición y el aviso dice «sin analítica»");
+  await page.goto(PUBLIC + "/"); await ready(page);
+  await page.evaluate(() => __mp.go("partidos")); await page.waitForTimeout(300);
+  ok(hits.length === 0, "sin código: ninguna petición al contador");
   await ctx.close();
 }
 
 if (process.env.STATS_CODE) {
   console.log("Web publicada");
   const { ctx, page, hits } = await open({ real: true });
-  await page.goto(PUBLIC + "/"); await page.waitForSelector("#start-btn:not([disabled])"); await page.waitForTimeout(500);
+  await page.goto(PUBLIC + "/"); await ready(page); await page.waitForTimeout(500);
   const csp = await page.getAttribute('meta[http-equiv="Content-Security-Policy"]', "content");
   ok(csp.includes(`img-src 'self' data: blob: https://${CODE}.goatcounter.com;`) && !/script-src[^;]*goatcounter/.test(csp), "la CSP solo permite la imagen del contador, ningún script externo");
   ok(JSON.stringify(paths(hits)) === '["/"]', "la web publicada cuenta la visita (interceptada, no llega al contador)");
