@@ -22,8 +22,9 @@ const browser = withFullAnalysis(await chromium.launch());
 const newPage = async (w = 1100) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 } }); const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(String(e))); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); }); return { ctx, page }; };
 
+// Test anterior (papeleta.js): desde el rediseño de diciembre ya no se publica; solo con LEGACY=1.
+if (process.env.LEGACY === "1") {
 console.log("¿Cuánto coincidís? (comparar con otra persona)");
-{
   // La otra persona responde como el PP; tú, como el PSOE
   const { ctx, page } = await newPage();
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"]);
@@ -63,7 +64,7 @@ console.log("Páginas por candidatura y por tema");
   const { ctx, page } = await newPage();
   const sitemap = await (await fetch(SITE + "sitemap.xml")).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  ok(locs.length === 1 + pd.parties.length + bank.areas.length + 3 + bank.questions.length + 1 + 10 + 1 + 1 + 2 + 53 + 1 + 1 + 7 + 2 + 1 + 1 + 9 /* explicado/ + 8 explicadores */, `el sitemap incluye la portada y las ${locs.length - 1} páginas nuevas`);
+  ok(locs.length === 1 + pd.parties.length + bank.areas.length + 3 + bank.questions.length + 1 + 10 + 1 + 1 + 2 + 53 + 1 + 1 + 7 + 2 + 1 + 1 + 9 /* explicado/ + 8 explicadores */ + 3 /* /test/, /resultados/, /actualidad/ */, `el sitemap incluye la portada y las ${locs.length - 1} páginas nuevas`);
   const paths = locs.map((u) => new URL(u).pathname);
   let bad = [], estOk = true, srcOk = true, canon = true;
   for (const pid of pd.order) {
@@ -88,7 +89,7 @@ console.log("Páginas por candidatura y por tema");
   for (const [w, path] of [[390, "partidos/vox/"], [390, "temas/justicia-seguridad-y-libertades/"], [1280, "prensa/"], [390, "partidos/"], [390, "temas/"], [320, "programas/"], [1280, "programas/"], [320, "debates/"], [1280, "debates/"]]) {
     await page.setViewportSize({ width: w, height: 900 });
     await page.goto(SITE + path); await page.waitForSelector("main h1");
-    ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) && (await page.locator('a.btn[href="/"]').count()) >= 1, `${path} a ${w} px: sin scroll horizontal y con botón al test`);
+    ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) && (await page.locator('a.btn[href="/test/"]').count()) >= 1, `${path} a ${w} px: sin scroll horizontal y con botón al test`);
   }
   await page.goto(SITE + "temas/vivienda-y-urbanismo/");
   const chips = await page.locator("#B01 .pos5 a.chip").count();
@@ -111,13 +112,14 @@ console.log("Páginas por candidatura y por tema");
   ok(pp.includes("<dt>Programa del 29N</dt>") && pp.includes('href="/programas/"'), "cada página de partido indica el estado de su programa y enlaza /programas/");
   // Debates: cada uno con su estado, sus datos («por confirmar» si no se han anunciado), su fuente y el botón al test
   await page.goto(SITE + "debates/");
-  const dbs = await page.locator(".db-item").count(), dbSrc = await page.locator(".db-item .small a[href^='http']").count(), dbTest = await page.locator('main a.btn[href="/"]').count();
+  const dbs = await page.locator(".db-item").count(), dbSrc = await page.locator(".db-item .small a[href^='http']").count(), dbTest = await page.locator('main a.btn[href="/test/"]').count();
   ok(dbs >= 1 && dbSrc >= dbs && dbTest >= 1 && !/ganador|ganó|gana el debate/i.test(await page.innerText("main")), `debates: ${dbs} fichas, cada una con fuente, y botón al test, sin valoraciones (detalle en qa/debates.mjs)`);
   const cal = await (await fetch(SITE + "calendario/")).text();
   ok(cal.includes('href="/debates/"'), "el calendario enlaza /debates/");
-  await page.goto(SITE); await page.waitForSelector("#start-btn:not([disabled])");
-  ok((await page.locator('footer a[href="programas/"]').count()) === 1 && (await page.locator('footer a[href="debates/"]').count()) === 1, "el pie del test enlaza /programas/ y /debates/");
-  ok((await page.locator('footer a[href="calendario/"]').count()) === 1 && (await page.locator('footer a[href="prensa/"]').count()) === 1, "el pie del test enlaza las páginas nuevas (para que Google las encuentre)");
+  await page.goto(SITE); await page.waitForSelector("#app .sm2");
+  const foot = async (h) => page.locator(`#app .sm2 a[href="${h}"]`).count();
+  ok((await foot("/programas/")) === 1 && (await foot("/debates/")) === 1, "el pie de la portada enlaza /programas/ y /debates/");
+  ok((await foot("/calendario/")) === 1 && (await foot("/prensa/")) === 1, "el pie de la portada enlaza las páginas estáticas (para que Google las encuentre)");
   await ctx.close();
 }
 

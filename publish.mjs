@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { buildPages } from "./pages.mjs";
+import { buildMirada } from "./mirada.mjs";
 import { PROGRAMAS } from "./src/programas.src.mjs";
 import { RES2029 } from "./src/resultados2029.src.mjs";
 import { SITE, HOST } from "./sitio.mjs";
@@ -205,6 +206,11 @@ writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}sit
 writeFileSync(`${OUT}/BingSiteAuth.xml`, `<?xml version="1.0"?>\n<users>\n\t<user>9ECAC2BFD0230D4D942C827B66BB8C6D</user>\n</users>\n`);
 // Páginas estáticas por candidatura, por tema y de prensa (pages.mjs), con los mismos datos que el test
 const pages = buildPages({ OUT, SITE, head, statsJs: v.stats, arribaJs: v.arriba, owner: OWNER_M ? { name: OWNER_M[1], email: OWNER_M[2] } : null });
+// Rediseño Mirada Política (dic 2026): la portada pasa a ser la aplicación nueva (sustituye al index.html del test anterior,
+// misma URL) y se añaden /test/, /resultados/ y /actualidad/. Enlaces antiguos (/?tema=, /?prov=, /#r2…) siguen funcionando.
+const mirada = buildMirada({ OUT, SITE, statsJs: v.stats, csp });
+for (const r of mirada.routes) if (r && !pages.includes(SITE + r)) pages.push(SITE + r);
+console.log(`Mirada Política: ${mirada.routes.length} rutas, ${mirada.imgs} imágenes`);
 // Fecha de última modificación real de cada página (sitemap): solo cambia cuando cambia su contenido.
 // Se guarda en src/lastmod.json (ruta → [huella, fecha]); hay que hacer commit de ese archivo tras publicar.
 const LM_FILE = "src/lastmod.json", today = new Date().toISOString().slice(0, 10);

@@ -1340,6 +1340,7 @@ details.sp-area[open] { border-color: var(--ink); }
 
 /* ════ Rediseño Mirada Política (3 dic 2026): cabecera, menú, franja del Congreso, pie y barra inferior del móvil, como la prueba aprobada */
 .site-head { border-bottom: 0; position: sticky; top: 0; z-index: 40; }
+html:has(.site-head) { scroll-padding-top: 76px; }
 .head-row { flex-wrap: nowrap; min-height: 60px; gap: 16px; }
 .mp-nav { display: flex; gap: 2px; flex: 1; justify-content: center; overflow-x: auto; scrollbar-width: none; }
 .mp-nav .navlink { white-space: nowrap; font-size: 14px; padding: 8px 9px; }
@@ -1365,6 +1366,8 @@ details.sp-area[open] { border-color: var(--ink); }
   .mp-bar a[aria-current="page"] { color: var(--ink); border-top-color: var(--ink); }
   .mp-bar a:last-child svg { background: var(--mark); border-radius: 6px; color: var(--mark-ink); }
   .mp-cta { padding: 8px 12px; font-size: 13px; }
+  .mp-bar span { white-space: nowrap; letter-spacing: -.01em; }
+  body:has(.mp-bar) a.to-top { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 380px) { .mp-cta { display: none; } }
 .mp-nav .navlink, .mp-bar a { text-decoration: none; }

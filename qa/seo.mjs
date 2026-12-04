@@ -1,5 +1,5 @@
-// Buscadores: título y descripción de la portada, un único H1 en cada página, preguntas frecuentes
-// visibles con datos estructurados idénticos, y títulos y descripciones únicos en todas las páginas.
+// Buscadores: título y descripción de la portada (aplicación de Mirada Política), un único H1 en cada página
+// y en cada vista con ruta propia, y títulos y descripciones únicos en todas las páginas.
 // Uso: node publish.mjs && NODE_PATH=$(npm root -g) node qa/seo.mjs
 //   Lee dist/ (DIST para otra carpeta). Con BASE comprueba además la portada servida en esa URL.
 import { createRequire } from "module";
@@ -29,33 +29,19 @@ const info = pages.map((p) => {
 });
 
 console.log("Portada");
+// Desde el rediseño (dic 2026) la portada es la aplicación de Mirada Política: el contenido lo pinta mirada.js
+// (se comprueba en «Portada servida»); el HTML estático lleva título, descripción, datos estructurados y enlaces.
 const home = info.find((x) => x.rel === "/");
-ok(home.title === "Test político 2026: ¿con qué partido coincides? · Elecciones 29N", `título de la portada (${home.title})`);
-ok(/test político/i.test(home.desc) && /elecciones generales 2026/i.test(home.desc) && /a quién votar/i.test(home.desc), "la descripción incluye «test político», «elecciones generales 2026» y «a quién votar»");
+ok(/^Mirada Política · /.test(home.title) && /test político/i.test(home.title), `título de la portada (${home.title})`);
+ok(/test político/i.test(home.desc) && /29N/.test(home.desc), "la descripción incluye «test político» y el 29N");
 ok(/no te dice a quién votar/i.test(home.desc) && !/\bvota (a|al|por)\b|te recomendamos|debes votar/i.test(home.desc), "la descripción no recomienda voto");
 ok(home.desc.length >= 70 && home.desc.length <= 170, `descripción de longitud razonable (${home.desc.length} caracteres)`);
-ok(home.h1 === 1, `un único H1 en la portada, incluido el aviso sin JavaScript (${home.h1})`);
 ok(!/<noscript>[\s\S]*<h1[\s\S]*<\/noscript>/.test(home.html), "el aviso sin JavaScript no es un H1");
 for (const k of ["og:title", "twitter:title"]) ok(new RegExp(`(property|name)="${k}" content="${home.title.replace(/[?·]/g, ".")}"`).test(home.html), `${k} coincide con el título`);
-
-console.log("Preguntas frecuentes");
-const items = [...home.html.matchAll(/<div class="faq-item"><h3 class="h3">([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p><\/div>/g)].map((m) => ({ q: strip(m[1]), a: strip(m[2]), raw: m[2] }));
-ok(items.length === 11, `11 preguntas frecuentes en el HTML estático (${items.length})`);
-const need = [/cuándo son las elecciones/i, /cómo funciona/i, /neutral/i, /a quién votar/i, /guarda mis datos/i];
-ok(need.every((r) => items.some((i) => r.test(i.q))), "cubren fecha, funcionamiento, neutralidad, a quién votar y datos");
-const date = items.find((i) => /cuándo/i.test(i.q));
-ok(date && /29 de noviembre de 2026/.test(date.a) && /boe\.es\/diario_boe\/txt\.php\?id=BOE-A-2026-20742/.test(date.raw), "la fecha enlaza al real decreto de convocatoria en el BOE");
-const vote = items.find((i) => /a quién votar/i.test(i.q));
-ok(vote && /^No\./.test(vote.a) && /coincid/i.test(vote.a), "«¿Me dice a quién votar?»: no, muestra coincidencias");
-const data = items.find((i) => /datos/i.test(i.q));
-ok(data && /navegador/.test(data.a) && /cookies/.test(data.a) && !/sexo|edad\b/i.test(data.a.replace("no se pide ningún dato personal", "")), "la respuesta sobre datos coincide con el aviso de privacidad");
-const how = items.find((i) => /cómo funciona/i.test(i.q));
-const nQ = JSON.parse(fs.readFileSync(ROOT + "data/preguntas.json", "utf8")).questions.length;
-const counts = [...home.html.matchAll(/data-count="(rapida|expres|media|completa)">(\d+)</g)].reduce((o, m) => ({ ...o, [m[1]]: m[2] }), {});
-ok(how && how.a.includes(`${counts.rapida}, ${counts.expres}, ${counts.media} y ${nQ} preguntas`), `las cifras de versiones coinciden con el test (${counts.rapida}, ${counts.expres}, ${counts.media}, ${nQ})`);
-const faqLd = home.ld.map((s) => JSON.parse(s)).find((d) => d["@type"] === "FAQPage");
-ok(!!faqLd && faqLd.mainEntity.length === items.length, "datos estructurados FAQPage con todas las preguntas");
-ok(faqLd && faqLd.mainEntity.every((e, i) => e["@type"] === "Question" && e.name === items[i].q && e.acceptedAnswer?.["@type"] === "Answer" && e.acceptedAnswer.text === items[i].a), "los datos estructurados repiten exactamente el texto visible");
+const homeLd = home.ld.map((s) => JSON.parse(s)).flatMap((d) => d["@graph"] || [d]);
+ok(homeLd.some((d) => d["@type"] === "WebSite") && homeLd.some((d) => d["@type"] === "Organization"), "datos estructurados WebSite y Organization");
+const APP = info.filter((x) => /<html lang="es" data-view="/.test(x.html));
+ok(APP.map((x) => x.rel).sort().join(" ") === "/ /actualidad/ /resultados/ /test/", `rutas de la aplicación (${APP.map((x) => x.rel).join(" ")})`);
 
 console.log("Todas las páginas");
 const indexable = info.filter((x) => !/<meta name="robots" content="noindex">/.test(x.html));
@@ -64,7 +50,8 @@ const dup = (k) => { const seen = {}; for (const x of info) (seen[x[k]] ||= []).
 const dt = dup("title"), dd = dup("desc");
 ok(!dt.length, `títulos únicos${dt.length ? `: repetidos ${JSON.stringify(dt).slice(0, 300)}` : ""}`);
 ok(!dd.length, `descripciones únicas${dd.length ? `: repetidas ${JSON.stringify(dd).slice(0, 300)}` : ""}`);
-ok(info.every((x) => x.h1 === 1), `un único H1 por página${info.filter((x) => x.h1 !== 1).map((x) => ` ${x.rel}(${x.h1})`).join("")}`);
+const stat = info.filter((x) => !APP.includes(x));
+ok(stat.every((x) => x.h1 === 1), `un único H1 por página estática${stat.filter((x) => x.h1 !== 1).map((x) => ` ${x.rel}(${x.h1})`).join("")}`);
 let ldOk = true; for (const x of info) for (const s of x.ld) { try { JSON.parse(s); } catch { ldOk = false; console.log("    JSON-LD no válido en", x.rel); } }
 ok(ldOk, "todos los datos estructurados son JSON válido");
 const sitemap = fs.readFileSync(DIST + "sitemap.xml", "utf8");
@@ -91,14 +78,11 @@ if (process.env.SKIP_BROWSER !== "1") {
   const { chromium } = require("playwright");
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 390, height: 844 } });
-  await p.goto(BASE); await p.waitForSelector("#start-btn:not([disabled])", { state: "attached" });
-  ok((await p.title()) === home.title, "el navegador muestra el título nuevo");
-  await p.locator("#faq").scrollIntoViewIfNeeded();
-  // 8 nov: en el móvil el apartado viene plegado (como «Las 12 áreas»); el texto sigue en la página y se despliega con su botón
-  ok(await p.locator("#faq .m-fold-btn").count() === 1 && (await p.locator("#faq .faq-item").count()) === items.length && !(await p.isVisible("#faq .faq-item:nth-child(5) p")), "las preguntas frecuentes vienen plegadas en el móvil y siguen en el HTML");
-  await p.click("#faq .m-fold-btn");
-  ok(await p.isVisible("#faq .faq-item:nth-child(5) p"), "las preguntas frecuentes se ven al desplegarlas (390 px)");
-  ok((await p.locator("h1:visible").count()) === 1, "un único H1 visible");
+  for (const r of APP) {
+    await p.goto(BASE + r.rel.slice(1)); await p.waitForSelector("#app h1", { state: "attached" });
+    ok((await p.title()) === r.title, `${r.rel}: el navegador muestra su título`);
+    ok((await p.locator("#app h1").count()) === 1, `${r.rel}: un único H1 en la vista`);
+  }
   await b.close();
 }
 

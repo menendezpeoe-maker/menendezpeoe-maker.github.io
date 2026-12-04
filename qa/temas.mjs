@@ -31,7 +31,7 @@ let bad = [];
 for (const [k, t] of entries) {
   const r = await get(`tests/${k}/`);
   const allQ = t.ids.every((id) => r.text.includes(`href="/preguntas/${id.toLowerCase()}/"`));
-  if (r.status !== 200 || !allQ || !r.text.includes(`href="/?tema=${k}"`) || (r.text.match(/<h1[\s>]/g) || []).length !== 1 || !/no es una recomendación de voto/.test(r.text)) bad.push(k);
+  if (r.status !== 200 || !allQ || !r.text.includes(`href="/test/?tema=${k}"`) || (r.text.match(/<h1[\s>]/g) || []).length !== 1 || !/no es una recomendación de voto/.test(r.text)) bad.push(k);
 }
 ok(!bad.length, `cada página lista sus preguntas, enlaza el test y aclara que no es una recomendación${bad.length ? `: fallan ${bad.join(", ")}` : ""}`);
 const sm = await get("sitemap.xml"), home = await get("");

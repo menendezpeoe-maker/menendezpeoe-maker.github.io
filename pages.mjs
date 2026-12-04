@@ -110,7 +110,7 @@ export function buildPages({ OUT, SITE, head, statsJs, arribaJs, owner }) {
 <nav class="mp-bar" aria-label="Secciones principales">${MP_BAR.map(([h, t, ic]) => `<a href="${h}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${t}</span></a>`).join("")}</nav>
 ${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
 <script src="/assets/arriba.js?v=${arribaJs}" defer></script>`;
-  const cta = (t, href = "/", label = "Hacer el test") => `<aside class="cta-box" aria-label="${t}"><p class="h3">${t}</p><p>Responde el test en 3, 5, 10 o 20 minutos y compara tus respuestas con las candidaturas de tu provincia, pregunta a pregunta. Gratis, sin registro y sin que tus respuestas salgan de tu navegador.</p><p><a class="btn btn-primary" href="${href}">${label}</a></p></aside>`;
+  const cta = (t, href = "/test/", label = "Hacer el test") => `<aside class="cta-box" aria-label="${t}"><p class="h3">${t}</p><p>Responde el test en 3, 5, 10 o 20 minutos y compara tus respuestas con las candidaturas de tu provincia, pregunta a pregunta. Gratis, sin registro y sin que tus respuestas salgan de tu navegador.</p><p><a class="btn btn-primary" href="${href}">${label}</a></p></aside>`;
   const method = `<p class="small muted">Las posturas se asignan de 1 a 5 a partir de programas electorales, votaciones en las Cortes, decisiones de gobierno y declaraciones públicas. <b>Documentada</b>: hay evidencia explícita. <b>Estimada</b>: se deduce de su línea general y se marca siempre. Si no conocemos la postura de un partido, no se le asigna ninguna. Datos actualizados el ${esc(updated)}.</p>`;
   // Menú: marca la sección actual (aria-current) igual que en la portada; las subpáginas cuentan como su sección
   const NAV_SEC = { partidos: "/partidos/", politicos: "/partidos/", comparar: "/partidos/", temas: "/temas/", tests: "/temas/", preguntas: "/temas/", provincias: "/provincias/", resultados: "/resultados/", historico: "/resultados/", elecciones: "/resultados/", escanos: "/resultados/", debates: "/resultados/", programas: "/resultados/", votar: "/resultados/", calendario: "/resultados/", explicado: "/explicado/", glosario: "/explicado/", instituciones: "/explicado/", actualidad: "/actualidad/", gobierno: "/actualidad/", promesas: "/actualidad/", leyes: "/actualidad/", agenda: "/actualidad/", test: "/test/" };
@@ -451,7 +451,7 @@ ${rest.length ? `<details class="more r23-more"><summary>Ver las ${rest.length} 
       body: `<header class="sp-head"><p class="label">${esc(pr.region.name)} · Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Elecciones del 29N en ${esc(inName(pr))}</h1>
   <dl class="sp-facts"><div><dt>Diputados que elige</dt><dd><b>${n}</b> de 350</dd></div><div><dt>Senadores</dt><dd>${esc(SENATE[pr.id] || "4 senadores.")}</dd></div><div><dt>Candidaturas proclamadas</dt><dd><b>${boe.length}</b></dd></div><div><dt>Candidaturas en el test</dt><dd>${cands.length}</dd></div></dl>
   <p class="small muted">Escaños: <a href="${SEATS_SOURCE.url}" target="_blank" rel="noopener noreferrer">${esc(SEATS_SOURCE.label)}</a>.</p></header>
-${cta(`¿Con qué candidatura de ${esc(pr.name)} coincides más?`, `/?prov=${pr.id}`)}
+${cta(`¿Con qué candidatura de ${esc(pr.name)} coincides más?`, `/test/?prov=${pr.id}`)}
 <section aria-labelledby="h-cand"><h2 class="h2" id="h-cand">Listas y candidaturas que se presentan en ${esc(pr.name)}</h2>
 <p class="small muted">Las ${cands.length} que tienen sus posturas en el test, con su cabeza de lista según la ${boeLink}${tbd.length ? `; las marcadas «por confirmar» aún no han confirmado que se presentan` : ""}.</p>
 <ul class="sp-cards">${cands.map((pid) => `<li><a href="/partidos/${pid}/">${logo(pid)}<span><b>${esc(localName(pid, pr.id))}</b><span class="small muted">${cabOf(pid) ? `Cabeza de lista: ${esc(cabOf(pid))}` : esc(P[pid].tag)}${P[pid].tbd ? " · por confirmar" : ""}</span></span></a></li>`).join("")}</ul></section>
@@ -562,7 +562,7 @@ rows(prov().parties);
 <script src="/escanos/escanos.js" defer></script>`
   });
 
-  // ── Tests por tema: 6 o 7 preguntas de un asunto; el test se hace en la portada (/?tema=<id>)
+  // ── Tests por tema: 6 o 7 preguntas de un asunto; el test se hace en /test/?tema=<id>
   const Q = Object.fromEntries(B.questions.map((q) => [q.id, q]));
   for (const [k, t] of Object.entries(TOPICS)) { const miss = t.ids.filter((id) => !Q[id]); if (miss.length) throw new Error(`Test de ${t.label}: no existen ${miss.join(", ")}`); }
   const topicEntries = Object.entries(TOPICS);
@@ -576,7 +576,7 @@ rows(prov().parties);
       crumbs: [{ name: "Tests por tema", url: `${SITE}tests/` }, { name: t.label, url: `${SITE}tests/${k}/` }],
       body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Test de ${esc(lc)}</h1>
   <p class="lede">${qs.length} preguntas sobre ${esc(lc)} para ver con qué candidaturas de tu provincia coincides en este tema. Tardas unos 2 minutos y después puedes seguir con el test completo sin perder tus respuestas.</p>
-  <p><a class="btn btn-primary" href="/?tema=${k}">Empezar el test de ${esc(lc)}</a></p></header>
+  <p><a class="btn btn-primary" href="/test/?tema=${k}">Empezar el test de ${esc(lc)}</a></p></header>
 <section aria-labelledby="h-qs"><h2 class="h2" id="h-qs">Las preguntas</h2>
 <ul class="dots">${qs.map((q) => `<li>${esc(q.text)}${q.type === "dilema" ? ` <span class="small muted">(A: ${esc(q.A)} · B: ${esc(q.B)})</span>` : ""} <a class="small" href="/preguntas/${q.id.toLowerCase()}/">Qué piensa cada partido</a></li>`).join("")}</ul>
 <p class="small muted">El resultado de un test por tema solo tiene en cuenta estas preguntas: es orientativo y no es una recomendación de voto. Para una visión de conjunto, haz el test completo.</p></section>
@@ -873,7 +873,7 @@ ${cta("Responde tú y compara")}
     crumbs: [{ name: "Cómo votar", url: `${SITE}votar/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Cómo votar el 29N</h1>
   <p class="lede">Lo esencial para votar, explicado de forma sencilla y con el enlace a la fuente oficial de cada dato. Las fechas completas están en el <a href="/calendario/">calendario electoral</a>.</p></header>
-<p class="note-box" role="note"><b>Las elecciones del 29 de noviembre ya se han celebrado.</b> Esta guía queda como referencia de cómo se votó. Los resultados están en la <a href="/">portada</a> y el calendario de lo que viene, en el <a href="/calendario/">calendario electoral</a>.</p>
+<p class="note-box" role="note"><b>Las elecciones del 29 de noviembre ya se han celebrado.</b> Esta guía queda como referencia de cómo se votó. Los resultados están en <a href="/resultados/">Resultados del 29N</a> y el calendario de lo que viene, en el <a href="/calendario/">calendario electoral</a>.</p>
 ${officialNote}
 <nav class="sp-toc small" aria-label="En esta página">${VOTAR.secciones.map((x) => `<a href="#${x.id}">${esc(x.titulo)}</a>`).join(" · ")}</nav>
 ${VOTAR.secciones.map((x) => `<section id="${x.id}" aria-labelledby="h-${x.id}"><h2 class="h2" id="h-${x.id}">${esc(x.titulo)}</h2>${x.pasos.map((t) => `<p>${esc(t)}</p>`).join("")}${x.fuentes.length ? `<p class="small muted">Fuente oficial: ${x.fuentes.map(srcA).join(" · ")}</p>` : ""}</section>`).join("")}

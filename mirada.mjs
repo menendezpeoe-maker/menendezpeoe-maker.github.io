@@ -3,14 +3,28 @@
 // - Separa estilos, código e imágenes (data:) en archivos cacheables de /assets/.
 // - Sin peticiones a terceros: tipografías propias (assets/mirada-fonts.css).
 // - Enlaces antiguos del test (/?tema=…, /?prov=…) siguen funcionando: abren el test nuevo.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const h8 = (b) => createHash("sha256").update(b).digest("hex").slice(0, 10);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-export function buildMirada({ OUT, SITE, statsJs = "" }) {
+export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   let html = readFileSync("app/mirada.html", "utf8");
+  // 0) «La semana» de la maqueta (hechos inventados para enseñar el diseño) no se publica, ni siquiera dentro del código:
+  // hasta la primera edición real, la sección muestra el aviso «a partir del 7 de diciembre» (semPre).
+  { const a = html.indexOf("const SEM = { sim: true,"), b = html.indexOf("\nconst SECS = ", a);
+    if (a < 0 || b < 0) throw new Error("mirada: no encuentro el bloque SEM");
+    html = html.slice(0, a) + 'const SEM = { sim: true, n: 1, del: "2026-12-07", al: "2026-12-11", hechos: [], mas: [], prox: { f: "", t: "", src: null } };' + html.slice(b); }
+  const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const [uy, um, ud] = JSON.parse(readFileSync("data/preguntas.json", "utf8")).updated.split("-").map(Number);
+  const UPD = `Preguntas y posturas del test actualizadas el ${ud} de ${MES[um - 1]} de ${uy}`;
+  const LINKS = [["/provincias/", "Resultados por provincia"], ["/partidos/", "Partidos"], ["/comparar/", "Comparar partidos"], ["/temas/", "Temas"], ["/preguntas/", "Todas las preguntas"], ["/tests/", "Tests por tema"], ["/explicado/", "Explicado en un minuto"], ["/programas/", "Programas"], ["/debates/", "Debates"], ["/calendario/", "Calendario electoral"], ["/votar/", "Cómo se votó"], ["/escanos/", "Simulador de escaños"], ["/glosario/", "Glosario"], ["/metodologia/", "Metodología"], ["/datos/", "Datos abiertos"], ["/prensa/", "Prensa"], ["/sobre/", "Quién la hace y correcciones"]];
+  const linksHtml = LINKS.map(([h, t]) => `<a href="${h}">${t}</a>`).join("");
+  // Pie de la portada con enlaces reales a todas las secciones (navegación y rastreo)
+  { const a = '<button class="lnk" data-go="metodo">Método y datos</button> · <button class="lnk" data-go="sobre">Avisar de un error</button></div></div>`;';
+    if (html.split(a).length !== 2) throw new Error("mirada: no encuentro el final de foot2");
+    html = html.replace(a, a.slice(0, -"</div>`;".length) + `<nav class="sm2" aria-label="Todas las secciones"><p class="kick">Todas las páginas</p><div>${linksHtml}</div><p class="sm2-u">${UPD}.</p></nav></div>\`;`); }
   // 1) Imágenes incrustadas → archivos
   mkdirSync(`${OUT}/assets/mp`, { recursive: true });
   const imgs = new Map();
@@ -21,12 +35,41 @@ export function buildMirada({ OUT, SITE, statsJs = "" }) {
     return `/assets/mp/${name}`;
   });
   // 2) Estilos y código
-  const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
+  let css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   if (scripts.length < 1) throw new Error("mirada: no encuentro el código de la aplicación");
   let js = scripts.join("\n;\n");
+  // Producción: nada de maqueta. La semana simulada y la portada «?portada=semana» no se pueden abrir.
+  const FIX = [
+    ['const WEEK = QSP.get("portada") === "semana";', "const WEEK = false;"],
+    ['document.querySelector(".seg").addEventListener("click",', 'document.querySelector(".mk .seg")?.addEventListener("click",'],
+    ["if (SEM.sim && !S.semmaq) return semPre();", "if (SEM.sim) return semPre();"],
+    ['toast("Apuntado. En esta prueba no se envía nada: se activa al publicar.");', 'toast("La suscripción aún no está activa.");'],
+    ["  app.innerHTML = shell(VIEWS[S.v]());\n  limits();", "  app.innerHTML = shell(VIEWS[S.v]());\n  limits();\n  syncUrl();"],
+  ];
+  for (const [a, b] of FIX) { if (!js.includes(a)) throw new Error("mirada: no encuentro «" + a.slice(0, 60) + "»"); js = js.replace(a, b); }
+  // Dirección y título de la pestaña según la vista (las vistas sin ruta propia quedan en la portada)
+  const PATHS = { inicio: "/", test: "/test/", resultados: "/resultados/", gobierno: "/actualidad/" };
+  // En el primer dibujo se respeta la dirección de entrada (?prov=, #mi-test=…); después, cada vista con ruta propia pone la suya.
+  const SYNC = `let SYNC0 = true; function syncUrl() { try { const want = ${JSON.stringify(PATHS)}[S.v] || "/";
+  if (SYNC0) { SYNC0 = false; return; } if (location.pathname + location.search + location.hash !== want) history.replaceState(history.state, "", want);
+  const t = S.v === "inicio" ? "" : pageTitle(); document.title = (t ? t + " · " : "") + "Mirada Política"; } catch (_) {} }\n`;
+  // Resultados compartidos con el test anterior (/#r2…): se abren en el test nuevo con las mismas respuestas
+  const Q = JSON.parse(readFileSync("data/preguntas.json", "utf8")).questions.map((q) => q.id);
+  const P = JSON.parse(readFileSync("data/partidos.json", "utf8")).regions.flatMap((r) => r.provs.map((p) => p.id));
+  const PRE = `(() => { try { const m = /^#r2([0-9a-z]{2})([remcvikgsx])([0-9a-z]{3})([0-5na-e]+)$/.exec(location.hash); if (!m) return;
+  const Q = ${JSON.stringify(Q)}, P = ${JSON.stringify(P)}; if (m[4].length !== Q.length) return;
+  const a = [], imp = [], ids = [];
+  for (let i = 0; i < Q.length; i++) { const c = m[4][i]; if (c === "0") continue; let v; if (c === "n") v = 0; else if (/[a-e]/.test(c)) { v = "abcde".indexOf(c) + 1; imp.push(Q[i]); } else v = +c; a.push(Q[i] + v); ids.push(Q[i]); }
+  if (!a.length) return;
+  history.replaceState(null, "", location.pathname + location.search + "#mi-test=" + encodeURIComponent(["v1", "completa", P[parseInt(m[1], 36)] || "", a.join("."), imp.join("."), ids.join(".")].join("|")));
+} catch (_) {} })();\n`;
+  js = PRE + SYNC + js;
+  // El dominio solo se escribe en sitio.mjs (qa/dominio.mjs)
+  js = js.replaceAll("miradapolitica.es", new URL(SITE).host);
   // Arranque por ruta y enlaces antiguos del test
-  const BOOT = `(() => { try { const rv = document.documentElement.dataset.view; if (rv && VIEWS[rv]) S.v = rv;
+  const BOOT = `(() => { try { if (/^#mi-test=/.test(location.hash)) return; const th = /^#test=([a-z0-9-]+)$/.exec(location.hash);
+  if (th) { S.v = "test"; S.tm = th[1]; S.ti = "0"; S.tr = ""; return; } const rv = document.documentElement.dataset.view; if (rv && VIEWS[rv]) S.v = rv;
   const q = new URLSearchParams(location.search), tema = q.get("tema"), pv = q.get("prov");
   if (pv && PROVS.some((x) => x.id === pv)) { S.prov = pv; PICK = true; if (!tema) S.v = "test"; }
   if (tema && D.topics && D.topics[tema]) { S.v = "test"; S.tm = "tema-" + tema; S.ti = "0"; S.tr = ""; }
@@ -34,22 +77,27 @@ export function buildMirada({ OUT, SITE, statsJs = "" }) {
   const ANCHOR = "applyUI();\ndraw();";
   if (!js.includes(ANCHOR)) throw new Error("mirada: falta el arranque applyUI/draw");
   js = js.replace(ANCHOR, BOOT + ANCHOR);
+  css += "\n/* producción: pie con todas las páginas */\n.sm2{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.sm2 div{display:flex;flex-wrap:wrap;gap:6px 16px}.sm2 a{color:var(--ink2);font-size:13.5px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.sm2 a:hover{color:var(--ink);text-decoration-color:currentColor}.sm2-u{margin:10px 0 0;font-size:12.5px;color:var(--ink3)}\n";
   writeFileSync(`${OUT}/assets/mirada.css`, css);
   writeFileSync(`${OUT}/assets/mirada.js`, js);
   copyFileSync("assets/mirada-fonts.css", `${OUT}/assets/mirada-fonts.css`);
   const v = { css: h8(css), js: h8(js), f: h8(readFileSync("assets/mirada-fonts.css")) };
-  // 3) Cuerpo (lo que hay entre <body> y el primer <script>)
-  const b0 = html.indexOf("<body"), b1 = html.indexOf(">", b0) + 1, s0 = html.indexOf("<script>", b1);
-  const bodyTag = html.slice(b0, b1), body = html.slice(b1, s0);
-  const icon = (html.match(/<link rel="icon"[^>]*>/) || [""])[0];
-  const FONT = "Inter-var-latin-";
+  // 3) Cuerpo: solo la aplicación (la barra y las notas de la maqueta no se publican) y un resumen para quien no tenga JavaScript
+  if (!html.includes('<div class="app" id="app"></div>')) throw new Error("mirada: falta el contenedor #app");
+  const NOSCRIPT = `<noscript><div style="max-width:720px;margin:0 auto;padding:24px 18px;font:16px/1.5 system-ui,sans-serif"><p><b>Mirada Política</b></p><p>Información política de España, neutral y con la fuente de cada dato. Esta portada necesita JavaScript; el resto de la web funciona sin él:</p><ul>${LINKS.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul><p>${UPD}.</p></div></noscript>`;
+  const body = `\n${NOSCRIPT}\n<div class="stage"><div class="app" id="app"></div></div>\n`;
+  const ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">`;
+  const LD = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", name: "Mirada Política", alternateName: ["Test 29N"], url: SITE, inLanguage: "es" }, { "@type": "Organization", name: "Mirada Política", url: SITE, logo: SITE + "icon-512.png" }] }).replace(/</g, "\\u003c")}</script>`;
+  const FONT = readdirSync("assets/fonts").find((f) => /^Inter-var-latin-[0-9a-f]+\.woff2$/.test(f));
+  if (!FONT) throw new Error("mirada: falta la tipografía Inter");
   const ROUTES = [
-    { path: "", view: "inicio", title: "Mirada Política · Política de España, neutral y con fuentes", desc: "Información política de España, neutral y con la fuente de cada dato: resultados del 29N, Gobierno, Cortes, partidos, temas y el test político. No recomienda voto." },
+    { path: "", view: "inicio", title: "Mirada Política · Resultados del 29N, Gobierno, Cortes y test político", desc: "Política de España, neutral y con la fuente de cada dato: resultados de las elecciones del 29N, Gobierno, Cortes, partidos y el test político. No te dice a quién votar." },
     { path: "test/", view: "test", title: "Test político: ¿con qué partidos coincides? · Mirada Política", desc: "Test de afinidad gratuito y neutral: compara tus respuestas con las posturas documentadas de las candidaturas del 29N. Sin registro; tus respuestas no salen de tu navegador." },
     { path: "resultados/", view: "resultados", title: "Resultados de las elecciones generales del 29N · Mirada Política", desc: "Resultados del 29 de noviembre de 2026: escaños y votos en el Congreso y el Senado, por provincia y participación, con datos del Ministerio del Interior." },
     { path: "actualidad/", view: "gobierno", title: "Actualidad política: Gobierno, Cortes y leyes · Mirada Política", desc: "Qué ha pasado y qué viene en la política española: Gobierno en funciones, investidura, agenda de las Cortes y leyes, con su fuente oficial." },
   ];
-  const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://test29n.goatcounter.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'";
+  const CSP = csp;
+  if (!CSP || !CSP.includes("script-src 'self'") || CSP.includes("unsafe-eval")) throw new Error("mirada: CSP inesperada");
   for (const r of ROUTES) {
     const url = SITE + r.path;
     const out = `<!DOCTYPE html>
@@ -62,15 +110,18 @@ export function buildMirada({ OUT, SITE, statsJs = "" }) {
 <meta name="description" content="${esc(r.desc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mirada Política"><meta property="og:title" content="${esc(r.title)}"><meta property="og:description" content="${esc(r.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="es_ES">
-<meta name="twitter:card" content="summary">
-${icon}
+<meta property="og:image" content="${SITE}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(r.title)}"><meta name="twitter:description" content="${esc(r.desc)}"><meta name="twitter:image" content="${SITE}og.png">
+<meta name="theme-color" content="#f8f6f0">
+${ICONS}
+${r.path ? "" : LD}
 <link rel="preload" href="/assets/fonts/${FONT}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/mirada-fonts.css?v=${v.f}">
 <link rel="stylesheet" href="/assets/mirada.css?v=${v.css}">
 <script src="/assets/mirada.js?v=${v.js}" defer></script>
 ${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
 </head>
-${bodyTag}${body}</body>
+<body>${body}</body>
 </html>
 `;
     mkdirSync(`${OUT}/${r.path}`, { recursive: true });
