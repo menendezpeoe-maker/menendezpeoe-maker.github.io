@@ -21,10 +21,10 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   const UPD = `Preguntas y posturas del test actualizadas el ${ud} de ${MES[um - 1]} de ${uy}`;
   const LINKS = [["/provincias/", "Resultados por provincia"], ["/partidos/", "Partidos"], ["/comparar/", "Comparar partidos"], ["/temas/", "Temas"], ["/preguntas/", "Todas las preguntas"], ["/tests/", "Tests por tema"], ["/explicado/", "Explicado en un minuto"], ["/programas/", "Programas"], ["/debates/", "Debates"], ["/calendario/", "Calendario electoral"], ["/votar/", "Cómo se votó"], ["/escanos/", "Simulador de escaños"], ["/glosario/", "Glosario"], ["/metodologia/", "Metodología"], ["/datos/", "Datos abiertos"], ["/prensa/", "Prensa"], ["/sobre/", "Quién la hace y correcciones"]];
   const linksHtml = LINKS.map(([h, t]) => `<a href="${h}">${t}</a>`).join("");
-  // Pie de la portada con enlaces reales a todas las secciones (navegación y rastreo)
-  { const a = '<button class="lnk" data-go="metodo">Método y datos</button> · <button class="lnk" data-go="sobre">Avisar de un error</button></div></div>`;';
-    if (html.split(a).length !== 2) throw new Error("mirada: no encuentro el final de foot2");
-    html = html.replace(a, a.slice(0, -"</div>`;".length) + `<nav class="sm2" aria-label="Todas las secciones"><p class="kick">Todas las páginas</p><div>${linksHtml}</div><p class="sm2-u">${UPD}.</p></nav></div>\`;`); }
+  // Pie (en todas las vistas) con enlaces reales a las páginas estáticas: navegación y rastreo, sin repetir bloques en la portada
+  { const a = '.join("")}</div>`).join("")}</footer>';
+    if (html.split(a).length !== 2) throw new Error("mirada: no encuentro el final del pie (sfoot)");
+    html = html.replace(a, a.replace("</footer>", `<nav class="sm2" aria-label="Más páginas"><span class="eyebrow">Más páginas</span><div>${linksHtml}</div><p class="sm2-u">${UPD}.</p></nav></footer>`)); }
   // 1) Imágenes incrustadas → archivos
   mkdirSync(`${OUT}/assets/mp`, { recursive: true });
   const imgs = new Map();

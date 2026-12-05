@@ -933,6 +933,15 @@ body{background:var(--bg)}.mk,.doc{display:none}.stage{padding:0}.app,.app.m{max
 .wk2-side .crd{margin:0;font-size:12.5px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:20px 0;margin-top:18px;border-top:1px solid var(--line)}
 .row2 h2.kick{font-size:11.5px}
+.wk2-prov{border-top:1px solid var(--line);padding-top:16px}
+.wk2-prov h2.kick{font-size:11.5px}
+@media (min-width:901px){
+ .wk2-lead{grid-column:1;grid-row:1}.wk2-side{grid-column:2;grid-row:1/span 2}.wk2-prov{grid-column:1;grid-row:2}
+ .row2.one{grid-template-columns:1fr}
+ .row2.one .ns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;border-left:0;border-top:2px solid var(--line);margin:22px 0 12px;padding-top:16px}
+ .row2.one .ns li{padding:0}
+ .row2.one .ns li:before{left:0;top:-23px}
+}
 @media (max-width:900px){
  .wk2-g{grid-template-columns:1fr;gap:22px}
  .wk2-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}
@@ -1505,9 +1514,9 @@ function inicio() {
   <section class="wk2" aria-labelledby="wk2-h"><div class="wk2-h"><h2 id="wk2-h" class="kick">Lo más importante de la semana</h2><span>${fDM(WK.del)} – ${fLarga(WK.al).replace(/^\S+ /, "")}</span></div>
   <div class="wk2-g"><article class="wk2-lead"><p class="nc-k">Elecciones generales del 29N · Congreso</p><h1 class="hx-t">${resH1()}</h1><p class="dek">${resDek()}</p>${resSeal()}
     ${HAS ? `<div class="wk2-v"><div class="wk2-hemi">${hemi(T.parties, true)}<p class="wk2-chips">${T.parties.filter((p) => p.e).slice(0, 3).map((p) => `<span><i style="background:${p.c}"></i>${esc(p.l)} <b>${p.e}</b></span>`).join("")}<span><i style="background:var(--p3)"></i>Otros <b>${T.parties.filter((p) => p.e).slice(3).reduce((a, p) => a + p.e, 0)}</b></span></p></div>${resTab(T.parties.filter((p) => p.e).slice(0, 6))}</div>` : `<div class="ref23">${hemi(E23.parties, true)}<p class="note"><b>Referencia, no el 29N:</b> Congreso elegido el 23 de julio de 2023 (XV Legislatura).</p></div>`}
-    <div class="hx-b"><button class="cta" data-go="resultados" data-s="rtab=cong">Todos los resultados →</button><button class="hx-2" data-go="resultados" data-s="rtab=prov">Por provincia</button></div></article>
-  <div class="wk2-side">${WK.items.map(ncard).join("")}${wkCred()}</div></div></section>
-  <div class="row2">${prov}<section><h2 class="kick">Qué pasa ahora</h2>${nextSteps(4)}<button class="lnk" data-go="legis">Agenda completa →</button></section></div>
+    <div class="hx-b"><button class="cta" data-go="resultados" data-s="rtab=cong">Todos los resultados →</button></div></article>
+  <div class="wk2-side">${WK.items.map(ncard).join("")}${wkCred()}</div><div class="wk2-prov">${prov}</div></div></section>
+  <div class="row2 one"><section><h2 class="kick">Qué pasa ahora</h2>${nextSteps(4)}<button class="lnk" data-go="legis">Agenda completa →</button></section></div>
   ${tband()}${xlist(["investidura", "ley-dhondt", "como-se-hace-una-ley"], "Para entender estos resultados", "Todos los explicadores")}
   ${foot2()}`;
 }
