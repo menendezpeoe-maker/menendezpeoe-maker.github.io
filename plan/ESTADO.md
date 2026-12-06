@@ -1,5 +1,11 @@
 # Estado del plan (lo más reciente arriba)
 
+## 6 dic 2026 (22:45) · Rediseño Mirada Política publicado (fase 2)
+- La portada pasa a ser la aplicación aprobada (`app/mirada.html` → `mirada.mjs`): `/`, `/test/`, `/resultados/` y `/actualidad/` (nuevas, en el sitemap). Ninguna URL existente cambia; `/?tema=`, `/?prov=` y `/#r2…` abren el test nuevo.
+- Páginas estáticas: menú, pie y barra móvil nuevos; los botones al test van a `/test/`. Pie de la aplicación con enlaces a todas las páginas estáticas.
+- Datos al 6 dic: el Gobierno queda en funciones (RD 1084 y 1085/2026, BOE 1 dic) en portada y Gobierno; semana 30 nov – 6 dic. Resultados: último dato de Interior (30 nov 03:12, 99,99 %): el Chrome del titular no estaba conectado para comprobar Interior; pendiente el escrutinio general/proclamación.
+- Secciones tocadas: portada, Gobierno, test, resultados, páginas estáticas (cabecera/pie), sitemap. QA: grupos test (qa/mirada.mjs), paginas, difusion 12/12. Baterías del test anterior → grupo `legado`.
+
 ## 3 dic 2026 · Correcciones verificadas (publicación 22:00) y cambio de calendario del rediseño
 - Titular (3 dic 19:42) eligió «Fase 1 hoy, resto antes del lunes». Al probar, el menú nuevo solo en interiores dejaba dos menús distintos (regla «menú único») y enlaces a secciones aún inexistentes: se publica hoy solo lo verificado; menú, pie y barra móvil van con la portada nueva en la fase 2 (antes del lunes 7), rama rediseno-3dic.
 - Cambios: «Mayorías posibles» (las abstenciones no son votos a favor, CE 99); pregunta de vivienda neutra («zonas declaradas de mercado residencial tensionado»); comentario de Bing sin el dominio (qa dominio).
