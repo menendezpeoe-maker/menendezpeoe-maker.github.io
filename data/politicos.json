@@ -1,6 +1,6 @@
 {
  "version": "2.0.0",
- "updated": "2026-12-03",
+ "updated": "2026-12-07",
  "politicians": [
   {
    "id": "sanchez",
@@ -8,7 +8,7 @@
    "full": "Pedro Sánchez Pérez-Castejón",
    "party": "psoe",
    "partyLabel": "PSOE",
-   "role": "Presidente del Gobierno y candidato del PSOE al 29N",
+   "role": "Presidente del Gobierno en funciones. El 30 de noviembre dejó la secretaría general del PSOE y anunció que no recogerá su acta de diputado por Madrid",
    "photo": {
     "src": "assets/politicos/sanchez.jpg",
     "author": "Pool Moncloa/ Carlos Spottorno de las Morenas",
@@ -56,7 +56,7 @@
    "full": "Alberto Núñez Feijóo",
    "party": "pp",
    "partyLabel": "PP",
-   "role": "Presidente del PP y candidato a la Presidencia del Gobierno",
+   "role": "Presidente del PP y diputado electo por Madrid el 29N",
    "photo": {
     "src": "assets/politicos/feijoo.jpg",
     "author": "Partido Popular PP",
@@ -104,7 +104,7 @@
    "full": "Santiago Abascal Conde",
    "party": "vox",
    "partyLabel": "Vox",
-   "role": "Presidente de Vox y candidato a la Presidencia del Gobierno",
+   "role": "Presidente de Vox y diputado electo por Madrid el 29N",
    "photo": {
     "src": "assets/politicos/abascal.jpg",
     "author": "Gage Skidmore from Surprise, AZ, United States of America",
@@ -260,7 +260,7 @@
    "full": "Ada Colau Ballano",
    "party": "fa",
    "partyLabel": "Comuns · Frente Amplio",
-   "role": "Candidata del Frente Amplio y exalcaldesa de Barcelona",
+   "role": "Diputada electa por Barcelona del Frente Amplio (Comuns) el 29N y exalcaldesa de Barcelona",
    "photo": {
     "src": "assets/politicos/colau.jpg",
     "author": "Robo71",
@@ -296,7 +296,7 @@
    "full": "Irene María Montero Gil",
    "party": "pod",
    "partyLabel": "Podemos",
-   "role": "Eurodiputada y candidata de Podemos al 29N",
+   "role": "Exministra de Igualdad. Tras quedarse Podemos sin escaño por Madrid el 29N, anunció que deja la política institucional, también su escaño en el Parlamento Europeo",
    "photo": {
     "src": "assets/politicos/montero.jpg",
     "author": "The Left -MEP Irene Montero, Podemos - The Left in the European Parliament",
@@ -336,7 +336,7 @@
    "full": "Ione Belarra Urteaga",
    "party": "pod",
    "partyLabel": "Podemos",
-   "role": "Secretaria general de Podemos y portavoz del partido en el Congreso",
+   "role": "Secretaria general de Podemos. El 4 de diciembre anunció que no seguirá al frente y convocó una asamblea extraordinaria para marzo de 2027",
    "photo": {
     "src": "assets/politicos/belarra.jpg",
     "author": "Podemos",
@@ -368,7 +368,7 @@
    "full": "Àgueda Micó",
    "party": "comp",
    "partyLabel": "Compromís",
-   "role": "Diputada de Compromís y cabeza de lista de Compromís-Front Valencià por València al 29N",
+   "role": "Diputada electa de Compromís-Front Valencià por València el 29N",
    "photo": {
     "src": "assets/politicos/mico.jpg",
     "author": "Coalició Compromís",
@@ -400,7 +400,7 @@
    "full": "Gabriel Rufián Romero",
    "party": "erc",
    "partyLabel": "ERC",
-   "role": "Portavoz de ERC en el Congreso y candidato por Barcelona",
+   "role": "Portavoz de ERC en el Congreso y diputado electo por Barcelona el 29N",
    "photo": {
     "src": "assets/politicos/rufian.jpg",
     "author": "Marcpuigperez",
@@ -440,7 +440,7 @@
    "full": "Míriam Nogueras i Camero",
    "party": "junts",
    "partyLabel": "Junts",
-   "role": "Portavoz de Junts en el Congreso y candidata por Barcelona",
+   "role": "Portavoz de Junts en el Congreso y diputada electa por Barcelona el 29N",
    "photo": {
     "src": "assets/politicos/nogueras.jpg",
     "author": "Convergència Democràtica de Catalunya",
@@ -480,7 +480,7 @@
    "full": "Luis «Alvise» Pérez Fernández",
    "party": "salf",
    "partyLabel": "SALF",
-   "role": "Eurodiputado y líder de Se Acabó La Fiesta",
+   "role": "Eurodiputado y líder de Se Acabó La Fiesta, que el 29N no obtuvo escaño en el Congreso",
    "photo": {
     "src": "assets/politicos/alvise.jpg",
     "author": "Unión Europea 2024 – Fuente: Parlamento Europeo",
@@ -592,7 +592,7 @@
    "full": "Mónica García Gómez",
    "party": "fa",
    "partyLabel": "Más Madrid · Frente Amplio",
-   "role": "Ministra de Sanidad",
+   "role": "Ministra de Sanidad en funciones",
    "photo": {
     "src": "assets/politicos/monica.jpg",
     "author": "La Moncloa - Gobierno de España",
@@ -620,7 +620,7 @@
    "full": "Ernest Urtasun Domènech",
    "party": "fa",
    "partyLabel": "Comuns · Frente Amplio",
-   "role": "Ministro de Cultura",
+   "role": "Ministro de Cultura en funciones y diputado electo del Frente Amplio por Barcelona el 29N",
    "photo": {
     "src": "assets/politicos/urtasun.jpg",
     "author": "La Moncloa - Gobierno de España",
