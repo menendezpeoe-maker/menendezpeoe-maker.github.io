@@ -1,5 +1,10 @@
 # Estado del plan (lo más reciente arriba)
 
+## 7 dic 2026 (lunes, actualización semanal) · Primera «La semana en política» (nº 1, 30 nov – 6 dic)
+- Fuentes revisadas: BOE 1–7 dic, La Moncloa (último Consejo de Ministros: 1 dic), JEC (sin resultados oficiales del escrutinio general todavía), Interior (sin recuento posterior al 30 nov 03:12).
+- `app/semana.js`: edición real (3 hechos: resultados 29N, Gobierno en funciones RD 1084/2026, recurso contra la ley universitaria andaluza; 5 noticias: Padrón RD 1089/2026, traspasos a Galicia y Navarra, leyes 7/2026 de Castilla-La Mancha y 6/2026 de Baleares). `mirada.mjs` la inyecta; sin ediciones simuladas ni vista del correo; rango de fechas entre meses corregido.
+- Secciones tocadas: La semana, fecha de datos (barra lateral). Rutina: actualización semanal los lunes y revisión diaria de noticias importantes.
+
 ## 6 dic 2026 (22:45) · Rediseño Mirada Política publicado (fase 2)
 - La portada pasa a ser la aplicación aprobada (`app/mirada.html` → `mirada.mjs`): `/`, `/test/`, `/resultados/` y `/actualidad/` (nuevas, en el sitemap). Ninguna URL existente cambia; `/?tema=`, `/?prov=` y `/#r2…` abren el test nuevo.
 - Páginas estáticas: menú, pie y barra móvil nuevos; los botones al test van a `/test/`. Pie de la aplicación con enlaces a todas las páginas estáticas.

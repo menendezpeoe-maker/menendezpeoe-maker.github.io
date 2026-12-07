@@ -3,7 +3,7 @@
 // - Separa estilos, código e imágenes (data:) en archivos cacheables de /assets/.
 // - Sin peticiones a terceros: tipografías propias (assets/mirada-fonts.css).
 // - Enlaces antiguos del test (/?tema=…, /?prov=…) siguen funcionando: abren el test nuevo.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 
 const h8 = (b) => createHash("sha256").update(b).digest("hex").slice(0, 10);
@@ -15,7 +15,22 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   // hasta la primera edición real, la sección muestra el aviso «a partir del 7 de diciembre» (semPre).
   { const a = html.indexOf("const SEM = { sim: true,"), b = html.indexOf("\nconst SECS = ", a);
     if (a < 0 || b < 0) throw new Error("mirada: no encuentro el bloque SEM");
-    html = html.slice(0, a) + 'const SEM = { sim: true, n: 1, del: "2026-12-07", al: "2026-12-11", hechos: [], mas: [], prox: { f: "", t: "", src: null } };' + html.slice(b); }
+    // Edición real de la semana (app/semana.js); si no existe, la sección muestra el aviso de la primera edición
+    const real = existsSync("app/semana.js") ? readFileSync("app/semana.js", "utf8").replace(/^\/\/.*\n/gm, "").trim() : "";
+    html = html.slice(0, a) + (real || 'const SEM = { sim: true, n: 1, del: "2026-12-07", al: "2026-12-11", hechos: [], mas: [], prox: { f: "", t: "", src: null } };') + html.slice(b); }
+  // «La semana» en producción: fotos de la edición desde SFT (con «imagen de archivo» si no es del acto), sin ediciones simuladas ni vista del correo
+  { const SW = [
+      ["function semana() {\n  if (SEM.sim && !S.semmaq) return semPre();", "function semana() {\n  if (SEM.sim) return semPre();\n  SEM.hechos.forEach((x) => { const z = !x.foto && x.fo && SFT[x.fo]; if (z) x.foto = { ...z, pie: z.pie + (x.fo === \"cm1dic\" ? \"\" : \" (imagen de archivo)\"), alt: z.pie, web: /wikimedia/.test(z.url) ? \"Wikimedia Commons\" : \"fuente oficial\" }; });"],
+      ["Debajo, un gráfico propio con los datos de la fuente.", "Cuando hay cifras, un gráfico propio con los datos de la fuente."],
+      ["${L.length} noticias en ${SECS.length} secciones", "${L.length} noticias en ${new Set(L.map((x) => x.sec)).size} ${new Set(L.map((x) => x.sec)).size === 1 ? \"sección\" : \"secciones\"}"],
+    ];
+    for (const [x, y] of SW) { if (html.split(x).length !== 2) throw new Error("mirada: no encuentro «" + x.slice(0, 50) + "»"); html = html.replace(x, y); }
+    html = html.replace(/\n  <div class="box"><p class="kick">Ediciones anteriores<\/p>[\s\S]*?\(simulación\)<\/p>`\)\.join\(""\)\}<\/div><\/aside><\/div>\n  <div class="sec2"><h2>Así llega por correo<\/h2>[\s\S]*?\$\{semMail\(\)\}`;/, "</aside></div>`;");
+    if (html.includes("Así llega por correo</h2>")) throw new Error("mirada: no pude quitar la vista del correo");
+    const R0 = "const semRango = () => { const a = new Date(SEM.del + \"T12:00:00\"), b = new Date(SEM.al + \"T12:00:00\"); return `Del ${a.getDate()} al ${b.getDate()} de ${MESL[b.getMonth()]} de ${b.getFullYear()}`; };";
+    if (!html.includes(R0)) throw new Error("mirada: no encuentro semRango");
+    html = html.replace(R0, "const semRango = () => { const a = new Date(SEM.del + \"T12:00:00\"), b = new Date(SEM.al + \"T12:00:00\"); return `Del ${a.getDate()}${a.getMonth() !== b.getMonth() ? \" de \" + MESL[a.getMonth()] : \"\"} al ${b.getDate()} de ${MESL[b.getMonth()]} de ${b.getFullYear()}`; };");
+  }
   const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const [uy, um, ud] = JSON.parse(readFileSync("data/preguntas.json", "utf8")).updated.split("-").map(Number);
   const UPD = `Preguntas y posturas del test actualizadas el ${ud} de ${MES[um - 1]} de ${uy}`;
@@ -43,7 +58,6 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   const FIX = [
     ['const WEEK = QSP.get("portada") === "semana";', "const WEEK = false;"],
     ['document.querySelector(".seg").addEventListener("click",', 'document.querySelector(".mk .seg")?.addEventListener("click",'],
-    ["if (SEM.sim && !S.semmaq) return semPre();", "if (SEM.sim) return semPre();"],
     ['toast("Apuntado. En esta prueba no se envía nada: se activa al publicar.");', 'toast("La suscripción aún no está activa.");'],
     ["  app.innerHTML = shell(VIEWS[S.v]());\n  limits();", "  app.innerHTML = shell(VIEWS[S.v]());\n  limits();\n  syncUrl();"],
   ];
