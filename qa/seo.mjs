@@ -41,7 +41,7 @@ for (const k of ["og:title", "twitter:title"]) ok(new RegExp(`(property|name)="$
 const homeLd = home.ld.map((s) => JSON.parse(s)).flatMap((d) => d["@graph"] || [d]);
 ok(homeLd.some((d) => d["@type"] === "WebSite") && homeLd.some((d) => d["@type"] === "Organization"), "datos estructurados WebSite y Organization");
 const APP = info.filter((x) => /<html lang="es" data-view="/.test(x.html));
-ok(APP.map((x) => x.rel).sort().join(" ") === "/ /actualidad/ /resultados/ /test/", `rutas de la aplicación (${APP.map((x) => x.rel).join(" ")})`);
+ok(APP.map((x) => x.rel).sort().join(" ") === "/ /actualidad/ /gobierno/ /resultados/ /test/", `rutas de la aplicación (${APP.map((x) => x.rel).join(" ")})`);
 
 console.log("Todas las páginas");
 const indexable = info.filter((x) => !/<meta name="robots" content="noindex">/.test(x.html));

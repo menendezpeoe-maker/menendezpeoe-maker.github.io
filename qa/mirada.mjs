@@ -33,7 +33,7 @@ const check = (p) => p.evaluate(() => {
 console.log("Rutas");
 {
   const { ctx, p, errs } = await open(390);
-  for (const [path, re] of [["", /PP|escaños|semana/i], ["test/", /test/i], ["resultados/", /resultados/i], ["actualidad/", /Gobierno/i]]) {
+  for (const [path, re] of [["", /PP|escaños|semana/i], ["test/", /test/i], ["resultados/", /resultados/i], ["actualidad/", /semana/i], ["gobierno/", /Gobierno/i]]) {
     await p.goto(SITE + path, { waitUntil: "networkidle" });
     const h1 = await p.locator("#app h1").first().innerText().catch(() => "");
     ok(re.test(h1) && p.url() === SITE + path, `/${path}: abre su vista (${h1.slice(0, 50)})`);

@@ -59,7 +59,7 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   ];
   for (const [a, b] of FIX) { if (!js.includes(a)) throw new Error("mirada: no encuentro «" + a.slice(0, 60) + "»"); js = js.replace(a, b); }
   // Dirección y título de la pestaña según la vista (las vistas sin ruta propia quedan en la portada)
-  const PATHS = { inicio: "/", test: "/test/", resultados: "/resultados/", gobierno: "/actualidad/" };
+  const PATHS = { inicio: "/", test: "/test/", resultados: "/resultados/", semana: "/actualidad/", gobierno: "/gobierno/" };
   // En el primer dibujo se respeta la dirección de entrada (?prov=, #mi-test=…); después, cada vista con ruta propia pone la suya.
   const SYNC = `let SYNC0 = true; function syncUrl() { try { const want = ${JSON.stringify(PATHS)}[S.v] || "/";
   if (SYNC0) { SYNC0 = false; return; } if (location.pathname + location.search + location.hash !== want) history.replaceState(history.state, "", want);
@@ -104,10 +104,11 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   const FONT = readdirSync("assets/fonts").find((f) => /^Inter-var-latin-[0-9a-f]+\.woff2$/.test(f));
   if (!FONT) throw new Error("mirada: falta la tipografía Inter");
   const ROUTES = [
-    { path: "", view: "inicio", title: "Mirada Política · Resultados del 29N, Gobierno, Cortes y test político", desc: "Política de España, neutral y con la fuente de cada dato: resultados de las elecciones del 29N, Gobierno, Cortes, partidos y el test político. No te dice a quién votar." },
+    { path: "", view: "inicio", title: "Mirada Política · Noticias de la semana, Gobierno, partidos y test político", desc: "La política de España explicada cada semana: noticias que te afectan, Gobierno, partidos y líderes, el 29N y el test político. No te dice a quién votar." },
     { path: "test/", view: "test", title: "Test político: ¿con qué partidos coincides? · Mirada Política", desc: "Test de afinidad gratuito y neutral: compara tus respuestas con las posturas documentadas de las candidaturas del 29N. Sin registro; tus respuestas no salen de tu navegador." },
     { path: "resultados/", view: "resultados", title: "Resultados de las elecciones generales del 29N · Mirada Política", desc: "Resultados del 29 de noviembre de 2026: escaños y votos en el Congreso y el Senado, por provincia y participación, con datos del Ministerio del Interior." },
-    { path: "actualidad/", view: "gobierno", title: "Actualidad política: Gobierno, Cortes y leyes · Mirada Política", desc: "Qué ha pasado y qué viene en la política española: Gobierno en funciones, investidura, agenda de las Cortes y leyes, con su fuente oficial." },
+    { path: "actualidad/", view: "semana", title: "La semana en política: noticias de España explicadas · Mirada Política", desc: "Las noticias políticas de la semana en España, explicadas: qué ha pasado, qué significa para ti, qué dice cada partido y qué viene después. Neutral y con la fuente oficial de cada dato." },
+    { path: "gobierno/", view: "gobierno", title: "Gobierno de España: en funciones, investidura y nuevo Gobierno · Mirada Política", desc: "Quién forma el Gobierno en funciones, cómo se elige al nuevo presidente tras el 29N y qué propone cada partido en lo que se negocia, con fuentes oficiales." },
   ];
   const CSP = csp;
   if (!CSP || !CSP.includes("script-src 'self'") || CSP.includes("unsafe-eval")) throw new Error("mirada: CSP inesperada");
