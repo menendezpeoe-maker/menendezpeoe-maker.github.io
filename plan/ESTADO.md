@@ -1,5 +1,13 @@
 # Estado del plan (lo más reciente arriba)
 
+## 11 dic 2026 (00:20) · Web por prioridades y «La semana» nº 2 publicadas
+- Orden del titular (10 dic): 1) La semana / Actualidad; 2) Gobierno actual y futuro, partidos y líderes; 3) test; 4) archivo 29N, debates y resto.
+- Portada: «Lo más importante de la semana» (noticia principal + 4), tarjetas Gobierno y Partidos y líderes, después resultados del 29N. Nueva URL /gobierno/ (las antiguas no cambian). Menú y barra móvil: Inicio · Actualidad · Gobierno · Quién es quién · Test. Pestañas fijas sin solapes al desplazar.
+- /actualidad/: una sola lista ordenada por importancia, SIN secciones; todas las noticias visibles nada más entrar (índice con miniatura, 8/8 en 390×844 y 1440×900), después cada noticia completa (foto, «Qué significa para ti», «Quién dice qué», fuente y «También lo cuentan»), «Lo que viene» (programas PP, PSOE, Vox, FA).
+- nº 2 (7–13 dic, actualizado 10 dic): traspaso Sánchez–Feijóo (lunes 14), recursos de Vox al voto CERA y credenciales, negociación PP–Vox, aplazamiento del presupuesto UE, alquiler en 118 municipios catalanes (BOE), gestora del PSOE, ayudas al cine de CyL (Moncloa), aeropuertos Canarias y CyL (BOE). Descartadas por no verificadas con dos fuentes: Junta de León/Ester Muñoz, Supremo/Ceuta, caso Leire Díez, subida de pensiones 2027.
+- Sistema permanente (titular 10 dic): búsqueda diaria; lo extremadamente importante se publica el mismo día; lo secundario va a la cola plan/semana-cola.md y sale en el bloque 1 (jueves, lun–mié) o bloque 2 (lunes, jue–dom, con la actualización semanal de todas las secciones). Solo hechos verificables (fuente oficial o dos medios fiables).
+- Secciones tocadas: portada, /actualidad/, /gobierno/, menú, barra, páginas estáticas (cabecera), sitemap, D.updated 10 dic.
+
 ## 10 dic 2026 (noche) · Revisiones diarias 8–10 dic y preparación de «La semana» nº 2 (sin publicar)
 - Revisiones diarias 8, 9 y 10 dic: nada de nivel urgente (BOE: sentencias TC 72-74/2026 de amparo, traspasos de aeropuertos RD 1082/1083/2026, Ley Foral 17/2026; Consejo de Ministros 9 dic rutinario en funciones). No se publicó nada.
 - Titular 10 dic: «La semana» debe priorizar lo que importa a la gente (medidas del futuro Gobierno, polémicas por declaraciones, leyes; todos los partidos, primero los que gobiernan/presiden/oposición) y una página de noticias más visual, con foto adecuada y de calidad.
