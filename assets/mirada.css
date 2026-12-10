@@ -908,14 +908,14 @@ body{background:var(--bg)}.mk,.doc{display:none}.stage{padding:0}.app,.app.m{max
 @media (min-width:900px){.hm-g{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px}.hm-2{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.hm-res{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.hm-hd h1{font-size:40px}.hm-lead h2{font-size:32px}}
 @media (max-width:520px){.hm-hd h1{font-size:29px}.hm-lead h2{font-size:24px}.hm-n{grid-template-columns:96px minmax(0,1fr)}.hm-n img{width:96px;height:54px}}
 .sx-idx{margin:0 0 22px}.sx-idx ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:none}
-.sx-idx button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:22px 96px 1fr;gap:10px;align-items:center;width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.sx-idx button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .sx-idx button:hover,.sx-idx button:focus-visible{border-color:var(--ink);outline:none}
 .sx-idx img{width:96px;height:54px;object-fit:cover;border-radius:6px;display:block}
 .sx-in{font:700 15px/1 Newsreader,Georgia,serif;color:var(--ink3);text-align:center}
 .sx-idx em{display:block;font:600 11px/1.3 system-ui,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);margin-bottom:2px}
 .sx-idx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:600 15px/1.3 system-ui,sans-serif;color:var(--ink)}
 @media (min-width:900px){.sx-idx ol{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.sx-idx ol{gap:5px}.sx-idx button{grid-template-columns:16px 64px 1fr;gap:8px;padding:5px 6px}.sx-idx img{width:64px;height:40px}.sx-idx em{display:none}.sx-idx b{font-size:14px;line-height:1.28}.sxw .sx-hd h1{font-size:26px;margin-bottom:4px}.sxw .sx-hd .dek{font-size:14px;margin-bottom:10px}}
+@media (max-width:520px){.sx-idx ol{gap:5px}.sx-idx button{grid-template-columns:64px 1fr;gap:8px;padding:5px 6px}.sx-idx img{width:64px;height:40px}.sx-idx em{display:none}.sx-idx b{font-size:14px;line-height:1.28}.sxw .sx-hd h1{font-size:26px;margin-bottom:4px}.sxw .sx-hd .dek{font-size:14px;margin-bottom:10px}}
 .sx-also{margin:6px 0 0;font-size:13px;color:var(--ink3)}.sx-also a{color:inherit}
 
 
