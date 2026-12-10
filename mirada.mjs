@@ -20,13 +20,9 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
     html = html.slice(0, a) + (real || 'const SEM = { sim: true, n: 1, del: "2026-12-07", al: "2026-12-11", hechos: [], mas: [], prox: { f: "", t: "", src: null } };') + html.slice(b); }
   // «La semana» en producción: fotos de la edición desde SFT (con «imagen de archivo» si no es del acto), sin ediciones simuladas ni vista del correo
   { const SW = [
-      ["function semana() {\n  if (SEM.sim && !S.semmaq) return semPre();", "function semana() {\n  if (SEM.sim) return semPre();\n  SEM.hechos.forEach((x) => { const z = !x.foto && x.fo && SFT[x.fo]; if (z) x.foto = { ...z, pie: z.pie + (x.fo === \"cm1dic\" ? \"\" : \" (imagen de archivo)\"), alt: z.pie, web: /wikimedia/.test(z.url) ? \"Wikimedia Commons\" : \"fuente oficial\" }; });"],
-      ["Debajo, un gráfico propio con los datos de la fuente.", "Cuando hay cifras, un gráfico propio con los datos de la fuente."],
-      ["${L.length} noticias en ${SECS.length} secciones", "${L.length} noticias en ${new Set(L.map((x) => x.sec)).size} ${new Set(L.map((x) => x.sec)).size === 1 ? \"sección\" : \"secciones\"}"],
+      ["function semana() {\n  if (SEM.sim && !S.semmaq) return semPre();", "function semana() {\n  if (SEM.sim) return semPre();"],
     ];
     for (const [x, y] of SW) { if (html.split(x).length !== 2) throw new Error("mirada: no encuentro «" + x.slice(0, 50) + "»"); html = html.replace(x, y); }
-    html = html.replace(/\n  <div class="box"><p class="kick">Ediciones anteriores<\/p>[\s\S]*?\(simulación\)<\/p>`\)\.join\(""\)\}<\/div><\/aside><\/div>\n  <div class="sec2"><h2>Así llega por correo<\/h2>[\s\S]*?\$\{semMail\(\)\}`;/, "</aside></div>`;");
-    if (html.includes("Así llega por correo</h2>")) throw new Error("mirada: no pude quitar la vista del correo");
     const R0 = "const semRango = () => { const a = new Date(SEM.del + \"T12:00:00\"), b = new Date(SEM.al + \"T12:00:00\"); return `Del ${a.getDate()} al ${b.getDate()} de ${MESL[b.getMonth()]} de ${b.getFullYear()}`; };";
     if (!html.includes(R0)) throw new Error("mirada: no encuentro semRango");
     html = html.replace(R0, "const semRango = () => { const a = new Date(SEM.del + \"T12:00:00\"), b = new Date(SEM.al + \"T12:00:00\"); return `Del ${a.getDate()}${a.getMonth() !== b.getMonth() ? \" de \" + MESL[a.getMonth()] : \"\"} al ${b.getDate()} de ${MESL[b.getMonth()]} de ${b.getFullYear()}`; };");
