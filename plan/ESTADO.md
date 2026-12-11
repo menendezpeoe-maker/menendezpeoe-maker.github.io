@@ -1,5 +1,11 @@
 # Estado del plan (lo más reciente arriba)
 
+## 11 dic 2026 (01:50) · Desplazamiento fluido y revisión de encuadre (publicado)
+- Desplazamiento: html/body sin desplazamiento ni rebote (overscroll-behavior:none) y .scroll con overscroll contain; las tiras horizontales (pestañas, chips, filas) ya no capturan el gesto vertical; carruseles con snap «proximity». Rueda del ratón y teclado (AvPág, flechas, espacio) desplazan el contenido aunque el puntero esté en la cabecera, la franja o el menú lateral.
+- Actualidad sin numeración ni «de la más a la menos importante» (petición del titular, 00:26).
+- Gobierno: los 22 miembros en orden protocolario (presidente, vicepresidencias, ministerios por precedencia) y en dos columnas compactas en móvil. Políticos: selector Destacados/Cabezas/Diputados sin cortes y filtros de grupo en una línea deslizable. Agenda: la proclamación de electos («Pendiente») antes de la sesión constitutiva del 23 dic.
+- Barrido de 25 vistas a 390, 768 y 1440: sin desbordes horizontales ni errores; qa test+paginas 10/10, qa en directo OK.
+
 ## 11 dic 2026 (00:20) · Web por prioridades y «La semana» nº 2 publicadas
 - Orden del titular (10 dic): 1) La semana / Actualidad; 2) Gobierno actual y futuro, partidos y líderes; 3) test; 4) archivo 29N, debates y resto.
 - Portada: «Lo más importante de la semana» (noticia principal + 4), tarjetas Gobierno y Partidos y líderes, después resultados del 29N. Nueva URL /gobierno/ (las antiguas no cambian). Menú y barra móvil: Inicio · Actualidad · Gobierno · Quién es quién · Test. Pestañas fijas sin solapes al desplazar.
