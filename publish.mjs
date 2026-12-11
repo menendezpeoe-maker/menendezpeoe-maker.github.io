@@ -55,6 +55,9 @@ if (!existsSync("qa/redes") || !readdirSync("qa/redes").some((f) => f.endsWith("
 mkdirSync(`${OUT}/redes`, { recursive: true });
 for (const f of readdirSync("qa/redes").filter((f) => f.endsWith(".png"))) copyFileSync(`qa/redes/${f}`, `${OUT}/redes/${f}`);
 for (const f of readdirSync("assets/politicos").filter((f) => f.endsWith(".jpg"))) copyFileSync(`assets/politicos/${f}`, `${OUT}/assets/politicos/${f}`);
+// Fotos de «La semana» (con autor y licencia en app/semana.js)
+mkdirSync(`${OUT}/assets/semana`, { recursive: true });
+for (const f of readdirSync("assets/semana").filter((f) => f.endsWith(".webp"))) copyFileSync(`assets/semana/${f}`, `${OUT}/assets/semana/${f}`);
 // Ningún dato bancario puede acabar en la web pública
 for (const f of [`${OUT}/assets/papeleta.js`, "papeleta-29n.html", ...["preguntas", "partidos", "politicos"].map((n) => `data/${n}.json`)])
   if (/\b[A-Z]{2}\d{2}(?:[ -]?[A-Z0-9]{4}){3,7}\b/.test(readFileSync(f, "utf8"))) throw new Error(`${f} contiene algo con formato de IBAN`);
