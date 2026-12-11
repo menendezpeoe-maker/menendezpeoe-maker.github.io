@@ -849,6 +849,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .scroll{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}.scroll:focus{outline:none}
 .tabs,.sx,.tiles,.qlinks,.xrow,.mn-nav,.hbars-w,.faces{overflow-y:hidden;overscroll-behavior-x:contain}
 .xrow,.mn-nav{scroll-snap-type:x proximity}
+.sx-im .sx-tag{display:none}
 @container (max-width:760px){.gobg{grid-template-columns:1fr 1fr;gap:8px}.gobg .polc{flex-direction:column;gap:8px;padding:12px 10px}.gobg .av.lg{width:56px;height:56px;border-radius:12px}.gobg .polc-b>b{font-size:14px;line-height:1.25}.gobg .pc-tag{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}}
 .seg3 button{white-space:nowrap}.sg-n{font-weight:500;opacity:.7;margin-left:3px}
 @container (max-width:760px){.pgs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;max-width:100%}.pgs button{flex:none;white-space:nowrap;padding:7px 12px}.seg3{display:flex;width:100%}.seg3 button{flex:1 1 auto;padding:8px 6px;font-size:13.5px}}
