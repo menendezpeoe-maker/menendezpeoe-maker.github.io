@@ -844,6 +844,14 @@ details.acc>.hide-b,details.more>.hide-b{margin-top:0}
 @media print{.side,.bar,.top,.te-bar2,.te-afin,.te-da,.te-disc button,.totop,.toast{display:none!important}.scroll{overflow:visible!important;height:auto!important}.te-res{grid-template-columns:1fr}.card{break-inside:avoid;box-shadow:none}details>*{display:block}}
 @media (max-width:860px){.te-res{grid-template-columns:1fr}.te-how{grid-template-columns:1fr}}@media (max-width:560px){.te-cards{grid-template-columns:1fr}.te-ab{grid-template-columns:1fr}.te-t{font-size:22px}}
 body{background:var(--bg)}.mk,.doc{display:none}.stage{padding:0}.app,.app.m{max-width:none;width:100%;height:100vh;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none}
+/* Desplazamiento fluido (dic 2026): solo se desplaza el contenido; la página no rebota ni roba el gesto */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.scroll{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}.scroll:focus{outline:none}
+.tabs,.sx,.tiles,.qlinks,.xrow,.mn-nav,.hbars-w,.faces{overflow-y:hidden;overscroll-behavior-x:contain}
+.xrow,.mn-nav{scroll-snap-type:x proximity}
+@container (max-width:760px){.gobg{grid-template-columns:1fr 1fr;gap:8px}.gobg .polc{flex-direction:column;gap:8px;padding:12px 10px}.gobg .av.lg{width:56px;height:56px;border-radius:12px}.gobg .polc-b>b{font-size:14px;line-height:1.25}.gobg .pc-tag{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}}
+.seg3 button{white-space:nowrap}.sg-n{font-weight:500;opacity:.7;margin-left:3px}
+@container (max-width:760px){.pgs{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;max-width:100%}.pgs button{flex:none;white-space:nowrap;padding:7px 12px}.seg3{display:flex;width:100%}.seg3 button{flex:1 1 auto;padding:8px 6px;font-size:13.5px}}
 /* «La semana en política» (dic 2026): noticias con foto grande, «Qué significa para ti», «Quién dice qué» y «Lo que viene» */
 .sxw>*+*{margin-top:28px}.sx-hd h1{margin:14px 0 6px;font:600 38px/1.1 Newsreader,Georgia,serif;color:var(--ink);letter-spacing:-.01em}.sx-hd .dek{margin:0}
 .sx-min{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.sx-min ol{margin:0;padding:0;list-style:none;counter-reset:m;display:grid;gap:2px}
