@@ -1,5 +1,12 @@
 # Estado del plan (lo más reciente arriba)
 
+## 13 dic 2026 · Historias de la semana, cuenta atrás y «Suma escaños» (aprobado por el titular)
+- Revisión completa de las 29 vistas (390 y 1440 px). Propuesta con capturas y vídeo en project files test29n/auditoria/revision-13dic/; el titular la aprobó a las 17:22.
+- Portada: «La semana en historias» (fila de fotos; visor a pantalla completa con avance automático, dedo, teclado y compartir; vistas recordadas en localStorage `mp_st`), cuenta atrás al próximo paso de la agenda y hemiciclo interactivo «Suma escaños» (sustituye hemiciclo + tabla; da leyenda en móvil). Actualidad: botón «Verlas en historias».
+- `SEM.notas[].st`: etiqueta corta (1–3 palabras) de cada noticia para las historias; si falta, se usan las 3 primeras palabras del titular.
+- Correcciones: scrollIntoView desplazaba `div.main` y ocultaba la cabecera (se repone a 0), titulares del índice a 3 líneas, agenda (escrutinio en pasado; proclamación «En curso» tras la JEC 11–12 dic), contraste de «Datos abiertos» en Datos y método, zonas táctiles del pie, etiqueta «Gobierno».
+- Pruebas: mirada, paginas, stats, indices y el resto OK. Fallan e2e, share y rendimiento porque esperan `#start-btn` del test antiguo (papeleta), que ya no se publica: hay que actualizar esas baterías.
+
 ## 11 dic 2026 (01:50) · Desplazamiento fluido y revisión de encuadre (publicado)
 - Desplazamiento: html/body sin desplazamiento ni rebote (overscroll-behavior:none) y .scroll con overscroll contain; las tiras horizontales (pestañas, chips, filas) ya no capturan el gesto vertical; carruseles con snap «proximity». Rueda del ratón y teclado (AvPág, flechas, espacio) desplazan el contenido aunque el puntero esté en la cabecera, la franja o el menú lateral.
 - Actualidad sin numeración ni «de la más a la menos importante» (petición del titular, 00:26).
