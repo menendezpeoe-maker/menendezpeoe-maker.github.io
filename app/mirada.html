@@ -967,8 +967,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .st-i:focus-visible .st-r{outline:2px solid var(--ink);outline-offset:2px}
 .stv{position:fixed;inset:0;z-index:1000;background:rgba(6,7,10,.94);display:flex;align-items:center;justify-content:center;gap:18px;font-family:Inter,system-ui,sans-serif;color:#fff;animation:stin .2s ease-out}
 @keyframes stin{from{opacity:0}}
-.stv-c{position:relative;width:min(440px,100vw);height:100dvh;background:#121419;display:flex;flex-direction:column;overflow:hidden;animation:stup .22s ease-out}
-@keyframes stup{from{transform:translateY(16px) scale(.98)}}
+.stv-c{position:relative;width:min(440px,100vw);height:100dvh;background:#121419;display:flex;flex-direction:column;overflow:hidden;transform-origin:var(--ox,50%) var(--oy,50%);animation:stup .42s cubic-bezier(.2,.85,.25,1)}
+@keyframes stup{from{transform:scale(.14);opacity:0;border-radius:50%}}
 .stv-pb{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:4}
 .stv-pb i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
 .stv-pb i b{display:block;height:100%;width:0;background:#fff}.stv-pb i.done b{width:100%}
@@ -979,7 +979,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .stv-m{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.stv-k,.stv-d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stv-d{opacity:.85;font-size:12px}
 .stv-sh{all:unset;cursor:pointer;flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.stv-sh:focus-visible{outline:2px solid #fff}.stv-sh.ok{background:#f5c400;color:#0f1115}
 .stv-x{all:unset;cursor:pointer;flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:30px;line-height:1;border-radius:50%}.stv-x:focus-visible{outline:2px solid #fff}
-.stv-im{position:relative;flex:none;height:44%;background:#000;touch-action:none}
+.stv-im{position:relative;flex:none;height:auto;aspect-ratio:16/9;max-height:46%;background:#000;touch-action:none}
 .stv-im img{width:100%;height:100%;object-fit:cover;display:block}
 .stv-im:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.6),transparent 32%,transparent 66%,#121419)}
 .stv-cr{position:absolute;bottom:4px;left:16px;right:16px;margin:0;font-size:10.5px;color:rgba(255,255,255,.72);z-index:2}
@@ -1051,6 +1051,34 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .mr>span:nth-child(2){flex:1;min-width:0}.mr b{display:block;font-size:15px}.mr small{display:block;font-size:12.5px;color:#a9aeb9}.mr-a{font-size:22px;opacity:.5;transition:transform .2s}.mr:hover .mr-a{transform:translateX(3px);opacity:1}
 .mnx-f{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.mnx-f button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:13.5px;color:#e6e8ec}.mnx-f button:hover{background:rgba(255,255,255,.08)}.mnx-f svg{width:16px;height:16px}.mnx-f button:focus-visible{outline:2px solid #f5c400}
 @media (min-width:700px){.mnx-p{width:min(560px,100%);border-radius:0 0 0 22px;height:auto;max-height:100%;box-shadow:-20px 20px 60px rgba(0,0,0,.4)}.mnx-g{grid-template-columns:repeat(2,1fr)}.mt-a{min-height:220px}}
+
+
+/* 14 dic: transiciones de primera */
+::view-transition-old(root){animation:vt-out .16s ease-in both}
+::view-transition-new(root){animation:vt-in .42s cubic-bezier(.2,.75,.2,1) both}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+header.top{view-transition-name:mp-top}.tabbar{view-transition-name:mp-bar}.side{view-transition-name:mp-side}
+::view-transition-group(mp-top),::view-transition-group(mp-bar),::view-transition-group(mp-side){animation:none}
+::view-transition-old(mp-top),::view-transition-old(mp-bar),::view-transition-old(mp-side){display:none}::view-transition-new(mp-top),::view-transition-new(mp-bar),::view-transition-new(mp-side){animation:none}
+.stv-im img{animation:stimg .45s cubic-bezier(.2,.75,.2,1) both}@keyframes stimg{from{opacity:0;transform:scale(1.06)}}
+.stv-t>*{animation:sttx .45s cubic-bezier(.2,.75,.2,1) both}.stv-t>*:nth-child(2){animation-delay:.06s}.stv-t>*:nth-child(3){animation-delay:.12s}.stv-t>*:nth-child(n+4){animation-delay:.16s}
+@keyframes sttx{from{opacity:0;transform:translateY(10px)}}
+.tabbar button{position:relative}.tabbar button svg{position:relative;z-index:1}
+.tabbar button[aria-current=page]{box-shadow:none}
+.tabbar button[aria-current=page]:before{content:"";position:absolute;top:3px;left:50%;width:52px;height:30px;margin-left:-26px;border-radius:15px;background:color-mix(in srgb,var(--ink) 10%,transparent);animation:pill .4s cubic-bezier(.3,1.4,.5,1)}
+.tabbar button.t[aria-current=page]:before{background:color-mix(in srgb,#f5c400 30%,transparent)}
+@keyframes pill{from{transform:scaleX(.3);opacity:0}}
+.chip,.mj-p,.hm-p,.st-i,.mt,.mr,.sx-play,.pulso{-webkit-tap-highlight-color:transparent}
+.chip:active,.mj-p:active,.hm-p:active,.sx-play:active,.pulso:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),.stv-im img,.stv-t>*,.tabbar button:before{animation:none!important}}
+/* 14 dic: portada ordenada */
+.hm-hd{margin-bottom:12px}.hm .st-w{margin:0 0 18px}.hm .st-k{display:none}
+.hm-g{grid-template-columns:1fr!important}
+@media (min-width:900px){.hm-lh{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}.hm-lb .sx-m{margin-top:0}}
+.hm-more{margin:16px 0 0}
+.hm-p{grid-template-columns:44px minmax(0,1fr) auto}
+.hm-pa{flex:none;font:700 11px/1 Inter,sans-serif;padding:5px 8px;border-radius:999px;color:#fff;background:var(--pc);letter-spacing:.02em;white-space:nowrap}
+.hm-p em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;line-height:1.3}
 /* 14 dic: animaciones de la interfaz */
 .scroll.vin>*{animation:vin .5s cubic-bezier(.2,.75,.2,1) both}
 .scroll.vin>*:nth-child(2){animation-delay:.05s}.scroll.vin>*:nth-child(3){animation-delay:.1s}.scroll.vin>*:nth-child(4){animation-delay:.15s}.scroll.vin>*:nth-child(n+5){animation-delay:.2s}
@@ -1282,7 +1310,8 @@ let POPPED = false;
 const back = () => { if (!STACK.length) return go("inicio"); const prev = JSON.parse(STACK.pop()), top = prev._top || 0; delete prev._top; NAV = true; EXP.clear(); S = prev; draw(); const sc = $(".scroll", app); if (sc) sc.scrollTop = top; };
 const goBack = () => { POPPED = false; try { history.back(); } catch (_) {} setTimeout(() => { if (!POPPED) back(); }, 180); };
 let PICK = false; try { PICK = !!localStorage.getItem("mp_prov"); } catch (_) {}
-const go = (v, extra = {}) => { if (v === "temas" && !("area" in extra)) extra = { ...extra, area: "", openQ: null }; if (v === "congreso") v = "instituciones"; if (v === "presupuestos") { v = "explica"; extra = { ...extra, ex: "presupuestos" }; } if (v === "provincia" && extra.prov) PICK = true; push(); NAV = true; EXP.clear(); S = { ...S, v, dr: null, pal: false, menu: false, ...extra }; draw(); const sc = $(".scroll", app); if (sc) sc.scrollTop = 0; };
+let VTON = false;
+const go = (v, extra = {}) => { if (v === "temas" && !("area" in extra)) extra = { ...extra, area: "", openQ: null }; if (v === "congreso") v = "instituciones"; if (v === "presupuestos") { v = "explica"; extra = { ...extra, ex: "presupuestos" }; } if (v === "provincia" && extra.prov) PICK = true; push(); NAV = true; EXP.clear(); S = { ...S, v, dr: null, pal: false, menu: false, ...extra }; const run = () => { draw(); const sc = $(".scroll", app); if (sc) sc.scrollTop = 0; }; if (!VTON && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden) { VTON = true; const t = document.startViewTransition(run); t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {}); t.finished.catch(() => {}).finally(() => { VTON = false; }); } else run(); };
 addEventListener("popstate", () => { POPPED = true; back(); });
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
 try { const p = localStorage.getItem("mp_prov"); if (p && D.seats[p]) { S.prov = p; S.cprov = p; } } catch (_) {}
@@ -1629,7 +1658,7 @@ const resH1 = () => { if (!HAS) return "Resultados del 29N: se publican desde la
   return ELEC.estado === "parcial" ? `${esc(a.l)} va en cabeza con ${a.e} escaños, con el ${String(ELEC.escrutado).replace(".", ",")} % escrutado` : `${esc(a.l)}, primera fuerza con ${a.e} escaños${abs ? " y mayoría absoluta" : "; nadie alcanza la mayoría absoluta"}`; };
 const resDek = () => { if (!HAS) return "El Ministerio del Interior publica el recuento provisional desde el cierre de los colegios. Mientras tanto, como referencia fechada, el Congreso elegido el 23 de julio de 2023."; const [a, b] = CUR.parties;
   return `${esc(b.l)}, con ${b.e}, es la segunda fuerza. ${a.e >= 176 ? "Con mayoría absoluta, su candidato puede ser investido solo con sus votos." : "Para investir a un presidente hacen falta 176 síes en la primera votación o más síes que noes en la segunda."}`; };
-const nextSteps = (n = 4) => { const i = Math.max(0, AG.indexOf(agLast() || AG[0])); return `<ol class="ns">${AG.slice(i, i + n).map((a) => { const done = a.f && a.f < TODAY, nx = a === agNext(); return `<li class="${done ? "done" : nx ? "nx" : a.f ? "" : "tbd"}"><b>${a.cu}${nx ? "<em>Próximo</em>" : ""}</b><span>${esc(a.t)}</span><a class="asrc" href="${esc(a.src.url)}" target="_blank" rel="noopener">${esc(a.src.label)} ↗</a></li>`; }).join("")}</ol>`; };
+const nextSteps = (n = 4) => { const i = Math.max(0, AG.indexOf(agLast() || AG[0])); return `<ol class="ns">${AG.slice(i, i + n).map((a) => { const done = a.f && a.f < TODAY, nx = a === agNext(); return `<li class="${done ? "done" : nx ? "nx" : a.f ? "" : "tbd"}"><b>${a.cu}${nx ? "<em>" + (dDiff(a.f) <= 0 ? "Hoy" : dDiff(a.f) === 1 ? "Mañana" : "En " + dDiff(a.f) + " días") + "</em>" : ""}</b><span>${esc(a.t)}</span><a class="asrc" href="${esc(a.src.url)}" target="_blank" rel="noopener">${esc(a.src.label)} ↗</a></li>`; }).join("")}</ol>`; };
 const tband = () => `<section class="tband" aria-labelledby="tb-h"><div><p class="kick">Test político</p><h2 id="tb-h">¿Con qué candidaturas coincides?</h2><p>Las mismas preguntas del Test 29N, comparadas con ${D.parties.length} candidaturas. Mide coincidencia temática: no recomienda voto ni es una encuesta. Tus respuestas no salen de tu navegador.</p></div><div class="tbm">${TMODES.map(([k, t, n, m], i) => `<a href="${testUrl(k)}" class="${i === 0 ? "rec" : ""}"><b>${t}</b><span>${n} preguntas · ${m} min</span></a>`).join("")}</div></section>`;
 const xlist = (ids, title, more) => { const L = ids.map((id) => EXPL.find((e) => e[0] === id)).filter(Boolean); return `<div class="sec2"><h2>${title}</h2><button class="lnk" data-go="explica">${more} →</button></div><ol class="xl">${L.map(([id, t, s, , , k], i) => `<li><button data-go="explica" data-s="ex=${id}"><span class="n">${i + 1}</span><span><b>${t}</b><span>${esc(s)}</span></span><em>${esc(k)}</em></button></li>`).join("")}</ol>`; };
 const foot2 = () => `<div class="foot2"><div><p class="kick">Archivo del 29N</p>${[["programas", `${Object.keys(D.programas.pub).length} programas de campaña`], ["debates", `${D.debates.lista.length} debates y entrevistas`], ["guia", "Cómo se votó"]].map(([v, t]) => `<button class="chip" data-go="${v}">${t}</button>`).join("")}</div><div><p class="kick">Quién responde</p><p style="margin:0 0 6px">Responsable editorial: <b style="color:var(--ink)">David Rey</b>. Se financia con sus fondos propios, sin publicidad ni dinero de partidos.</p><button class="lnk" data-go="metodo">Método y datos</button> · <button class="lnk" data-go="sobre">Avisar de un error</button></div></div>`;
@@ -1764,6 +1793,7 @@ const stOpen = (i, from) => { const N = semNorm().filter((x) => x.foto); if (!N.
   const el = document.createElement("div"); el.className = "stv"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "La semana en historias");
   el.innerHTML = '<button class="stv-a l" data-stn="-1" aria-label="Historia anterior">‹</button><div class="stv-c"><div class="stv-pb">' + N.map(() => "<i><b></b></i>").join("") + '</div><div class="stv-h"><span class="stv-m"><span class="stv-k"></span><span class="stv-d"></span></span><button class="stv-sh" aria-label="Compartir esta noticia"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6h14v-6"/></svg></button><button class="stv-x" aria-label="Cerrar">×</button></div><div class="stv-im"></div><button class="stv-z l" data-stn="-1" aria-label="Historia anterior"></button><button class="stv-z r" data-stn="1" aria-label="Historia siguiente"></button><div class="stv-t"></div></div><button class="stv-a r" data-stn="1" aria-label="Historia siguiente">›</button>';
   document.body.appendChild(el);
+  if (from && from.querySelector) { const o = (from.querySelector(".st-r") || from).getBoundingClientRect(), c = el.querySelector(".stv-c").getBoundingClientRect(); el.style.setProperty("--ox", (o.left + o.width / 2 - c.left) + "px"); el.style.setProperty("--oy", (o.top + o.height / 2 - c.top) + "px"); }
   STV = { el, N, i: 0, from, sw: 0, key: (e) => { if (e.key === "Escape") stClose(); else if (e.key === "ArrowRight") stShow(STV.i + 1); else if (e.key === "ArrowLeft") stShow(STV.i - 1); } };
   document.addEventListener("keydown", STV.key);
   el.addEventListener("animationend", (e) => { const p = e.target.parentElement; if (STV && p && p.classList.contains("cur") && p.parentElement.classList.contains("stv-pb")) stShow(STV.i + 1); });
@@ -1803,15 +1833,15 @@ function inicio() {
   if (!SEM.sim) { const N = semNorm(), [L0, ...R0] = N, lead = L0.foto;
     const LID = (id) => { const l = D.pols.filter((x) => x.party === id && inG(x, "lid")); return l.find((x) => /^(President|Coordinador|Secretari)/.test(x.role)) || l[0]; };
     const GOB = D.pols.filter((x) => inG(x, "gob")), PRE = GOB[0];
-    return '<div class="mast"><b>' + fLarga(TODAY) + "</b><span>La semana en política · nº " + SEM.n + " · " + semRango() + "</span></div>" + simTag() + pulso() + stories(N) +
-    '<section class="hm" aria-labelledby="hm-h"><div class="hm-hd"><h1 id="hm-h">Lo más importante de la semana</h1><button class="lnk" data-go="semana">Las ' + N.length + " noticias, explicadas →</button></div>" +
-    '<div class="hm-g"><article class="hm-lead">' + (lead ? '<button class="hm-a" data-go="semana" data-sxj="' + L0.id + '" tabindex="-1" aria-hidden="true"><span class="sx-im"><img src="' + esc(lead.src) + '" alt="" width="640" height="360"><span class="sx-tag">' + secIco(L0.sec) + esc(SECN[L0.sec] || "") + "</span></span></button>" : "") + sxM(L0) + '<h2><button data-go="semana" data-sxj="' + L0.id + '">' + esc(L0.t) + '</button></h2><p class="sx-e">' + esc(L0.qp) + "</p>" + sxTi(L0) + "</article>" +
-    '<div class="hm-side">' + R0.slice(0, 4).map((x) => '<button class="hm-n" data-go="semana" data-sxj="' + x.id + '">' + (x.foto ? '<img src="' + esc(x.foto.src) + '" alt="" width="128" height="72" loading="lazy">' : "") + "<span><em>" + esc(SECN[x.sec] || "") + "</em><b>" + esc(x.t) + "</b></span></button>").join("") + '<button class="cta hm-cta" data-go="semana">Ver toda la semana →</button></div></div></section>' +
+    return '<div class="mast"><b>' + fLarga(TODAY) + "</b><span>La semana en política · nº " + SEM.n + " · " + semRango() + "</span></div>" + simTag() +
+    '<section class="hm" aria-labelledby="hm-h"><div class="hm-hd"><h1 id="hm-h">Lo más importante de la semana</h1><button class="lnk" data-go="semana">Las ' + N.length + " noticias, explicadas →</button></div>" + stories(N) +
+    '<div class="hm-g"><article class="hm-lead' + (lead ? " hm-lh" : "") + '">' + (lead ? '<button class="hm-a" data-go="semana" data-sxj="' + L0.id + '" tabindex="-1" aria-hidden="true"><span class="sx-im"><img src="' + esc(lead.src) + '" alt="" width="640" height="360"><span class="sx-tag">' + secIco(L0.sec) + esc(SECN[L0.sec] || "") + "</span></span></button>" : "") + '<div class="hm-lb">' + sxM(L0) + '<h2><button data-go="semana" data-sxj="' + L0.id + '">' + esc(L0.t) + '</button></h2><p class="sx-e">' + esc(L0.qp) + "</p>" + sxTi(L0) + "</div></article>" +
+    '</div><p class="hm-more"><button class="cta" data-go="semana">Ver las ' + N.length + ' noticias de la semana →</button></p></section>' +
     '<div class="hm-2"><section class="hm-gob" aria-labelledby="hm-gob-h"><p class="kick">Gobierno</p><h2 id="hm-gob-h">España tiene un Gobierno en funciones</h2>' + (PRE ? '<div class="hm-pre">' + av(PRE, "lg") + "<p><b>" + esc(PRE.name) + "</b>" + esc(PRE.role) + "</p></div>" : "") + '<p class="note">Desde el BOE del 1 de diciembre, hasta que el Congreso invista a un nuevo presidente. Lo siguiente:</p>' + nextSteps(3) + '<p class="sx-l"><button class="cta" data-go="gobierno">El Gobierno y cómo se forma el nuevo →</button></p></section>' +
-    '<section class="hm-par" aria-labelledby="hm-par-h"><p class="kick">Partidos y líderes</p><h2 id="hm-par-h">Quién es quién en el nuevo Congreso</h2><div class="hm-pl">' + (HAS ? CUR.parties.slice(0, 6) : []).map((p) => { const l = LID(p.id); return '<button class="hm-p" data-go="ficha" data-s="pid=' + p.id + '" style="--pc:' + p.c + '">' + (l ? av(l, "") : "") + "<span><b>" + esc(p.l) + "</b><em>" + (l ? esc(l.name) : "") + '</em></span><span class="hm-e"><b>' + p.e + "</b>escaños</span></button>"; }).join("") + '</div><p class="sx-l"><button class="lnk" data-go="partidos">Todos los partidos →</button> · <button class="lnk" data-go="politicos">Los rostros de la política →</button></p></section></div>' +
+    '<section class="hm-par" aria-labelledby="hm-par-h"><p class="kick">Partidos y líderes</p><h2 id="hm-par-h">Quién lidera cada partido</h2><div class="hm-pl">' + (HAS ? CUR.parties.slice(0, 6) : []).map((p) => { const l = LID(p.id); return '<button class="hm-p" data-go="ficha" data-s="pid=' + p.id + '" style="--pc:' + p.c + '">' + (l ? av(l, "") : "") + "<span><b>" + (l ? esc(l.name) : esc(p.l)) + "</b><em>" + (l ? esc(l.role) : "") + '</em></span><span class="hm-pa">' + esc(p.l) + "</span></button>"; }).join("") + '</div><p class="sx-l"><button class="lnk" data-go="partidos">Todos los partidos →</button> · <button class="lnk" data-go="politicos">Los rostros de la política →</button></p></section></div>' +
     tband() +
     '<div class="sec2"><h2>Elecciones del 29N</h2><button class="lnk" data-go="resultados">Todos los resultados →</button></div><div class="hm-res"><article class="wk2-lead"><h2 class="hm-rt">' + resH1() + '</h2><p class="dek">' + resDek() + "</p>" + resSeal() + (HAS ? mjBox(T) : "") + '</article><div class="hm-prov">' + prov + "</div></div>" +
-    xlist(["investidura", "ley-dhondt", "como-se-hace-una-ley"], "Para entender la política de estos días", "Todos los explicadores") + foot2(); }
+    xlist(["investidura", "ley-dhondt", "como-se-hace-una-ley"], "Para entender la política de estos días", "Todos los explicadores"); }
   return `<div class="mast"><b>${fLarga(TODAY)}</b><span>Test 29N es ahora Mirada Política</span></div>${simTag()}
   <section class="wk2" aria-labelledby="wk2-h"><div class="wk2-h"><h2 id="wk2-h" class="kick">Lo más importante de la semana</h2><span>${fDM(WK.del)} – ${fLarga(WK.al).replace(/^\S+ /, "")}</span></div>
   <div class="wk2-g"><article class="wk2-lead"><p class="nc-k">Elecciones generales del 29N · Congreso</p><h1 class="hx-t">${resH1()}</h1><p class="dek">${resDek()}</p>${resSeal()}
@@ -2381,7 +2411,7 @@ let RVO = null;
 const cntUp = (b) => { if (b.dataset.cd) return; b.dataset.cd = 1; const n = +b.textContent.replace(/\D/g, ""); if (!n || RM()) return; const t0 = performance.now(), T = 800; const f = (t) => { const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(n * e); if (k < 1) requestAnimationFrame(f); else b.textContent = n; }; b.textContent = 0; requestAnimationFrame(f); };
 function motion(sc, isNew) {
   if (RM()) return;
-  if (isNew) { sc.classList.remove("vin"); void sc.offsetWidth; sc.classList.add("vin"); clearTimeout(motion.t); motion.t = setTimeout(() => sc.classList.remove("vin"), 1500); }
+  if (isNew && !VTON) { sc.classList.remove("vin"); void sc.offsetWidth; sc.classList.add("vin"); clearTimeout(motion.t); motion.t = setTimeout(() => sc.classList.remove("vin"), 1500); }
   if (!("IntersectionObserver" in window)) return;
   if (RVO) RVO.disconnect();
   RVO = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const x = e.target; x.classList.add("rvi"); x.querySelectorAll(".hm-e b,.mj-p b,.sx-d b").forEach(cntUp); RVO.unobserve(x); }), { root: sc, rootMargin: "0px 0px -8% 0px", threshold: 0.08 });

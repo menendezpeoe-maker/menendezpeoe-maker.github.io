@@ -46,7 +46,7 @@ console.log("Rutas");
   await p.goto(SITE + code, { waitUntil: "networkidle" });
   ok(await p.evaluate((ids) => { const S = __mp.st(), TA = __mp.ta(); return S.v === "test" && TA[ids[0]] === 1 && TA[ids[1]] === 0 && TA[ids[2]] === 5 && __mp.imp().has(ids[2]); }, [bank.questions[0].id, bank.questions[12].id, bank.questions[13].id]), "un resultado compartido con el test anterior (/#r2…) se abre en el test nuevo con las mismas respuestas");
   await p.goto(SITE, { waitUntil: "networkidle" });
-  await p.evaluate(() => __mp.go("resultados")); ok(new URL(p.url()).pathname === "/resultados/" && /Resultados/.test(await p.title()), "al navegar a Resultados la dirección pasa a /resultados/");
+  await p.evaluate(() => __mp.go("resultados")); await p.waitForTimeout(300); ok(new URL(p.url()).pathname === "/resultados/" && /Resultados/.test(await p.title()), "al navegar a Resultados la dirección pasa a /resultados/");
   await p.evaluate(() => __mp.go("partidos")); ok(new URL(p.url()).pathname === "/", "las vistas sin ruta propia quedan en la portada");
   await p.goBack(); await p.waitForTimeout(400); ok(await p.evaluate(() => __mp.st().v) === "resultados", "el botón Atrás vuelve a la vista anterior");
   ok(!errs.length, `sin errores${errs.length ? ": " + errs.slice(0, 4).join(" | ") : ""}`);
