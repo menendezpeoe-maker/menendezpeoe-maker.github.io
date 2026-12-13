@@ -1012,6 +1012,65 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 .sx-idx b{-webkit-line-clamp:3}
 .dband{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:14px 0;text-decoration:none;color:inherit}.dband svg{width:22px;height:22px;flex:none}
 .ns .asrc,.ag .asrc{padding:3px 0}
+
+/* 14 dic: menú de secciones nuevo */
+.mnx{position:fixed;inset:0;z-index:60;background:rgba(10,11,14,.35);display:flex;justify-content:flex-end;align-items:flex-start}
+.mnx-p{position:relative;width:100%;height:100%;overflow-y:auto;overscroll-behavior:contain;background:#0f1115;color:#fff;padding:14px 16px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;
+  background-image:radial-gradient(120% 60% at 100% 0%,rgba(245,196,0,.16),transparent 60%),radial-gradient(80% 50% at 0% 100%,rgba(29,111,196,.18),transparent 60%);
+  clip-path:circle(0 at var(--mx,calc(100% - 30px)) var(--my,30px));animation:mnxo .55s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes mnxo{to{clip-path:circle(150% at var(--mx,calc(100% - 30px)) var(--my,30px))}}
+.mnx.out .mnx-p{animation:mnxc .25s cubic-bezier(.6,0,.8,.4) forwards;clip-path:circle(150% at var(--mx,calc(100% - 30px)) var(--my,30px))}
+@keyframes mnxc{to{clip-path:circle(0 at var(--mx,calc(100% - 30px)) var(--my,30px))}}
+.mnx-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.mnx-t{font:600 22px/1.1 Newsreader,Georgia,serif;letter-spacing:-.005em}
+.mnx-x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1);font-size:18px;animation:mnxr .5s .15s cubic-bezier(.2,.8,.2,1) both}.mnx-x:hover{background:rgba(255,255,255,.2)}.mnx-x:focus-visible{outline:2px solid #fff}
+@keyframes mnxr{from{transform:rotate(-90deg) scale(.4);opacity:0}}
+.mnx [style*="--d"]{animation:mtin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) * 40ms + 160ms)}
+@keyframes mtin{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.mnx-pu .pulso{margin:0 0 14px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#d6d9e0}.mnx-pu .pulso b{color:#fff}.mnx-pu .pl-a{color:#f5c400}
+.mnx-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:164px;padding:14px 36px 14px 14px;border-radius:18px;background:#1b1e25;color:#fff;isolation:isolate;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.mt:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(0,0,0,.8)}.mt:active{transform:scale(.97)}.mt:focus-visible{outline:2px solid #f5c400;outline-offset:2px}
+.mt b{font:600 22px/1.05 Newsreader,Georgia,serif}.mt-k{font:700 10.5px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.8}.mt-s{font-size:12.5px;line-height:1.3;opacity:.85}
+.mt-go{position:absolute;bottom:12px;right:14px;font-size:18px;opacity:.7;transition:transform .2s}.mt:hover .mt-go{transform:translateX(3px)}
+.mt-a{grid-column:1/-1;min-height:190px}
+.mt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.08);animation:kb 9s ease-out forwards}
+.mt-a:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,17,21,.1) 20%,rgba(15,17,21,.92))}
+@keyframes kb{to{transform:scale(1)}}
+.mt-t{background:#f5c400;color:#0f1115}.mt-ic{position:absolute;top:12px;left:14px;width:38px;height:38px;border-radius:11px;background:#0f1115;color:#f5c400;display:grid;place-items:center}.mt-ic svg{width:22px;height:22px}
+.mt-g .mt-av{position:absolute;top:12px;left:14px;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #1b1e25,0 0 0 5px rgba(255,255,255,.25)}
+.mt-st{position:absolute;top:14px;left:14px;display:flex}.mt-st .av{width:34px;height:34px;border-radius:50%;object-fit:cover;margin-right:-9px;box-shadow:0 0 0 2.5px #1b1e25;animation:mtin .45s cubic-bezier(.2,.8,.2,1) both}
+.mt-st .av:nth-child(2){animation-delay:.3s}.mt-st .av:nth-child(3){animation-delay:.36s}.mt-st .av:nth-child(4){animation-delay:.42s}.mt-st .av:nth-child(5){animation-delay:.48s}.mt-st .av:nth-child(6){animation-delay:.54s}
+.mt-st .avi{display:grid;place-items:center;font-size:11px;background:#333;color:#fff}
+.mt-e{min-height:164px}.mt-e .mt-bar{right:14px;top:18px}
+.mt-bar{position:absolute;top:16px;left:14px;right:44px;height:10px;border-radius:5px;overflow:hidden;display:flex;gap:2px}.mt-bar i{transform-origin:left;animation:bar .9s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bar{from{transform:scaleX(0)}}
+.mnx-r{margin:12px 0 0;border-radius:18px;background:rgba(255,255,255,.05);overflow:hidden}
+.mr{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);transition:background .15s}.mr:last-child{border-bottom:0}.mr:hover{background:rgba(255,255,255,.06)}.mr:focus-visible{outline:2px solid #f5c400;outline-offset:-2px}
+.mr-i{width:36px;height:36px;flex:none;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center}.mr-i svg{width:19px;height:19px}
+.mr>span:nth-child(2){flex:1;min-width:0}.mr b{display:block;font-size:15px}.mr small{display:block;font-size:12.5px;color:#a9aeb9}.mr-a{font-size:22px;opacity:.5;transition:transform .2s}.mr:hover .mr-a{transform:translateX(3px);opacity:1}
+.mnx-f{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.mnx-f button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:13.5px;color:#e6e8ec}.mnx-f button:hover{background:rgba(255,255,255,.08)}.mnx-f svg{width:16px;height:16px}.mnx-f button:focus-visible{outline:2px solid #f5c400}
+@media (min-width:700px){.mnx-p{width:min(560px,100%);border-radius:0 0 0 22px;height:auto;max-height:100%;box-shadow:-20px 20px 60px rgba(0,0,0,.4)}.mnx-g{grid-template-columns:repeat(2,1fr)}.mt-a{min-height:220px}}
+/* 14 dic: animaciones de la interfaz */
+.scroll.vin>*{animation:vin .5s cubic-bezier(.2,.75,.2,1) both}
+.scroll.vin>*:nth-child(2){animation-delay:.05s}.scroll.vin>*:nth-child(3){animation-delay:.1s}.scroll.vin>*:nth-child(4){animation-delay:.15s}.scroll.vin>*:nth-child(n+5){animation-delay:.2s}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.75,.2,1),transform .6s cubic-bezier(.2,.75,.2,1)}.rv.rvi{opacity:1;transform:none}
+.hemi circle{transform-box:fill-box;transform-origin:center}
+.scroll.vin .hemi circle,.rv.rvi .hemi circle{animation:seat .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 2.2ms)}
+@keyframes seat{from{transform:scale(0);opacity:0}}
+.hm-lead .sx-im img{animation:kb 14s ease-out both;transform:scale(1.06)}
+.sx-im{overflow:hidden}
+.fr-top{transform-origin:left;animation:bar 1s .1s cubic-bezier(.2,.8,.2,1) both}
+.st-i:not(.seen) .st-r{animation:ring 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ring{from{transform:rotate(-120deg) scale(.85);opacity:0}}
+.tabbar button svg{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.tabbar button:active svg{transform:scale(.85)}
+.tabbar button[aria-current=page] svg{animation:tbp .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tbp{40%{transform:translateY(-4px) scale(1.12)}}
+.hm-n,.hm-p,.polc,.mj-p,.sx-idx button{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,border-color .15s}
+@media (hover:hover){.hm-n:hover,.hm-p:hover,.polc:hover{transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}.hm-lead:hover .sx-im img{transform:scale(1.03);transition:transform .8s}}
+.cta{transition:transform .15s,box-shadow .15s}.cta:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.mnx-p,.mnx [style*="--d"],.mnx-x,.mt-bg,.mt-bar i,.mt-st .av,.scroll.vin>*,.hemi circle,.hm-lead .sx-im img,.fr-top,.st-i .st-r,.tabbar svg{animation:none!important}.mnx-p{clip-path:none}.rv{opacity:1;transform:none}}
 </style><style id="llevate">
 .te-ash{margin:0}.te-ashc{margin-top:14px;padding:16px 18px}
 .te-ash-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:6px}.te-ash-h b{display:block;font-family:var(--serif,Newsreader,Georgia,serif);font-size:19px;font-weight:600}.te-ash-h span{font-size:13px;color:var(--ink3)}.te-ash-h .lnk{white-space:nowrap;font-size:13px}
@@ -1247,8 +1306,22 @@ function shell(body) {
   </div></div>${S.dr ? drawer() : ""}${S.pal ? palette() : ""}${S.menu ? menuSheet() : ""}${S.ui ? uiSheet() : ""}<div class="toast" role="status" aria-live="polite"></div>`;
 }
 function menuSheet() {
-  return `<div class="dr sheet" data-close><div role="dialog" aria-label="Secciones"><button class="x" data-close aria-label="Cerrar">✕</button><h2 style="margin:4px 0 14px">Todas las secciones</h2><button class="chip" data-uiopen style="margin-bottom:4px">${ico("aa")} Ajustes de lectura: tema oscuro y letra grande</button>
-  ${[...NAVG, NAVX].map(([h, l]) => `<p class="eyebrow" style="margin:12px 0 8px">${h || "Empieza aquí"}</p><div class="mgrid">${l.map(([id, t, ic, n]) => `<button data-go="${id}">${ico(ic)}<b>${t}</b>${n != null ? `<small>${n}</small>` : ""}</button>`).join("")}</div>`).join("")}</div></div>`;
+  const N = !SEM.sim ? semNorm() : [], L0 = N.find((x) => x.foto), PRE = D.pols.filter((x) => inG(x, "gob"))[0];
+  const LD = (HAS ? CUR.parties.slice(0, 6) : []).map((p) => { const l = D.pols.filter((x) => x.party === p.id && inG(x, "lid")); return l.find((x) => /^(President|Coordinador|Secretari)/.test(x.role)) || l[0]; }).filter(Boolean);
+  const P = HAS ? CUR.parties.filter((p) => p.e) : [], tot = P.reduce((a, p) => a + p.e, 0) || 1;
+  let d = 0; const D_ = () => ' style="--d:' + d++ + '"';
+  const big = [
+    ["semana", "mt-a", (L0 ? '<img class="mt-bg" src="' + esc(L0.foto.src) + '" alt="" loading="lazy">' : "") + '<span class="mt-k">La semana · nº ' + SEM.n + "</span><b>Actualidad</b><span class=\"mt-s\">" + N.length + " noticias explicadas, con su fuente</span>"],
+    ["test", "mt-t", '<span class="mt-ic">' + ico("test") + '</span><span class="mt-k">3 minutos</span><b>Test político</b><span class="mt-s">¿Con qué candidaturas coincides?</span>'],
+    ["gobierno", "mt-g", (PRE ? av(PRE, "mt-av") : "") + '<span class="mt-k">En funciones</span><b>Gobierno</b><span class="mt-s">Quién gobierna y cómo se forma el nuevo</span>'],
+    ["partidos", "mt-q", '<span class="mt-st">' + LD.map((l) => av(l, "")).join("") + '</span><span class="mt-k">Partidos y líderes</span><b>Quién es quién</b><span class="mt-s">Rostros, cargos y propuestas</span>'],
+    ["resultados", "mt-e", '<span class="mt-bar">' + P.map((p) => '<i style="flex:' + p.e + ";background:" + p.c + '"></i>').join("") + '</span><span class="mt-k">29N · ' + tot + ' escaños</span><b>Elecciones</b><span class="mt-s">Resultados y provincias</span>']];
+  const rows = [["temas", "tema", "Temas", D.qs.length + " preguntas, partido a partido"], ["explica", "glos", "Entender la política", "Explicado en un minuto"], ["provincia", "prov", "Mi provincia", "Tus diputados y tu resultado"], ["inicio", "home", "Inicio", "Lo más importante, de un vistazo"]];
+  return '<div class="mnx" data-close><div class="mnx-p" role="dialog" aria-modal="true" aria-label="Todas las secciones"><div class="mnx-h"><span class="mnx-t">Explora Mirada Política</span><button class="mnx-x" data-close aria-label="Cerrar">✕</button></div>' +
+    '<div class="mnx-pu"' + D_() + ">" + pulso() + "</div>" +
+    '<div class="mnx-g">' + big.map(([id, c, h]) => '<button class="mt ' + c + '" data-go="' + id + '"' + D_() + ">" + h + '<span class="mt-go" aria-hidden="true">→</span></button>').join("") + "</div>" +
+    '<div class="mnx-r">' + rows.map(([id, ic, t, n]) => '<button class="mr" data-go="' + id + '"' + D_() + '><span class="mr-i">' + ico(ic) + "</span><span><b>" + t + "</b><small>" + n + '</small></span><span class="mr-a" aria-hidden="true">›</span></button>').join("") + "</div>" +
+    '<div class="mnx-f"' + D_() + '><button data-pal>' + ico("srch") + 'Buscar</button><button data-uiopen>' + ico("aa") + 'Ajustes de lectura</button><button data-go="sobre">Quién la hace</button><button data-go="metodo">Datos y método</button></div></div></div>';
 }
 const miniBar = (q) => { const c = [0, 0, 0, 0, 0, 0]; Object.values(q.pos).forEach((v) => c[v]++); const t = c.reduce((a, b) => a + b, 0) || 1; return `<span class="mini" title="Reparto de posturas">${[5, 4, 3, 2, 1].map((v) => `<i class="c${v}" style="width:${100 * c[v] / t}%"></i>`).join("")}</span>`; };
 const pTable = (q) => `<details class="ptab"><summary>Ver cada postura con su fuente y cómo se obtuvo (${Object.keys(q.pos).length})</summary><div class="tw"><table><thead><tr><th>Candidatura</th><th>Postura</th><th>Cómo se obtuvo</th><th>Evidencia</th></tr></thead><tbody>${D.parties.map((p) => { const v = q.pos[p.id], s = q.src[p.id]; return `<tr style="cursor:default"><td>${pb(p)}</td><td>${v != null ? lbl(q, v) : '<span class="note">Sin postura</span>'}</td><td class="note">${v == null ? "Desconocida" : q.est.includes(p.id) ? "Deducida" : "Explícita"}</td><td>${s ? `<a class="lnk" href="${esc(s[0])}" target="_blank" rel="noopener">${srcLbl(s)} ↗</a>` : v != null ? '<span class="note">Pendiente de documentar</span>' : "—"}</td></tr>`; }).join("")}</tbody></table></div></details>`;
@@ -1355,7 +1428,7 @@ function hemi(parties, small) {
   seats.sort((x, y) => y.a - x.a || x.r - y.r);
   let i = 0; const col = []; parties.forEach((p) => { for (let k = 0; k < p.e; k++) col.push(p); });
   const W = 200, H = 108, cx = 100, cy = 102, sc = 96, dr = small ? 3.1 : 2.55;
-  return `<svg viewBox="0 0 ${W} ${H}" class="hemi" role="img" aria-label="Hemiciclo de ${total} escaños">${seats.map((s) => `<circle cx="${(cx + Math.cos(s.a) * s.r * sc).toFixed(1)}" cy="${(cy - Math.sin(s.a) * s.r * sc).toFixed(1)}" r="${dr}" fill="${(col[i] || {}).c || "#ddd"}" data-p="${(col[i++] || {}).id || ""}"/>`).join("")}
+  return `<svg viewBox="0 0 ${W} ${H}" class="hemi" role="img" aria-label="Hemiciclo de ${total} escaños">${seats.map((s, k) => `<circle style="--i:${k}" cx="${(cx + Math.cos(s.a) * s.r * sc).toFixed(1)}" cy="${(cy - Math.sin(s.a) * s.r * sc).toFixed(1)}" r="${dr}" fill="${(col[i] || {}).c || "#ddd"}" data-p="${(col[i++] || {}).id || ""}"/>`).join("")}
     <line x1="${cx}" y1="4" x2="${cx}" y2="${cy}" stroke="#0f1115" stroke-dasharray="2 2" stroke-width=".6"/><text x="${cx}" y="${cy - 4}" text-anchor="middle" class="hm-t">${total}</text></svg>`;
 }
 const MESL = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -2301,6 +2374,22 @@ function palette() {
   return `<div class="pal" data-close><div><input data-bind="palq" placeholder="Busca PSOE, Ayuso, vivienda, Sevilla, D'Hondt…" value="${esc(S.palq)}" aria-label="Buscar"><ul>${res.map((r, i) => `<li><button class="${i === 0 ? "on" : ""}" data-go="${r.go}" data-s="${esc(r.s)}">${r.pre || ""}<span>${esc(r.l)}</span><small>${esc(r.k)}</small></button></li>`).join("") || '<li class="empty">Sin resultados</li>'}</ul></div></div>`;
 }
 let NAV = false; const EXP = new Set();
+
+// ── 14 dic: animaciones (entrada de sección, aparición al desplazar, cifras)
+const RM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let RVO = null;
+const cntUp = (b) => { if (b.dataset.cd) return; b.dataset.cd = 1; const n = +b.textContent.replace(/\D/g, ""); if (!n || RM()) return; const t0 = performance.now(), T = 800; const f = (t) => { const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(n * e); if (k < 1) requestAnimationFrame(f); else b.textContent = n; }; b.textContent = 0; requestAnimationFrame(f); };
+function motion(sc, isNew) {
+  if (RM()) return;
+  if (isNew) { sc.classList.remove("vin"); void sc.offsetWidth; sc.classList.add("vin"); clearTimeout(motion.t); motion.t = setTimeout(() => sc.classList.remove("vin"), 1500); }
+  if (!("IntersectionObserver" in window)) return;
+  if (RVO) RVO.disconnect();
+  RVO = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const x = e.target; x.classList.add("rvi"); x.querySelectorAll(".hm-e b,.mj-p b,.sx-d b").forEach(cntUp); RVO.unobserve(x); }), { root: sc, rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  const H = sc.getBoundingClientRect().bottom;
+  sc.querySelectorAll(".hm-2>section,.tband,.hm-res,.mj,.xl,.foot2,.sx-c,.sx-g>article,.card,.polc,.sech,.wk2-v,.qrow,.glc,.st-w").forEach((x) => { if (x.dataset.rv) return; x.dataset.rv = 1; if (x.getBoundingClientRect().top < H - 10) { x.classList.add("rvi"); x.querySelectorAll(".hm-e b").forEach(cntUp); return; } x.classList.add("rv"); RVO.observe(x); });
+  setTimeout(() => sc.querySelectorAll(".rv:not(.rvi)").forEach((x) => { if (x.getBoundingClientRect().top < sc.getBoundingClientRect().bottom) x.classList.add("rvi"); }), 1500);
+}
+let LASTV = null;
 function draw() {
   const f = document.activeElement?.dataset?.bind, pos = document.activeElement?.selectionStart;
   const old = $(".scroll", app), top = old ? old.scrollTop : 0;
@@ -2318,6 +2407,7 @@ function draw() {
     if (sc) sc.scrollTop = top;
   }
   if (sc) { sc.addEventListener("scroll", toTopState, { passive: true }); toTopState(); }
+  if (sc) motion(sc, S.v !== LASTV); LASTV = S.v;
   if (sc) { sc.tabIndex = -1; if (!S.pal && (document.activeElement === document.body || !app.contains(document.activeElement))) sc.focus({ preventScroll: true }); }
   if (S.pal) { const i = $(".pal input", app); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   else if (f && ["pq", "cq", "gq"].includes(f)) { const i = $(`[data-bind="${f}"]`, app); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
@@ -2364,12 +2454,13 @@ app.addEventListener("click", (e) => {
   const u = t.closest("[data-ui]"); if (u) { const [k, v] = u.dataset.ui.split("="); UI[k] = v; store("mp_" + k, v); applyUI(); return draw(); }
   const mo = t.closest("[data-more]"); if (mo) { const k = mo.dataset.more, was = EXP.has(k); if (was) EXP.delete(k); else EXP.add(k); draw(); if (was) reveal(`[data-k="${k}"]`); return; }
   const cd = t.closest("[data-close-d]"); if (cd) { const dt = cd.closest("details"); dt.open = false; reveal(dt); return; }
+  if (t.matches("[data-close]") && S.menu && $(".mnx", app) && !matchMedia("(prefers-reduced-motion: reduce)").matches) { $(".mnx", app).classList.add("out"); setTimeout(() => { S.menu = false; draw(); }, 230); return; }
   if (t.matches("[data-close]")) { S.dr = null; S.pal = false; S.menu = false; S.ui = false; return draw(); }
   const el = t.closest("[data-go],[data-s],[data-pal],[data-menu],[data-cell],[data-q],[data-qi],[data-swap]");
   if (!el) return;
   const d = el.dataset;
-  if ("pal" in d) { S.pal = true; S.palq = ""; return draw(); }
-  if ("menu" in d) { S.menu = true; return draw(); }
+  if ("pal" in d) { S.menu = false; S.pal = true; S.palq = ""; return draw(); }
+  if ("menu" in d) { const r = el.getBoundingClientRect(), a = app.getBoundingClientRect(); app.style.setProperty("--mx", (r.left + r.width / 2 - a.left) + "px"); app.style.setProperty("--my", (r.top + r.height / 2 - a.top) + "px"); S.menu = true; return draw(); }
   if (d.cell && !d.go) { S.dr = d.cell; return draw(); }
   if (d.q) { const was = S.openQ === d.q; S.openQ = was ? null : d.q; draw(); if (was) reveal(`.qrow [data-q="${d.q}"]`); return; }
   if (d.qi) { S.qi += +d.qi; return draw(); }
