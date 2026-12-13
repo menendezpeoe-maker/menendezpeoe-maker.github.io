@@ -1,6 +1,6 @@
 # Estado del plan (lo más reciente arriba)
 
-## 13 dic 2026 · Historias de la semana, cuenta atrás y «Suma escaños» (aprobado por el titular)
+## 13 dic 2026 (18:20) · Historias de la semana, cuenta atrás y «Suma escaños» (publicado, main 26b6bede)
 - Revisión completa de las 29 vistas (390 y 1440 px). Propuesta con capturas y vídeo en project files test29n/auditoria/revision-13dic/; el titular la aprobó a las 17:22.
 - Portada: «La semana en historias» (fila de fotos; visor a pantalla completa con avance automático, dedo, teclado y compartir; vistas recordadas en localStorage `mp_st`), cuenta atrás al próximo paso de la agenda y hemiciclo interactivo «Suma escaños» (sustituye hemiciclo + tabla; da leyenda en móvil). Actualidad: botón «Verlas en historias».
 - `SEM.notas[].st`: etiqueta corta (1–3 palabras) de cada noticia para las historias; si falta, se usan las 3 primeras palabras del titular.
