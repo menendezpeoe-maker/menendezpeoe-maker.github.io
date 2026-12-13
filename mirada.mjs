@@ -90,7 +90,7 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   // Acceso de solo lectura para qa/mirada.mjs (la aplicación vive dentro de una función)
   const HOOK = "window.__mp = { go: (v, x) => go(v, x), st: () => S, ta: () => TA, imp: () => TIMP, views: () => Object.keys(VIEWS), d: () => D };\n";
   js = js.replace(ANCHOR, SYNC + BOOT + HOOK + ANCHOR);
-  css += "\n/* producción: pie con todas las páginas */\n.sm2{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.sm2 div{display:flex;flex-wrap:wrap;gap:6px 16px}.sm2 a{color:var(--ink2);font-size:13.5px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.sm2 a:hover{color:var(--ink);text-decoration-color:currentColor}.sm2-u{margin:10px 0 0;font-size:12.5px;color:var(--ink3)}\n";
+  css += "\n/* producción: pie con todas las páginas */\n.sm2{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.sm2 div{display:flex;flex-wrap:wrap;gap:2px 16px}.sm2 div a{display:inline-block;padding:6px 0}.sm2 a{color:var(--ink2);font-size:13.5px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.sm2 a:hover{color:var(--ink);text-decoration-color:currentColor}.sm2-u{margin:10px 0 0;font-size:12.5px;color:var(--ink3)}\n";
   writeFileSync(`${OUT}/assets/mirada.css`, css);
   writeFileSync(`${OUT}/assets/mirada.js`, js);
   copyFileSync("assets/mirada-fonts.css", `${OUT}/assets/mirada-fonts.css`);
