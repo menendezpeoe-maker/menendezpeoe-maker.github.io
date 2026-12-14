@@ -1,5 +1,11 @@
 # Estado del plan (lo más reciente arriba)
 
+## 14 dic 2026 (14:15) · «La semana» nº 3 (14–20 dic) y actualización semanal
+- app/semana.js: nº 3 con 16 noticias en una sola lista (etiqueta `st` en todas). Principal: reunión Sánchez–Feijóo (más de dos horas; Bolaños y Diego Rubio coordinarán el traspaso; nota de la Moncloa vía elDiario.es + Demócrata, Mundiario, The Objective, OKDIARIO). Nuevas: JEC voto exterior (35 provincias) y Melilla, PP–Vox, Puigdemont, PP y amnistía, Caso Leire, Armengol/congreso PSOE, Gernika, dependencia CLM (Ley 8/2026), conflicto Senado–Gobierno en el TC, Landaluce.
+- Fotos nuevas WebP 1280×720 en assets/semana/: senado, landaluce, melilla, gernika, garcia-page (Commons, autor y licencia en el pie). Puigdemont, Amnistía y Caso Leire sin foto (Commons devolvió 429): el índice muestra una ficha con la etiqueta.
+- app/mirada.html: D.updated 14 dic; Puigdemont (vuelta el 12 dic); Bolaños coordina el traspaso; índice de Actualidad con ficha `.sx-ph` para noticias sin foto.
+- plan/semana-cola.md: quitadas las publicadas. Pruebas: qa/mirada TODO OK en local.
+
 ## 14 dic 2026 (01:35) · Animaciones, tipografía, colores y repaso de secciones (publicado tras visto bueno del titular, 01:13)
 - Propuestas con capturas y vídeo en project files test29n/auditoria/propuesta-mirada/borrador-animaciones-14dic/ (v2 y v3).
 - Menú de secciones nuevo (panel oscuro con apertura circular y fichas visuales), transiciones entre vistas (View Transitions), revelado al desplazar, cifras que cuentan, historias que se abren desde su círculo con la foto entera, barra inferior con indicador animado. Todo se desactiva con «reducir movimiento».
