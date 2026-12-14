@@ -1,5 +1,10 @@
 # Estado del plan (lo más reciente arriba)
 
+## 14 dic 2026 (19:30) · Archivo de semanas anteriores, programación y «Explicado en 1 minuto» (petición del titular, 18:43 y 18:45)
+- Actualidad: las ediciones anteriores no se borran. SEM.arch (nº 2 y nº 1, recuperadas del historial de app/semana.js) se muestra plegada en «Semanas anteriores», al final. El nº 3 solo lleva noticias nuevas (las 4 de la semana pasada pasan al archivo): 12 noticias.
+- Programación: búsqueda diaria a las 20:37 (martes a domingo; publica el mismo día si es muy importante), bloque los jueves (20:37) y edición nueva los lunes (09:17), que pasa la anterior a SEM.arch.
+- Explicado en 1 minuto: de 8 a 14. Nuevos (URL /explicado/<id>/): gobierno-en-funciones, sesion-constitutiva, como-se-forma-el-gobierno, escrutinio-y-proclamacion, voto-exterior, como-se-elige-el-senado, comprobados con el texto consolidado del BOE (CE 68.6, 69, 72, 98–101; Ley 50/1997 art. 21; LOREG 75, 103–114, 165–166). Corregido el adelanto electoral (54 días tras la convocatoria, LOREG art. 42). Arreglada la lectura fácil, que no salía en 7 de los 8 (claves antiguas en LF), y el enlace roto ex=presupuestos. Portada: «Para entender la política de estos días» = Gobierno en funciones, Sesión constitutiva, Investidura.
+
 ## 14 dic 2026 (14:15) · «La semana» nº 3 (14–20 dic) y actualización semanal
 - app/semana.js: nº 3 con 16 noticias en una sola lista (etiqueta `st` en todas). Principal: reunión Sánchez–Feijóo (más de dos horas; Bolaños y Diego Rubio coordinarán el traspaso; nota de la Moncloa vía elDiario.es + Demócrata, Mundiario, The Objective, OKDIARIO). Nuevas: JEC voto exterior (35 provincias) y Melilla, PP–Vox, Puigdemont, PP y amnistía, Caso Leire, Armengol/congreso PSOE, Gernika, dependencia CLM (Ley 8/2026), conflicto Senado–Gobierno en el TC, Landaluce.
 - Fotos nuevas WebP 1280×720 en assets/semana/: senado, landaluce, melilla, gernika, garcia-page (Commons, autor y licencia en el pie). Puigdemont, Amnistía y Caso Leire sin foto (Commons devolvió 429): el índice muestra una ficha con la etiqueta.

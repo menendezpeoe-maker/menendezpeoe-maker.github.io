@@ -2,7 +2,21 @@
 // Formato: [id (URL /explicado/<id>/), título, subtítulo, icono, pasos, dato clave, fuentes [[etiqueta, url]]]. Solo texto de la ley.
 const CE = "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229";
 const LOREG = "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672";
+const LG = "https://www.boe.es/buscar/act.php?id=BOE-A-1997-25336";
 export const EXPLICADORES = [
+  ["gobierno-en-funciones", "Gobierno en funciones", "Qué puede y qué no puede hacer el Gobierno saliente", "glos", [
+    "Tras unas elecciones generales, el Gobierno cesa, pero sigue «en funciones» hasta que toma posesión el nuevo.",
+    "Se limita al despacho ordinario de los asuntos públicos. Solo puede ir más allá por urgencia o interés general, y debe justificarlo expresamente.",
+    "No puede aprobar el proyecto de Presupuestos ni presentar proyectos de ley al Congreso o al Senado.",
+    "El presidente en funciones no puede proponer la disolución de las Cortes, plantear una cuestión de confianza ni proponer un referéndum consultivo.",
+    "Debe facilitar la formación del nuevo Gobierno y el traspaso de poderes."],
+    "Solo gestión ordinaria hasta que tome posesión el nuevo Gobierno", [["CE, art. 101", CE + "#a101"], ["Ley 50/1997 del Gobierno, art. 21", LG + "#a21"]]],
+  ["sesion-constitutiva", "Sesión constitutiva de las Cortes", "El primer día de la nueva legislatura", "cal", [
+    "El Congreso elegido tiene que reunirse dentro de los 25 días siguientes a las elecciones. Tras el 29N, el 23 de diciembre de 2026.",
+    "Ese día, el Congreso y el Senado eligen a su presidente y a los demás miembros de su Mesa.",
+    "Los diputados y senadores juran o prometen acatar la Constitución para tomar posesión de su escaño.",
+    "Después, el Rey abre la ronda de consultas con los representantes de los partidos para proponer un candidato a la investidura."],
+    "Congreso y Senado se constituyen el 23 de diciembre de 2026", [["CE, arts. 68.6, 72 y 99", CE + "#a68"], ["LOREG, art. 108", LOREG + "#a108"], ["Real Decreto 806/2026", "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20742"]]],
   ["investidura", "Investidura", "Cómo se elige al presidente del Gobierno", "elec", [
     "El Rey consulta a los representantes de los grupos políticos y propone un candidato a través de la presidencia del Congreso.",
     "El candidato expone su programa ante el Congreso y pide la confianza de la Cámara.",
@@ -10,6 +24,14 @@ export const EXPLICADORES = [
     "Si no la logra, 48 horas después basta con mayoría simple: más síes que noes.",
     "Si a los dos meses de la primera votación nadie la ha obtenido, se disuelven las Cortes y se repiten las elecciones."],
     "176 síes en la 1.ª votación, o más síes que noes en la 2.ª", [["CE, art. 99", CE + "#a99"]]],
+  ["como-se-forma-el-gobierno", "Cómo se forma el Gobierno", "Del presidente investido a los ministros", "test", [
+    "Cuando un candidato gana la investidura, el Rey lo nombra presidente del Gobierno.",
+    "El presidente propone a los ministros y el Rey los nombra. También los separa del cargo a propuesta del presidente.",
+    "El Gobierno lo forman el presidente, los vicepresidentes si los hay, los ministros y los demás miembros que diga la ley.",
+    "Un Gobierno de coalición tiene ministros de más de un partido. La Constitución no lo regula: depende de los acuerdos entre partidos.",
+    "Un pacto de investidura o de legislatura compromete votos en el Congreso, pero no ministros.",
+    "Los nombramientos se publican en el BOE y el nuevo Gobierno toma posesión. Desde ese momento, el anterior deja de estar en funciones."],
+    "El presidente elige a sus ministros", [["CE, arts. 98, 99, 100 y 101", CE + "#a98"]]],
   ["mocion-de-censura", "Moción de censura", "Cómo el Congreso puede cambiar de presidente", "cmp", [
     "La presenta al menos una décima parte de los diputados: 35.",
     "Es «constructiva»: tiene que incluir un candidato a presidente.",
@@ -51,6 +73,28 @@ export const EXPLICADORES = [
     "El presidente puede disolver las Cortes, bajo su exclusiva responsabilidad y tras deliberarlo con el Consejo de Ministros.",
     "No puede hacerlo si hay una moción de censura en trámite.",
     "Tampoco antes de un año desde la disolución anterior, salvo si fracasa la investidura.",
-    "Las elecciones se celebran entre 30 y 60 días después de la convocatoria."],
-    "Elecciones entre 30 y 60 días después", [["CE, arts. 68 y 115", CE + "#a115"]]],
+    "Las elecciones se celebran el día 54 después de publicarse el decreto de convocatoria en el BOE."],
+    "Elecciones 54 días después de la convocatoria", [["CE, art. 115", CE + "#a115"], ["LOREG, art. 42", LOREG + "#a42"]]],
+  ["escrutinio-y-proclamacion", "Del recuento a los electos", "Escrutinio general, reclamaciones y proclamación", "data", [
+    "La noche electoral solo hay un recuento provisional. El oficial es el escrutinio general de cada junta electoral provincial, que empieza el quinto día después de la votación.",
+    "Es un acto público: la junta no puede anular actas ni votos, y debe terminar como muy tarde el octavo día.",
+    "Ese mismo día se cuentan los votos de los españoles que viven en el extranjero (CERA).",
+    "Los partidos tienen un día para reclamar. La junta resuelve en un día y se puede recurrir a la Junta Electoral Central.",
+    "Después, la junta proclama a los diputados y senadores electos.",
+    "La proclamación se puede recurrir ante el Tribunal Supremo en tres días (recurso contencioso-electoral), y su sentencia, ante el Constitucional en amparo."],
+    "Escrutinio oficial: del 5.º al 8.º día después de votar", [["LOREG, arts. 103–108", LOREG + "#a103"], ["LOREG, arts. 109–114", LOREG + "#a109"]]],
+  ["voto-exterior", "Voto desde el extranjero", "Cómo votan los españoles que viven fuera (CERA)", "elec", [
+    "Votan los españoles inscritos como residentes en el extranjero (censo CERA). Desde 2022 no hace falta pedir el voto: la documentación llega de oficio.",
+    "Pueden votar en urna en su consulado o embajada, entre el octavo y el tercer día antes de las elecciones.",
+    "O por correo, enviando el sobre al consulado. Tiene que llegar como tarde el quinto día antes de las elecciones.",
+    "El consulado sella y remite los votos, que llegan a las juntas electorales provinciales.",
+    "Se meten en la urna y se cuentan el día del escrutinio general, unos días después de las elecciones. Por eso pueden cambiar algún escaño respecto a la noche electoral."],
+    "Se cuenta en el escrutinio general, no la noche electoral", [["LOREG, art. 75", LOREG + "#a75"]]],
+  ["como-se-elige-el-senado", "Cómo se elige el Senado", "Senadores por provincia, islas y comunidades", "data", [
+    "Cada provincia elige 4 senadores. Gran Canaria, Mallorca y Tenerife eligen 3; Ceuta y Melilla, 2; y el resto de islas, 1 cada una.",
+    "Desde 2026, Ibiza y Formentera eligen un senador cada una por separado: en total, 209 senadores de elección directa.",
+    "En una provincia se puede votar hasta a 3 candidatos, de cualquier partido. Salen los 4 más votados.",
+    "Además, cada parlamento autonómico designa 1 senador más otro por cada millón de habitantes.",
+    "El Senado se elige para cuatro años y es la Cámara de representación territorial."],
+    "209 senadores elegidos en las urnas, más los autonómicos", [["CE, art. 69", CE + "#a69"], ["LOREG, arts. 165 y 166", LOREG + "#a165"]]],
 ];

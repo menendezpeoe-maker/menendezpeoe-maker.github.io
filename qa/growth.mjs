@@ -7,6 +7,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const BASE = process.env.BASE || "http://127.0.0.1:8765/_local.html";
 import { SITE as PUB } from "../sitio.mjs";
+import { EXPLICADORES } from "../src/explicadores.src.mjs";
 const SITE = (process.env.SITE || "http://127.0.0.1:8766/").replace(/\/?$/, "/");
 const bank = JSON.parse(fs.readFileSync(new URL("../data/preguntas.json", import.meta.url)));
 const pd = JSON.parse(fs.readFileSync(new URL("../data/partidos.json", import.meta.url)));
@@ -64,7 +65,7 @@ console.log("Páginas por candidatura y por tema");
   const { ctx, page } = await newPage();
   const sitemap = await (await fetch(SITE + "sitemap.xml")).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  ok(locs.length === 1 + pd.parties.length + bank.areas.length + 3 + bank.questions.length + 1 + 10 + 1 + 1 + 2 + 53 + 1 + 1 + 7 + 2 + 1 + 1 + 9 /* explicado/ + 8 explicadores */ + 4 /* /test/, /resultados/, /actualidad/, /gobierno/ */, `el sitemap incluye la portada y las ${locs.length - 1} páginas nuevas`);
+  ok(locs.length === 1 + pd.parties.length + bank.areas.length + 3 + bank.questions.length + 1 + 10 + 1 + 1 + 2 + 53 + 1 + 1 + 7 + 2 + 1 + 1 + 1 + EXPLICADORES.length /* explicado/ + explicadores */ + 4 /* /test/, /resultados/, /actualidad/, /gobierno/ */, `el sitemap incluye la portada y las ${locs.length - 1} páginas nuevas`);
   const paths = locs.map((u) => new URL(u).pathname);
   let bad = [], estOk = true, srcOk = true, canon = true;
   for (const pid of pd.order) {
