@@ -101,7 +101,7 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   const body = `\n${NOSCRIPT}\n<div class="stage"><div class="app" id="app"></div></div>\n`;
   const ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">`;
   const LD = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", name: "Mirada Política", alternateName: ["Test 29N"], url: SITE, inLanguage: "es" }, { "@type": "Organization", name: "Mirada Política", url: SITE, logo: SITE + "icon-512.png" }] }).replace(/</g, "\\u003c")}</script>`;
-  const FONT = readdirSync("assets/fonts").find((f) => /^Inter-var-latin-[0-9a-f]+\.woff2$/.test(f));
+  const FONT = readdirSync("assets/fonts").find((f) => /^Onest-var-latin-[0-9a-f]+\.woff2$/.test(f));
   if (!FONT) throw new Error("mirada: falta la tipografía Inter");
   const ROUTES = [
     { path: "", view: "inicio", title: "Mirada Política · Noticias de la semana, Gobierno, partidos y test político", desc: "La política de España explicada cada semana: noticias que te afectan, Gobierno, partidos y líderes, el 29N y el test político. No te dice a quién votar." },
