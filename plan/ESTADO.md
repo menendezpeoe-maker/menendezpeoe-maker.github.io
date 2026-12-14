@@ -1,5 +1,13 @@
 # Estado del plan (lo más reciente arriba)
 
+## 14 dic 2026 (01:35) · Animaciones, tipografía, colores y repaso de secciones (publicado tras visto bueno del titular, 01:13)
+- Propuestas con capturas y vídeo en project files test29n/auditoria/propuesta-mirada/borrador-animaciones-14dic/ (v2 y v3).
+- Menú de secciones nuevo (panel oscuro con apertura circular y fichas visuales), transiciones entre vistas (View Transitions), revelado al desplazar, cifras que cuentan, historias que se abren desde su círculo con la foto entera, barra inferior con indicador animado. Todo se desactiva con «reducir movimiento».
+- Portada sin repeticiones: titular de la semana → historias → noticia principal → Gobierno (cuenta atrás) → «Quién lidera cada partido» (sin escaños; solo en «Suma escaños»).
+- Tipografía Fraunces (titulares) + Onest (texto), propias en assets/fonts (assets/mirada-fonts.css). Paleta: papel #f7f4ec, tinta #12151c, enlaces ámbar #8a5a00, marca #f5c400 (ningún color de partido).
+- Foto de Pedro Sánchez reencuadrada desde el original de Commons. Actualidad en PC: foto principal 16:9 entera, en dos columnas. Títulos: Glosario, Autonomías; «Quién la hace».
+- qa/mirada.mjs espera 300 ms tras go() (el redibujado va dentro de la transición). Pruebas: mirada OK; barrido de encuadre 29 vistas 390/1440 OK.
+
 ## 13 dic 2026 (18:50) · Quitado el registro de correcciones vacío de «Quién la hace» (petición del titular; main 1c8fe3cb)
 
 ## 13 dic 2026 (18:20) · Historias de la semana, cuenta atrás y «Suma escaños» (publicado, main 26b6bede)
