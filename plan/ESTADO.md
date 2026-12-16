@@ -1,5 +1,8 @@
 # Estado del plan (lo más reciente arriba)
 
+## 16 dic 2026 (21:10) · Noticia del día: pensiones +3,5 % en 2027 (Real Decreto-ley 46/2026, BOE de hoy)
+- Búsqueda diaria: el RDL 46/2026 (revalorización de pensiones) se publica el mismo día por ser una norma relevante; 2.ª en la lista, sin foto (ficha «Pensiones»), con enlace al explicador del decreto-ley. SEM.upd y D.updated → 16 dic. Resto, a la cola para el bloque del jueves.
+
 ## 14 dic 2026 (19:30) · Archivo de semanas anteriores, programación y «Explicado en 1 minuto» (petición del titular, 18:43 y 18:45)
 - Actualidad: las ediciones anteriores no se borran. SEM.arch (nº 2 y nº 1, recuperadas del historial de app/semana.js) se muestra plegada en «Semanas anteriores», al final. El nº 3 solo lleva noticias nuevas (las 4 de la semana pasada pasan al archivo): 12 noticias.
 - Programación: búsqueda diaria a las 20:37 (martes a domingo; publica el mismo día si es muy importante), bloque los jueves (20:37) y edición nueva los lunes (09:17), que pasa la anterior a SEM.arch.
