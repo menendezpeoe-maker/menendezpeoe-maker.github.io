@@ -1,5 +1,8 @@
 # Estado del plan (lo más reciente arriba)
 
+## 17 dic 2026 (21:00) · Bloque del jueves de «La semana» nº 3
+- Nuevas: detenido un concejal del PP de Ribeira (operación Nemiña) y un concejal del PSOE de Zaragoza (caso Forestalia), con el mismo formato y la presunción de inocencia (norma del titular del 15 dic). La principal suma el equipo del PP (Ezcurra y Varela) y el representante de Vox. Sin fotos nuevas (fichas con etiqueta). 15 noticias. Cola limpiada.
+
 ## 16 dic 2026 (21:10) · Noticia del día: pensiones +3,5 % en 2027 (Real Decreto-ley 46/2026, BOE de hoy)
 - Búsqueda diaria: el RDL 46/2026 (revalorización de pensiones) se publica el mismo día por ser una norma relevante; 2.ª en la lista, sin foto (ficha «Pensiones»), con enlace al explicador del decreto-ley. SEM.upd y D.updated → 16 dic. Resto, a la cola para el bloque del jueves.
 
