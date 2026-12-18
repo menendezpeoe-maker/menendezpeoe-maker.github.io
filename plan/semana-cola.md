@@ -21,3 +21,10 @@ Formato: `- AAAA-MM-DD · titular · fuente 1 (URL) · fuente 2 (URL) · importa
 - Nota 13 dic: domingo sin BOE (API 404). Nada extremadamente importante que publicar hoy: la proclamación de electos la hacen las juntas provinciales en los próximos días; si se confirma, entra el lunes.
 
 - 2026-12-17 · Pendientes de confirmar: pensiones mínimas suben hasta un 14,2 % (solo RTVC); PSOE debate si Patxi López sigue de portavoz (Artículo 14); Vox participa en el traspaso «solo como observador» (moncloa.com).
+
+- 2026-12-18 · Búsqueda diaria (viernes 20:37): nada extremadamente importante.
+  - BOE 18 dic: Real Decreto 1099/2026, de 16 de diciembre, modifica el Reglamento de Armas (Interior) · BOE sumario 20261218 · media
+  - PP y Vox avanzan en el acuerdo programático sin abordar aún la fórmula de gobierno · Demócrata (https://www.democrata.es/politica/pp-y-vox-avanzan-en-el-acuerdo-programatico-sin-abordar-aun-su-formula-de-gobierno/) · Vozpópuli: negocian acelerar un acuerdo de investidura entre el 4 y el 11 de enero (https://www.vozpopuli.com/espana/politica/pp-y-vox-negocian-para-acelerar-un-acuerdo-de-investidura-entre-el-4-y-el-11-de-enero.html) · alta (confirmar fechas exactas)
+  - Abascal avisa de que Feijóo tendrá que cambiar su política en Europa (pacto PP–socialistas en Bruselas); Génova le resta importancia · Vozpópuli (https://www.vozpopuli.com/espana/politica/bache-en-la-negociacion-entre-pp-y-vox-abascal-dice-que-feijoo-tendra-que-cambiar-su-politica-en-europa.html) · falta 2.ª fuente · alta
+  - 15 dic: Feijóo involucra a Abascal en el traspaso de poderes · Artículo 14 (https://www.articulo14.es/politica/feijoo-involucra-a-abascal-en-el-traspaso-de-poderes-en-plena-ebullicion-de-las-negociaciones-del-programa-20261215.html) · ya cubierto en parte por la noticia del traspaso; actualizar
+  - Foto prevista: Feijóo y Abascal (Commons, retratos lado a lado)
