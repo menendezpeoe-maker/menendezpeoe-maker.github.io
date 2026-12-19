@@ -1,5 +1,9 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-19 · La semana nº 3: Fiscalía Europea y Vox
+- Petición del titular (01:38): revisar noticias nuevas. Publicada arriba la investigación de la Fiscalía Europea (EPPO, comunicado 17 dic) sobre contratos de la delegación de Vox en el PE y la petición de levantar la inmunidad de Buxadé; voces EPPO, Vox (Demócrata) y PSOE (Pilar Bernabé, El Español). Foto: retrato oficial del PE (Commons) en assets/semana/buxade.webp. upd → 2026-12-19. Resto (PP–Vox acuerdo programático, RD 1099/2026 armas) en cola para el lunes 21.
+- Secciones tocadas: app/semana.js (Actualidad, historias, portada). qa mirada local TODO OK.
+
 ## 17 dic 2026 (21:00) · Bloque del jueves de «La semana» nº 3
 - Nuevas: detenido un concejal del PP de Ribeira (operación Nemiña) y un concejal del PSOE de Zaragoza (caso Forestalia), con el mismo formato y la presunción de inocencia (norma del titular del 15 dic). La principal suma el equipo del PP (Ezcurra y Varela) y el representante de Vox. Sin fotos nuevas (fichas con etiqueta). 15 noticias. Cola limpiada.
 
