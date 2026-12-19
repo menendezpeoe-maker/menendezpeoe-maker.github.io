@@ -1227,5 +1227,43 @@ a,[data-go].lnk{text-underline-offset:3px}
 
 @media (max-width:560px){.hbars-w{overflow:visible;margin:0;padding:0}.hbars{min-width:0;gap:2px}.hb-v{font-size:8.5px;letter-spacing:-.02em}.hb-y{font-size:9px}.hb:nth-child(even) .hb-y{visibility:hidden}.hb:last-child .hb-y{visibility:visible;font-weight:700}}
 
+
+/* Pulido 19 dic 2026: misma base, menos adorno de plantilla y movimiento más sobrio. */
+/* Tarjetas: el color del partido queda en su etiqueta, no en franjas laterales */
+.pcard:before,.polc:before{display:none}
+.hm-p,.hm-p:hover{border-left:1px solid var(--line)}
+.pcard,.polc,.hm-p{transition:border-color .2s,transform .12s ease-out,box-shadow .2s}
+.pcard:hover,.polc:hover,.hm-p:hover{border-color:var(--ink3)}
+.pcard:active,.polc:active,.hm-p:active{transform:scale(.985)}
+.card,.pcard,.polc,.hm-gob,.hm-par,.hm-p{border-radius:10px}
+/* Antetítulos de periódico: color de acento, sin guion decorativo */
+.kick:before{display:none}
+.kick{color:var(--acc)}
+/* Cabeceras de sección: filete superior en lugar de la barrita */
+.sech h2:before{display:none}
+.sech{border-top:1px solid var(--ink);padding-top:12px}
+/* Gobierno en portada: foto alineada con el nombre */
+.hm-pre{align-items:flex-start}
+/* Pie: icono de ajustes separado del texto */
+[data-uiopen].lnk{display:inline-flex;align-items:center;gap:6px}
+/* Cabecera: línea de sombra solo al desplazar */
+.top{transition:box-shadow .25s}
+.scd .top{box-shadow:0 8px 18px -14px rgba(15,17,21,.45)}
+/* Pestañas fijas: pegadas al borde, sin dejar ver texto por encima */
+.tabs.stk.gtabs{top:var(--stkT,-14px)}
+.scroll:has(.gtabs){scroll-padding-top:64px}
+/* Historias: aro sólido de la marca, aparición suave */
+.st-r{background:var(--mark)}
+.st-i:not(.seen) .st-r{animation:stfd .5s .1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes stfd{from{opacity:0;transform:scale(.92)}}
+/* Movimiento: más corto y sin rebotes */
+.rv{transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
+.rvi{opacity:1;transform:none}
+.vin .hemi circle,.rv.rvi .hemi circle{animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.tabbar button svg{transition:transform .2s ease-out}
+.tabbar button[aria-current=page] svg{animation:tbq .3s ease-out}
+@keyframes tbq{from{transform:translateY(3px);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.st-i .st-r,.tabbar svg,.hemi circle{animation:none!important}.rv{opacity:1;transform:none;transition:none}.pcard:active,.polc:active,.hm-p:active{transform:none}}
+
 /* producción: pie con todas las páginas */
 .sm2{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.sm2 div{display:flex;flex-wrap:wrap;gap:2px 16px}.sm2 div a{display:inline-block;padding:6px 0}.sm2 a{color:var(--ink2);font-size:13.5px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.sm2 a:hover{color:var(--ink);text-decoration-color:currentColor}.sm2-u{margin:10px 0 0;font-size:12.5px;color:var(--ink3)}
