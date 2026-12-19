@@ -1,5 +1,12 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-19 · Pulido visual y de animaciones (petición del titular, 11:40)
+- Sin cambiar la base: bloque `<style id="pulido-19dic">` al final de app/mirada.html y tres retoques de JS. Capturas antes/después en project files test29n/auditoria/propuesta-mirada/pulido-19dic/.
+- Menos adorno de plantilla: tarjetas de partidos, políticos y líderes sin franjas de color (el color queda en la etiqueta del partido); antetítulos en ámbar sin guion; cabeceras de sección con filete; radios más sobrios; aro de historias sólido.
+- Movimiento: revelado más corto (12 px, 0,5 s), escaños y barra inferior sin rebote, historias con aparición suave, respuesta al pulsar las tarjetas, sombra de cabecera solo al desplazar. Todo se apaga con «reducir movimiento».
+- Errores: al deslizar, el texto asomaba por encima de las pestañas fijas (La semana, Resultados, Partidos, Quién es quién, Elecciones): la máscara de difuminado anulaba la tapa; ahora las pestañas se pegan al borde (--stkT según el relleno). Foto del presidente alineada con su nombre en la portada. Fecha del menú lateral (marcaba 16 dic): toma la más reciente entre D.updated y SEM.upd.
+- Pruebas: qa mirada OK; barrido de las 29 vistas a 390 y 1440 px sin textos cortados, imágenes deformadas ni desbordes; gestos táctiles simulados (vertical y horizontal) sin saltos. paginas 8/9 (temas necesita :8765, igual que antes del cambio).
+
 ## 2026-12-19 · La semana nº 3: Fiscalía Europea y Vox
 - Petición del titular (01:38): revisar noticias nuevas. Publicada arriba la investigación de la Fiscalía Europea (EPPO, comunicado 17 dic) sobre contratos de la delegación de Vox en el PE y la petición de levantar la inmunidad de Buxadé; voces EPPO, Vox (Demócrata) y PSOE (Pilar Bernabé, El Español). Foto: retrato oficial del PE (Commons) en assets/semana/buxade.webp. upd → 2026-12-19. Resto (PP–Vox acuerdo programático, RD 1099/2026 armas) en cola para el lunes 21.
 - Secciones tocadas: app/semana.js (Actualidad, historias, portada). qa mirada local TODO OK.
