@@ -1,5 +1,10 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-19 (14:00) · Páginas de noticia: modo oscuro y tipografía (petición del titular, 13:50)
+- «Qué significa para ti» se leía blanco sobre amarillo claro en modo oscuro (colores fijos). Ahora todo usa los colores del tema (claro y oscuro) y las tipografías de la marca (Fraunces + Onest, assets/mirada-fonts.css en esas páginas).
+- Diseño de periódico: antetítulo, titular grande, fecha · territorio · minutos de lectura, foto con pie, entradilla con capitular, recuadro «Qué significa para ti», «Por qué importa» en cita, voces en tarjetas con el color del partido, fuentes al pie y «Más noticias de esa semana» con fotos. Archivo con miniaturas.
+- Capturas en project files test29n/auditoria/propuesta-mirada/pulido-19dic/05–07. Pruebas: test, paginas y difusion 10/12 (temas y support, test antiguo, como antes).
+
 ## 2026-12-19 · Cada noticia con su página permanente (norma del titular, 12:09–12:12)
 - Norma: las noticias no se borran; cuando llegan nuevas, las antiguas dejan de verse arriba pero siguen en la web y en los buscadores. Todas las noticias, pasadas y futuras, tienen página propia.
 - `noticias.mjs` (llamado desde pages.mjs y mirada.mjs): lee app/semana.js (SEM.notas + SEM.arch) y genera /actualidad/<fecha>-<titular>/ (NewsArticle, foto como og:image, fuentes, voces, «Qué significa para ti», más noticias de esa semana) y /actualidad/archivo/ (todas las semanas). Van en el sitemap. Es automático: las tareas programadas no tienen que hacer nada distinto.

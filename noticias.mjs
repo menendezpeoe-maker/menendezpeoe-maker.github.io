@@ -62,19 +62,23 @@ export function paginasNoticias({ page, SITE, esc, parties, explicadores }) {
       img, pub: x.f, mod: ei === 0 ? e.upd : x.f,
       crumbs: [{ name: "Actualidad", url: `${SITE}actualidad/` }, { name: "Archivo de noticias", url: `${SITE}actualidad/archivo/` }, { name: x.st || x.t.split(" ").slice(0, 5).join(" ") + "…", url: SITE + x.u.slice(1) }],
       ld: { "@context": "https://schema.org", "@type": "NewsArticle", headline: x.t.slice(0, 110), description: desc, datePublished: x.f, dateModified: ei === 0 ? e.upd : x.f, inLanguage: "es-ES", mainEntityOfPage: SITE + x.u.slice(1), ...(img ? { image: [img] } : {}), author: ORG, publisher: ORG, ...(x.ter ? { contentLocation: { "@type": "Place", name: x.ter } } : {}) },
+      head: '<link rel="stylesheet" href="/assets/mirada-fonts.css">',
       body: `<article class="nw">
-<header class="sp-head"><p class="label"><a href="/actualidad/">La semana en política</a> · nº ${e.n} · <time datetime="${x.f}">${fLarga(x.f)}</time>${x.ter ? ` · ${esc(x.ter)}` : ""}</p><h1 class="h1">${esc(x.t)}</h1></header>
-${x.foto?.src ? `<figure class="nw-fig"><img src="${esc(x.foto.src)}" alt="${esc(x.foto.alt || "")}" width="1280" height="720" decoding="async"><figcaption>${esc(x.foto.pie || x.foto.alt || "")}${x.foto.aut ? ` · ${esc(x.foto.aut)}` : ""}${x.foto.lic ? ` · ${x.foto.url ? ext(x.foto.lic, x.foto.url) : esc(x.foto.lic)}` : ""}</figcaption></figure>` : ""}
-${x.dato ? `<p class="nw-dato"><b>${esc(x.dato[0])}</b> ${esc(x.dato[1])}</p>` : ""}
-<p class="lede">${esc(x.qp)}</p>
-${x.ti ? `<section class="nw-box"><h2 class="h3">Qué significa para ti</h2><p>${esc(x.ti)}</p></section>` : ""}
-${x.pi ? `<p><b>Por qué importa.</b> ${esc(x.pi)}</p>` : ""}
-${x.voces?.length ? `<section><h2 class="h3">Qué dicen</h2><ul class="nw-voces">${x.voces.map((v) => `<li><b>${who(v)}</b>: ${esc(v.txt)}${v.src ? ` <span class="small muted">(${ext(v.src[0], v.src[1])})</span>` : ""}</li>`).join("")}</ul></section>` : ""}
-<p class="small muted">Fuente: ${x.src ? ext(x.src[0].replace(/\.$/, ""), x.src[1]) : "—"}${x.more?.length ? `. También: ${x.more.map(([l, u]) => ext(l, u)).join(" · ")}` : ""}.</p>
-${x.ex && explicadores.has(x.ex) ? `<p><a href="/explicado/${x.ex}/">Para entenderlo, en 1 minuto →</a></p>` : ""}
+<header class="nw-h"><p class="nw-k"><a href="/actualidad/">La semana en política</a><span>nº ${e.n}</span></p>
+<h1 class="nw-t">${esc(x.t)}</h1>
+<p class="nw-m"><time datetime="${x.f}">${fLarga(x.f)}</time>${x.ter ? `<span>${esc(x.ter)}</span>` : ""}<span>${Math.max(1, Math.round([x.qp, x.ti, x.pi, ...(x.voces || []).map((v) => v.txt)].join(" ").split(/\s+/).length / 200))} min de lectura</span></p></header>
+${x.foto?.src ? `<figure class="nw-fig"><img src="${esc(x.foto.src)}" alt="${esc(x.foto.alt || "")}" width="1280" height="720" decoding="async" fetchpriority="high"><figcaption>${esc(x.foto.pie || x.foto.alt || "")}${x.foto.aut ? ` · ${esc(x.foto.aut)}` : ""}${x.foto.lic ? ` · ${x.foto.url ? ext(x.foto.lic, x.foto.url) : esc(x.foto.lic)}` : ""}</figcaption></figure>` : `<div class="nw-ph" aria-hidden="true"><span>${esc(x.st || x.ter || "Política")}</span></div>`}
+<div class="nw-b">
+${x.dato ? `<p class="nw-dato"><b>${esc(x.dato[0])}</b><span>${esc(x.dato[1])}</span></p>` : ""}
+<p class="nw-lede">${esc(x.qp)}</p>
+${x.ti ? `<aside class="nw-ti"><p class="nw-tl">Qué significa para ti</p><p>${esc(x.ti)}</p></aside>` : ""}
+${x.pi ? `<div class="nw-pi"><p class="nw-tl">Por qué importa</p><p>${esc(x.pi)}</p></div>` : ""}
+${x.voces?.length ? `<section class="nw-vz"><h2 class="nw-sh">Qué dicen</h2><ul>${x.voces.map((v) => `<li style="--pc:${esc(parties[v.p]?.color || "var(--ink-3)")}"><p class="nw-who">${who(v)}</p><p>${esc(v.txt)}</p>${v.src ? `<p class="nw-vs">${ext(v.src[0], v.src[1])}</p>` : ""}</li>`).join("")}</ul></section>` : ""}
+<footer class="nw-src"><p class="nw-tl">Fuentes</p><p>${x.src ? ext(x.src[0].replace(/\.$/, ""), x.src[1]) : "—"}${x.more?.length ? ` · ${x.more.map(([l, u]) => ext(l, u)).join(" · ")}` : ""}</p>${x.ex && explicadores.has(x.ex) ? `<p><a class="nw-ex" href="/explicado/${x.ex}/">Para entenderlo, en 1 minuto →</a></p>` : ""}</footer>
+</div>
 </article>
-<nav class="nw-mas" aria-label="Más noticias"><h2 class="h3">Más noticias de esa semana</h2><ul>${sib.map((y) => `<li><a href="${y.u}">${esc(y.t)}</a> <span class="small muted">${fLarga(y.f)}</span></li>`).join("")}</ul>
-<p><a class="btn btn-primary" href="/actualidad/">Ver las noticias de esta semana</a> <a class="btn" href="/actualidad/archivo/">Todas las semanas</a></p></nav>`
+<nav class="nw-mas" aria-label="Más noticias"><h2 class="nw-sh">Más noticias de esa semana</h2><ul class="nw-grid">${sib.map((y) => `<li><a href="${y.u}">${y.foto?.src ? `<img src="${esc(y.foto.src)}" alt="" width="320" height="180" loading="lazy">` : `<span class="nw-ph"><span>${esc(y.st || y.ter || "Política")}</span></span>`}<b>${esc(y.t)}</b><span class="nw-d">${fLarga(y.f)}</span></a></li>`).join("")}</ul>
+<p class="nw-cta"><a class="btn btn-primary" href="/actualidad/">Ver las noticias de esta semana</a> <a class="btn" href="/actualidad/archivo/">Todas las semanas</a></p></nav>`
     });
   }));
   const total = eds.reduce((a, e) => a + e.notas.length, 0);
@@ -83,8 +87,8 @@ ${x.ex && explicadores.has(x.ex) ? `<p><a href="/explicado/${x.ex}/">Para entend
     title: "Archivo de noticias de política española, semana a semana · Mirada Política",
     desc: `Las ${total} noticias de «La semana en política» desde las elecciones del 29N, explicadas y con su fuente. Ninguna se borra: aquí están todas, por semanas.`,
     crumbs: [{ name: "Actualidad", url: `${SITE}actualidad/` }, { name: "Archivo de noticias", url: `${SITE}actualidad/archivo/` }],
-    body: `<header class="sp-head"><p class="label"><a href="/actualidad/">La semana en política</a></p><h1 class="h1">Archivo de noticias</h1>
-  <p class="lede">Todas las noticias publicadas en Mirada Política, semana a semana. Solo hechos comprobables, explicados y con su fuente. Las noticias no se borran: cuando llegan las nuevas, las anteriores pasan aquí.</p></header>
-${eds.map((e) => `<section><h2 class="h2" id="semana-${e.n}">Semana ${rango(e)} <span class="small muted">· nº ${e.n} · ${e.notas.length} noticias</span></h2><ul class="nw-arch">${e.notas.map((x) => `<li><a href="${x.u}">${esc(x.t)}</a> <span class="small muted">${fLarga(x.f)}${x.ter && x.ter !== "España" ? ` · ${esc(x.ter)}` : ""}</span></li>`).join("")}</ul></section>`).join("\n")}`
+    body: `<div class="nw-ar"><header class="nw-h"><p class="nw-k"><a href="/actualidad/">La semana en política</a></p><h1 class="nw-t">Archivo de noticias</h1>
+  <p class="nw-lede nw-in">Todas las noticias publicadas en Mirada Política, semana a semana. Solo hechos comprobables, explicados y con su fuente. Las noticias no se borran: cuando llegan las nuevas, las anteriores pasan aquí.</p></header>
+${eds.map((e) => `<section><h2 class="nw-sh" id="semana-${e.n}">Semana ${rango(e)} <small>nº ${e.n} · ${e.notas.length} noticias</small></h2><ul class="nw-arch">${e.notas.map((x) => `<li><a href="${x.u}">${x.foto?.src ? `<img src="${esc(x.foto.src)}" alt="" width="160" height="90" loading="lazy">` : `<span class="nw-ph"><span>${esc(x.st || x.ter || "Política")}</span></span>`}<span><b>${esc(x.t)}</b><span class="nw-d">${fLarga(x.f)}${x.ter && x.ter !== "España" ? ` · ${esc(x.ter)}` : ""}</span></span></a></li>`).join("")}</ul></section>`).join("\n")}</div>`
   });
 }

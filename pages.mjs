@@ -116,7 +116,7 @@ ${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
   // Menú: marca la sección actual (aria-current) igual que en la portada; las subpáginas cuentan como su sección
   const NAV_SEC = { partidos: "/partidos/", politicos: "/partidos/", comparar: "/partidos/", temas: "/temas/", tests: "/temas/", preguntas: "/temas/", provincias: "/provincias/", resultados: "/resultados/", historico: "/resultados/", elecciones: "/resultados/", escanos: "/resultados/", debates: "/resultados/", programas: "/resultados/", votar: "/resultados/", calendario: "/resultados/", explicado: "/explicado/", glosario: "/explicado/", instituciones: "/explicado/", actualidad: "/actualidad/", gobierno: "/actualidad/", promesas: "/actualidad/", leyes: "/actualidad/", agenda: "/actualidad/", test: "/test/" };
   const navCur = (h, path) => { const sec = NAV_SEC[String(path).split("/")[1]]; return sec ? h.replaceAll(`<a class="navlink" href="${sec}">`, `<a class="navlink" href="${sec}" aria-current="page">`) : h; };
-  const page = ({ path, title, desc, crumbs, body, ld, img, pub, mod }) => {
+  const page = ({ path, title, desc, crumbs, body, ld, img, pub, mod, head: hx = "" }) => {
     title = tt(title);
     const url = SITE + path.replace(/^\//, "");
     const crumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ name: "Mirada Política", url: SITE }, ...crumbs].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) };
@@ -126,7 +126,7 @@ ${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
 ${img ? `<meta property="og:image" content="${img}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">` : `<meta property="og:image" content="${SITE}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`}${pub ? `<meta property="article:published_time" content="${pub}"><meta property="article:modified_time" content="${mod || pub}">` : ""}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img || SITE + "og.png"}">
 <script type="application/ld+json">${JSON.stringify(ld ? [crumbLd, ld] : crumbLd).replace(/</g, "\\u003c")}</script>
-`;
+${hx}`;
     const nav = `<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a>${crumbs.map((c, i) => i === crumbs.length - 1 ? ` › <span aria-current="page">${esc(c.name)}</span>` : ` › <a href="${c.url.replace(SITE, "/")}">${esc(c.name)}</a>`).join("")}</nav>`;
     // «En esta página»: índice automático de las secciones (h2 con id) en las páginas largas, justo tras la cabecera
     const secs = [...body.matchAll(/<h2 class="h2[^"]*" id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, "").trim()]);
