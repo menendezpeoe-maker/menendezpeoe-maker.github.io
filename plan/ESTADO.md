@@ -1,5 +1,12 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-19 · Cada noticia con su página permanente (norma del titular, 12:09–12:12)
+- Norma: las noticias no se borran; cuando llegan nuevas, las antiguas dejan de verse arriba pero siguen en la web y en los buscadores. Todas las noticias, pasadas y futuras, tienen página propia.
+- `noticias.mjs` (llamado desde pages.mjs y mirada.mjs): lee app/semana.js (SEM.notas + SEM.arch) y genera /actualidad/<fecha>-<titular>/ (NewsArticle, foto como og:image, fuentes, voces, «Qué significa para ti», más noticias de esa semana) y /actualidad/archivo/ (todas las semanas). Van en el sitemap. Es automático: las tareas programadas no tienen que hacer nada distinto.
+- Direcciones congeladas en src/noticias-urls.json (se hace commit, como lastmod.json): si se retoca un titular, la noticia conserva su URL (misma fecha y titular parecido). Nunca borrar entradas de ese archivo ni de SEM.arch.
+- Enlaces: «Página de la noticia →» en cada tarjeta de Actualidad, «Leer la noticia en su página» en Semanas anteriores, «Archivo de noticias» en el pie de todas las páginas y en el noscript de la portada. qa/growth cuenta las páginas nuevas.
+- Pruebas: test, paginas y difusion 10/12 (temas y support esperan el test antiguo, como antes).
+
 ## 2026-12-19 · Pulido visual y de animaciones (petición del titular, 11:40)
 - Sin cambiar la base: bloque `<style id="pulido-19dic">` al final de app/mirada.html y tres retoques de JS. Capturas antes/después en project files test29n/auditoria/propuesta-mirada/pulido-19dic/.
 - Menos adorno de plantilla: tarjetas de partidos, políticos y líderes sin franjas de color (el color queda en la etiqueta del partido); antetítulos en ámbar sin guion; cabeceras de sección con filete; radios más sobrios; aro de historias sólido.

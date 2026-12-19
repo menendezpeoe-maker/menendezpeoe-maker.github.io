@@ -12,6 +12,7 @@ const TT_STEPS = [[/ · Mirada Política$/, ""], [/, tema a tema$/, ""], [/(cada
 const tt = (s) => { for (const [re, to, onlyIfFits] of TT_STEPS) { if (s.length <= 60) break; const t = s.replace(re, to); if (!onlyIfFits || t.length <= 60) s = t; } return s; };
 import { GLOSARIO } from "./src/glosario.src.mjs";
 import { EXPLICADORES } from "./src/explicadores.src.mjs";
+import { paginasNoticias } from "./noticias.mjs";
 import { TOPICS } from "./src/temas.src.mjs";
 import { PROGRAMAS } from "./src/programas.src.mjs";
 import { DEBATES } from "./src/debates.src.mjs";
@@ -103,7 +104,7 @@ export function buildPages({ OUT, SITE, head, statsJs, arribaJs, owner }) {
 <div class="mp-franja" aria-hidden="true">${FRANJA}</div>`;
   const footer = `<footer class="site-foot mp-foot"><div class="wrap mp-foot-g">
   <div><p class="mp-foot-b">Mirada Política</p><p>Información política de España, neutral y con la fuente de cada dato. No recomienda voto. Datos actualizados el ${esc(updated)}.</p></div>
-  <div><p class="label">Secciones</p>${MP_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</div>
+  <div><p class="label">Secciones</p>${MP_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="/actualidad/archivo/">Archivo de noticias</a></div>
   <div><p class="label">Archivo 29N</p><a href="/debates/">Debates</a><a href="/programas/">Programas</a><a href="/votar/">Cómo se votó</a><a href="/calendario/">Calendario electoral</a><a href="/escanos/">Simulador de escaños</a></div>
   <div><p class="label">Transparencia</p><a href="/sobre/">Quién la hace y correcciones</a><a href="/metodologia/">Datos y método</a><a href="/datos/">Datos abiertos</a><a href="/prensa/">Prensa</a></div>
 </div></footer>
@@ -115,15 +116,15 @@ ${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
   // Menú: marca la sección actual (aria-current) igual que en la portada; las subpáginas cuentan como su sección
   const NAV_SEC = { partidos: "/partidos/", politicos: "/partidos/", comparar: "/partidos/", temas: "/temas/", tests: "/temas/", preguntas: "/temas/", provincias: "/provincias/", resultados: "/resultados/", historico: "/resultados/", elecciones: "/resultados/", escanos: "/resultados/", debates: "/resultados/", programas: "/resultados/", votar: "/resultados/", calendario: "/resultados/", explicado: "/explicado/", glosario: "/explicado/", instituciones: "/explicado/", actualidad: "/actualidad/", gobierno: "/actualidad/", promesas: "/actualidad/", leyes: "/actualidad/", agenda: "/actualidad/", test: "/test/" };
   const navCur = (h, path) => { const sec = NAV_SEC[String(path).split("/")[1]]; return sec ? h.replaceAll(`<a class="navlink" href="${sec}">`, `<a class="navlink" href="${sec}" aria-current="page">`) : h; };
-  const page = ({ path, title, desc, crumbs, body, ld }) => {
+  const page = ({ path, title, desc, crumbs, body, ld, img, pub, mod }) => {
     title = tt(title);
     const url = SITE + path.replace(/^\//, "");
     const crumbLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ name: "Mirada Política", url: SITE }, ...crumbs].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) };
     const extra = `<link rel="canonical" href="${url}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Mirada Política"><meta property="og:locale" content="es_ES">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${SITE}og.png">
+${img ? `<meta property="og:image" content="${img}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">` : `<meta property="og:image" content="${SITE}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`}${pub ? `<meta property="article:published_time" content="${pub}"><meta property="article:modified_time" content="${mod || pub}">` : ""}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img || SITE + "og.png"}">
 <script type="application/ld+json">${JSON.stringify(ld ? [crumbLd, ld] : crumbLd).replace(/</g, "\\u003c")}</script>
 `;
     const nav = `<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a>${crumbs.map((c, i) => i === crumbs.length - 1 ? ` › <span aria-current="page">${esc(c.name)}</span>` : ` › <a href="${c.url.replace(SITE, "/")}">${esc(c.name)}</a>`).join("")}</nav>`;
@@ -679,6 +680,9 @@ ${cta("Pon a prueba tus ideas")}`
 ${cta("Pon a prueba tus ideas")}`
     });
   });
+
+  // ── Noticias de «La semana»: una página permanente por noticia y el archivo por semanas (noticias.mjs)
+  paginasNoticias({ page, SITE, esc, parties: P, explicadores: new Set(EXPLICADORES.map((e) => e[0])) });
 
   // ── Índices
   page({

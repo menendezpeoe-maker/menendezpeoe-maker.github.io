@@ -1372,3 +1372,17 @@ html:has(.site-head) { scroll-padding-top: 76px; }
 @media (max-width: 380px) { .mp-cta { display: none; } }
 .mp-nav .navlink, .mp-bar a { text-decoration: none; }
 .mp-bar a[aria-current="page"] { background: none; }
+
+/* Noticias con página propia (/actualidad/<fecha>-<titular>/) y archivo por semanas (noticias.mjs, 19 dic 2026) */
+.nw-fig{margin:0 0 18px}
+.nw-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#e9e5da}
+.nw-fig figcaption{font-size:12.5px;color:#5b5f68;margin-top:6px;line-height:1.4}
+.nw-dato{display:flex;gap:10px;align-items:baseline;margin:0 0 12px}
+.nw-dato b{font:600 30px/1 Fraunces,Georgia,serif}
+.nw-box{border-left:3px solid #f5c400;background:#fffbe8;padding:10px 14px;border-radius:0 8px 8px 0;margin:16px 0}
+.nw-box h2{margin:0 0 4px}
+.nw-voces{padding-left:18px}
+.nw-voces li{margin:0 0 8px}
+.nw-mas{border-top:1px solid #d9d4c7;margin-top:28px;padding-top:12px}
+.nw-mas ul,.nw-arch{padding-left:18px}
+.nw-mas li,.nw-arch li{margin:0 0 8px}

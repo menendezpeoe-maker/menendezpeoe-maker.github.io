@@ -5,6 +5,7 @@
 // - Enlaces antiguos del test (/?tema=…, /?prov=…) siguen funcionando: abren el test nuevo.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { noticias } from "./noticias.mjs";
 
 const h8 = (b) => createHash("sha256").update(b).digest("hex").slice(0, 10);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -17,7 +18,10 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
     if (a < 0 || b < 0) throw new Error("mirada: no encuentro el bloque SEM");
     // Edición real de la semana (app/semana.js); si no existe, la sección muestra el aviso de la primera edición
     const real = existsSync("app/semana.js") ? readFileSync("app/semana.js", "utf8").replace(/^\/\/.*\n/gm, "").trim() : "";
-    html = html.slice(0, a) + (real || 'const SEM = { sim: true, n: 1, del: "2026-12-07", al: "2026-12-11", hechos: [], mas: [], prox: { f: "", t: "", src: null } };') + html.slice(b); }
+    // Dirección permanente de cada noticia (noticias.mjs): enlace «Página de la noticia» en Actualidad y en el archivo
+    const eds = real ? noticias() : [];
+    const urls = eds.length ? `\n;{ const U = ${JSON.stringify(eds.map((e) => e.notas.map((x) => x.u)))}; [SEM, ...(SEM.arch || [])].forEach((e, j) => (e.notas || []).forEach((x, i) => { x.u = U[j]?.[i]; })); }` : "";
+    html = html.slice(0, a) + (real ? real + urls : 'const SEM = { sim: true, n: 1, del: "2026-12-07", al: "2026-12-11", hechos: [], mas: [], prox: { f: "", t: "", src: null } };') + html.slice(b); }
   // «La semana» en producción: fotos de la edición desde SFT (con «imagen de archivo» si no es del acto), sin ediciones simuladas ni vista del correo
   { const SW = [
       ["function semana() {\n  if (SEM.sim && !S.semmaq) return semPre();", "function semana() {\n  if (SEM.sim) return semPre();"],
@@ -30,7 +34,7 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const [uy, um, ud] = JSON.parse(readFileSync("data/preguntas.json", "utf8")).updated.split("-").map(Number);
   const UPD = `Preguntas y posturas del test actualizadas el ${ud} de ${MES[um - 1]} de ${uy}`;
-  const LINKS = [["/provincias/", "Resultados por provincia"], ["/partidos/", "Partidos"], ["/comparar/", "Comparar partidos"], ["/temas/", "Temas"], ["/preguntas/", "Todas las preguntas"], ["/tests/", "Tests por tema"], ["/explicado/", "Explicado en un minuto"], ["/programas/", "Programas"], ["/debates/", "Debates"], ["/calendario/", "Calendario electoral"], ["/votar/", "Cómo se votó"], ["/escanos/", "Simulador de escaños"], ["/glosario/", "Glosario"], ["/metodologia/", "Metodología"], ["/datos/", "Datos abiertos"], ["/prensa/", "Prensa"], ["/sobre/", "Quién la hace y correcciones"]];
+  const LINKS = [["/actualidad/archivo/", "Archivo de noticias"], ["/provincias/", "Resultados por provincia"], ["/partidos/", "Partidos"], ["/comparar/", "Comparar partidos"], ["/temas/", "Temas"], ["/preguntas/", "Todas las preguntas"], ["/tests/", "Tests por tema"], ["/explicado/", "Explicado en un minuto"], ["/programas/", "Programas"], ["/debates/", "Debates"], ["/calendario/", "Calendario electoral"], ["/votar/", "Cómo se votó"], ["/escanos/", "Simulador de escaños"], ["/glosario/", "Glosario"], ["/metodologia/", "Metodología"], ["/datos/", "Datos abiertos"], ["/prensa/", "Prensa"], ["/sobre/", "Quién la hace y correcciones"]];
   const linksHtml = LINKS.map(([h, t]) => `<a href="${h}">${t}</a>`).join("");
   // Pie (en todas las vistas) con enlaces reales a las páginas estáticas: navegación y rastreo, sin repetir bloques en la portada
   { const a = '.join("")}</div>`).join("")}</footer>';
