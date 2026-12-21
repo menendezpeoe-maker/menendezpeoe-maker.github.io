@@ -1,5 +1,11 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-21 · La semana nº 4 (21–27 dic)
+- Actualización semanal (lunes). nº 3 pasa entero a SEM.arch (18 noticias: se añadieron caso Kitchen, 15 dic, y muerte de Pasqual Maragall, 13 dic). nº 4 abre con 7 noticias: Mesa del Congreso (constitución 23 dic), Armengol al frente del Grupo Socialista, traspaso (28 documentos), Fiscalía Europea y diputado de Vox, PSOE pide a Feijóo aclarar concesiones a Vox, Puigdemont deja el Parlament, RD 1099/2026 (armas). Foto nueva: puigdemont.webp (Parlament de Catalunya, Commons).
+- Quién es quién: rol de Puigdemont actualizado (renuncia al escaño, 18 dic). D.updated → 2026-12-21. Agenda: el próximo hito sigue siendo el 23 dic (se calcula por fecha).
+- Pendiente: indulto parcial a García Ortiz (Consejo de Ministros del 21 dic, sin referencia oficial a las 12:45); resto en plan/semana-cola.md.
+- qa local `test paginas difusion` 12/12 OK.
+
 ## 2026-12-19 (14:00) · Páginas de noticia: modo oscuro y tipografía (petición del titular, 13:50)
 - «Qué significa para ti» se leía blanco sobre amarillo claro en modo oscuro (colores fijos). Ahora todo usa los colores del tema (claro y oscuro) y las tipografías de la marca (Fraunces + Onest, assets/mirada-fonts.css en esas páginas).
 - Diseño de periódico: antetítulo, titular grande, fecha · territorio · minutos de lectura, foto con pie, entradilla con capitular, recuadro «Qué significa para ti», «Por qué importa» en cita, voces en tarjetas con el color del partido, fuentes al pie y «Más noticias de esa semana» con fotos. Archivo con miniaturas.
