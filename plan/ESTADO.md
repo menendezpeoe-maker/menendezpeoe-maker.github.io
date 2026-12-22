@@ -1,6 +1,6 @@
 # Estado del plan (lo más reciente arriba)
 
-## 2026-12-22 (noche, 2.ª tanda) · Todas las páginas con el diseño de la aplicación y sin textos de la web antigua
+## 2026-12-22 (noche, 2.ª tanda) · Todas las páginas con el diseño de la aplicación y sin textos de la web antigua · PUBLICADO 21:13 (main 58fabb7)
 - `envolver.mjs` (llamado por publish.mjs): las 248 páginas estáticas de pages.mjs (partidos, temas, preguntas, provincias, explicado, comparar, votar, calendario, glosario, metodología, datos, prensa, sobre…) se sirven dentro del marco de la aplicación (vista `pagina`): mismo menú lateral, barra superior, barra inferior, letras y colores. Conservan URL, título, descripción, canonical y JSON-LD. Su contenido va en <template id="pg-src">; prerender.mjs lo deja dibujado en #app y quita la plantilla (un solo H1, sin texto duplicado). Estilos: assets/papeleta.css acotado a .pg (dist/assets/pg.css) con los colores y letras de la aplicación.
 - Sin envolver (tienen código propio): /debates/, /escanos/, /programas/ e /insertar/.
 - La aplicación tiene ahora <main id="main"> (accesibilidad y pruebas). Los índices «En esta página» desplazan dentro de la aplicación (antes el salto de ancla disparaba «atrás» y volvía a la portada).
