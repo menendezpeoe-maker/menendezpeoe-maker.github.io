@@ -60,7 +60,7 @@ for (const w of [390, 1366]) {
   const views = await p.evaluate(() => __mp.views());
   const bad = [];
   for (const v of views) {
-    if (v === "ficha" || v === "politico") continue; // necesitan un id: se recorren abajo
+    if (v === "ficha" || v === "politico" || v === "nota" || v === "pagina") continue; // necesitan un id o su página: se recorren abajo y en sus rutas
     await p.evaluate((v) => __mp.go(v), v); await p.waitForTimeout(60);
     for (const x of await check(p)) bad.push(`${v}: ${x}`);
   }

@@ -7,6 +7,7 @@ import { buildPages } from "./pages.mjs";
 import { buildMirada } from "./mirada.mjs";
 import { feedsNoticias } from "./noticias.mjs";
 import { prerender } from "./prerender.mjs";
+import { envolverTodas, hojaPg } from "./envolver.mjs";
 import { PROGRAMAS } from "./src/programas.src.mjs";
 import { RES2029 } from "./src/resultados2029.src.mjs";
 import { SITE, HOST } from "./sitio.mjs";
@@ -221,7 +222,11 @@ const mirada = buildMirada({ OUT, SITE, statsJs: v.stats, csp });
 for (const r of mirada.routes) if (r && !pages.includes(SITE + r)) pages.push(SITE + r);
 console.log(`Mirada Política: ${mirada.routes.length} rutas, ${mirada.imgs} imágenes`);
 // HTML real en las rutas de la aplicación (prerender.mjs): lo leen buscadores, Discover y vistas previas de enlaces
-if (process.env.NO_PRERENDER !== "1") await prerender({ OUT, routes: mirada.routes });
+// Páginas estáticas dentro del marco de la aplicación (envolver.mjs): mismo diseño en toda la web
+mirada.pgCss(hojaPg());
+const envueltas = envolverTodas({ OUT, urls: pages, SITE, shell: mirada.shell, skip: new Set(mirada.routes) });
+console.log(`Páginas con el diseño de la aplicación: ${envueltas.length}`);
+if (process.env.NO_PRERENDER !== "1") await prerender({ OUT, routes: [...mirada.routes, ...envueltas] });
 // Fecha de última modificación real de cada página (sitemap): solo cambia cuando cambia su contenido.
 // Se guarda en src/lastmod.json (ruta → [huella, fecha]); hay que hacer commit de ese archivo tras publicar.
 const LM_FILE = "src/lastmod.json", today = new Date().toISOString().slice(0, 10);

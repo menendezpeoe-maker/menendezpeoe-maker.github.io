@@ -52,7 +52,8 @@ export async function prerender({ OUT, routes }) {
       });
       inner = inner.replaceAll(base, "/");
       if (inner.length < 500) throw new Error(`prerender /${r}: contenido demasiado corto`);
-      writeFileSync(file, html.replace(SLOT, `<div class="app" id="app">${inner}</div>`));
+      // Páginas envueltas (envolver.mjs): el contenido ya va dibujado en #app; la plantilla sobra (texto y H1 duplicados)
+      writeFileSync(file, html.replace(SLOT, `<div class="app" id="app">${inner}</div>`).replace(/<template id="pg-src">[\s\S]*?<\/template>/, ""));
       await page.close(); ok++;
     }
   } finally { await browser.close(); srv.close(); }

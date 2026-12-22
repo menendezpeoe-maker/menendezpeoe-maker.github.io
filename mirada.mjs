@@ -66,7 +66,7 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   // Dirección y título de la pestaña según la vista (las vistas sin ruta propia quedan en la portada)
   const PATHS = { inicio: "/", test: "/test/", resultados: "/resultados/", semana: "/actualidad/", gobierno: "/gobierno/" };
   // En el primer dibujo se respeta la dirección de entrada (?prov=, #mi-test=…); después, cada vista con ruta propia pone la suya.
-  const SYNC = `let SYNC0 = true; function syncUrl() { try { const want = S.v === "politico" && S.polid ? "/quien-es-quien/" + S.polid + "/" : S.v === "politicos" && S.polv === "dest" ? "/quien-es-quien/" : S.v === "nota" && S.nu ? S.nu : S.v === "noticias" ? "/actualidad/archivo/" : S.v === "elecciones" ? "/elecciones-2027/" : ${JSON.stringify(PATHS)}[S.v] || "/";
+  const SYNC = `const PGPATH = location.pathname + location.search + location.hash; let SYNC0 = true; function syncUrl() { try { const want = S.v === "pagina" ? PGPATH : S.v === "politico" && S.polid ? "/quien-es-quien/" + S.polid + "/" : S.v === "politicos" && S.polv === "dest" ? "/quien-es-quien/" : S.v === "nota" && S.nu ? S.nu : S.v === "noticias" ? "/actualidad/archivo/" : S.v === "elecciones" ? "/elecciones-2027/" : ${JSON.stringify(PATHS)}[S.v] || "/";
   if (SYNC0) { SYNC0 = false; return; } if (location.pathname + location.search + location.hash !== want) history.replaceState(history.state, "", want);
   const t = S.v === "inicio" ? "" : pageTitle(); document.title = (t ? t + " · " : "") + "Mirada Política";
   if (window.__mpc) window.__mpc("/app/" + S.v, document.title); } catch (_) {} }\n`;
@@ -166,5 +166,28 @@ ${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
     mkdirSync(`${OUT}/${r.path}`, { recursive: true });
     writeFileSync(`${OUT}/${r.path}index.html`, out);
   }
-  return { routes: ROUTES.map((r) => r.path), imgs: imgs.size, v };
+  // Marco de la aplicación para las páginas estáticas (envolver.mjs): su contenido va en <template id="pg-src">
+  const pgCss = (css) => { writeFileSync(`${OUT}/assets/pg.css`, css); v.pg = h8(css); };
+  const shell = ({ title, meta, body: b }) => `<!DOCTYPE html>
+<html lang="es" data-view="pagina">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<title>${title}</title>
+${meta}
+<link rel="alternate" type="application/rss+xml" title="Mirada Política · La semana en política" href="/feed.xml">
+<meta name="theme-color" content="#f8f6f0">
+${ICONS}
+<link rel="preload" href="/assets/fonts/${FONT}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/mirada-fonts.css?v=${v.f}">
+<link rel="stylesheet" href="/assets/mirada.css?v=${v.css}">
+<link rel="stylesheet" href="/assets/pg.css?v=${v.pg}">
+<script src="/assets/mirada.js?v=${v.js}" defer></script>
+${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
+</head>
+<body>${body.replace('<div class="app" id="app"></div>', '<div class="app" id="app"></div>' + b)}</body>
+</html>
+`;
+  return { routes: ROUTES.map((r) => r.path), imgs: imgs.size, v, shell, pgCss };
 }

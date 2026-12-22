@@ -91,13 +91,13 @@ console.log("Páginas por candidatura y por tema");
   ok(canon, "cada página tiene su dirección canónica");
   for (const [w, path] of [[390, "partidos/vox/"], [390, "temas/justicia-seguridad-y-libertades/"], [1280, "prensa/"], [390, "partidos/"], [390, "temas/"], [320, "programas/"], [1280, "programas/"], [320, "debates/"], [1280, "debates/"]]) {
     await page.setViewportSize({ width: w, height: 900 });
-    await page.goto(SITE + path); await page.waitForSelector("main h1");
+    await page.goto(SITE + path); await page.waitForSelector("#app h1, main h1");
     ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) && (await page.locator('a.btn[href="/test/"]').count()) >= 1, `${path} a ${w} px: sin scroll horizontal y con botón al test`);
   }
   await page.goto(SITE + "temas/vivienda-y-urbanismo/");
   const chips = await page.locator("#B01 .pos5 a.chip").count();
   ok(chips === pd.order.filter((pid) => !pd.parties.find((p) => p.id === pid).out && bank.questions.find((q) => q.id === "B01").pos[pid]).length, "cada tema sitúa a todas las candidaturas con postura y enlaza su página");
-  await page.click("#B01 .pos5 a.chip >> nth=0"); await page.waitForSelector("main h1");
+  await page.click("#B01 .pos5 a.chip >> nth=0"); await page.waitForSelector("#app h1, main h1");
   ok(/partidos\/[a-z0-9]+\/$/.test(page.url()), "tocar un partido lleva a su página");
   await page.goto(SITE + "prensa/");
   const t = await page.innerText("main");

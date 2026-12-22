@@ -42,7 +42,7 @@ ok(srcRows === srcKnown, `las fuentes enlazadas se conservan (${srcRows})`);
 
 console.log("Mini test insertable");
 const press = await get("prensa/");
-ok(/&lt;iframe src=&quot;[^&]*insertar\//.test(press.text), "/prensa/ ofrece el código del iframe para copiar");
+ok(/&lt;iframe src=(&quot;|")[^&"]*insertar\//.test(press.text), "/prensa/ ofrece el código del iframe para copiar");
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 640, height: 560 } });
 const outside = new Set();

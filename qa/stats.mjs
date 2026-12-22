@@ -41,7 +41,7 @@ async function open({ code = CODE, real = false } = {}) {
 }
 const paths = (hits) => hits.map((u) => u.searchParams.get("p"));
 const clean = (hits) => hits.every((u) => [...u.searchParams.keys()].every((k) => ["p", "t", "s", "rnd", "e", "r"].includes(k)) && !/mi-test|r2[0-9a-z]{6}|madrid|sevilla|PSOE|%25/i.test(u.search));
-const ready = (page) => page.waitForSelector("#app h1");
+const ready = (page) => page.waitForSelector("#app h1, main h1");
 
 // Desde el rediseño (dic 2026) la portada es la aplicación de Mirada Política: stats.js cuenta la página de entrada
 // y mirada.js cada vista a la que se navega («/app/<vista>»), nunca las respuestas del test.
@@ -59,8 +59,8 @@ console.log("Visitas");
   const link = "#mi-test=" + encodeURIComponent("v1|rapida|madrid|A013.A024||");
   await page.goto(PUBLIC + "/" + link); await ready(page); await page.waitForTimeout(300);
   ok(clean(hits), "abrir un resultado guardado no envía su contenido");
-  await page.goto(PUBLIC + "/partidos/pp/"); await page.waitForSelector("main h1"); await page.waitForTimeout(200);
-  await page.click("main a.btn-primary[href^='/test/'] >> nth=0").catch(() => {}); await page.waitForTimeout(300);
+  await page.goto(PUBLIC + "/partidos/pp/"); await page.waitForSelector("#app h1, main h1"); await page.waitForTimeout(200);
+  await page.click("#app a.btn-primary[href^='/test/'] >> nth=0").catch(() => {}); await page.waitForTimeout(300);
   ok(paths(hits).includes("cta-partidos"), "el botón al test de una página estática cuenta «cta-partidos»");
   await ctx.close();
 }

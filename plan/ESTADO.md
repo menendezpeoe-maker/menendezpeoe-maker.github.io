@@ -1,11 +1,18 @@
 # Estado del plan (lo más reciente arriba)
 
-## 2026-12-22 (noche) · Noticias, Quién es quién, archivo y Elecciones 2027 con el diseño de la web (titular, 18:58)
+## 2026-12-22 (noche, 2.ª tanda) · Todas las páginas con el diseño de la aplicación y sin textos de la web antigua
+- `envolver.mjs` (llamado por publish.mjs): las 248 páginas estáticas de pages.mjs (partidos, temas, preguntas, provincias, explicado, comparar, votar, calendario, glosario, metodología, datos, prensa, sobre…) se sirven dentro del marco de la aplicación (vista `pagina`): mismo menú lateral, barra superior, barra inferior, letras y colores. Conservan URL, título, descripción, canonical y JSON-LD. Su contenido va en <template id="pg-src">; prerender.mjs lo deja dibujado en #app y quita la plantilla (un solo H1, sin texto duplicado). Estilos: assets/papeleta.css acotado a .pg (dist/assets/pg.css) con los colores y letras de la aplicación.
+- Sin envolver (tienen código propio): /debates/, /escanos/, /programas/ e /insertar/.
+- La aplicación tiene ahora <main id="main"> (accesibilidad y pruebas). Los índices «En esta página» desplazan dentro de la aplicación (antes el salto de ancla disparaba «atrás» y volvía a la portada).
+- Textos: fuera «Test 29N» como marca en pages.mjs (sobre, prensa, metodología, datos, temas, partidos, comparar); el recuadro del test dice «unos 4 minutos (15 preguntas) o 10 (40 preguntas)» en vez de «3, 5, 10 o 20 minutos».
+- Pruebas adaptadas al marco (sin cambiar lo que comprueban): seo, territorio (glosario), opendata (iframe), indices (desplazamiento en .scroll), growth y stats (#app h1), mirada (vistas nota/pagina se recorren por sus rutas).
+- Build: ~3,5 min (prerender de 358 rutas).
+
+## 2026-12-22 (noche) · Noticias, Quién es quién, archivo y Elecciones 2027 con el diseño de la web (titular, 18:58) · PUBLICADO 19:46 (main 7029b12)
 - El titular vio las fichas nuevas con el diseño y textos de la web antigua. Ahora esas 110 páginas son rutas de la aplicación (mirada.mjs, mismas URL): /actualidad/<noticia>/ (vista `nota`), /actualidad/archivo/ (vista `noticias`), /quien-es-quien/ (vista `politicos`) y /quien-es-quien/<id>/ (vista `politico`, con «En las noticias»), /elecciones-2027/ (vista `elecciones`, con «Mayo de 2027: quién vota y quién gobierna hoy»). Cada una con su título, descripción, canonical, og:image (foto de la noticia) y JSON-LD (NewsArticle con autor David Rey, ProfilePage, ItemList); HTML real por prerender.mjs (110 rutas, ~1 min).
 - La aplicación lee el estado inicial de `data-s` en <html> y pone la URL propia al navegar (syncUrl): al abrir un político o una noticia dentro de la web, la dirección es la indexable. Tarjetas de políticos como enlaces reales (<a href> que la aplicación abre sin recargar).
 - pages.mjs ya no genera esas páginas estáticas (solo registra las URL nuevas en src/noticias-urls.json); paginasNoticias, paginasPersonas y elecciones2027.mjs quedan sin uso. «Cargos revisados el …» de Quién es quién toma la fecha de D.updated.
 - Pruebas: qa/seo acepta las rutas nuevas de la aplicación; test, paginas y difusion 10/12 (temas y support esperan el test antiguo, como antes). Navegación SPA y «atrás» comprobadas.
-- Pendiente: el resto de páginas estáticas (partidos, temas, preguntas, provincias, explicado…) siguen con la cabecera y estilos anteriores.
 
 ## 2026-12-22 (tarde) · Fase 2 del plan de audiencia: Quién es quién con página propia · PUBLICADO 14:58 (main b27fa45, IndexNow 361 URL) (titular, 13:21: «ocúpate de llegar al máximo de audiencia»)
 - `personas.mjs` (llamado por pages.mjs): una página por político destacado de la aplicación (D.pols de app/mirada.html: 61) en /quien-es-quien/<id>/ (ProfilePage + Person: cargo, partido, foto con crédito, noticias en las que aparece, más del mismo partido o del Gobierno) e índice /quien-es-quien/ por grupos (Gobierno en orden: presidente y vicepresidencias primero). El id de D.pols es la URL: no cambiarlo nunca. Fotos en dist/assets/pol/.

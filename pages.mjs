@@ -83,7 +83,7 @@ export function buildPages({ OUT, SITE, head, statsJs, arribaJs, owner }) {
     return "—";
   };
   const logo = (pid) => { const p = P[pid]; return `<span class="logo${p.ab.length >= 5 ? " long" : ""}" style="background:${p.color};color:${textOn(p.color)}" aria-hidden="true">${esc(p.ab)}</span>`; };
-  const errA = (q, pid) => `<a class="err-link" href="mailto:test29n.es@gmail.com?subject=${encodeURIComponent(`Test 29N · posible error en ${q.id} · ${P[pid].name}`)}">¿Ves un error?</a>`;
+  const errA = (q, pid) => `<a class="err-link" href="mailto:test29n.es@gmail.com?subject=${encodeURIComponent(`Mirada Política · posible error en ${q.id} · ${P[pid].name}`)}">¿Ves un error?</a>`;
   const whyOf = (q, pid) => { const k = (s) => s.replace(/[.\s]+$/, "").toLowerCase(); const w = q.why?.[pid] || "", n = q.notes?.[pid] || ""; return !n || k(w).includes(k(n)) ? w : !w || k(n).includes(k(w)) ? n : `${w} ${n}`; }; // sin repetir la nota si ya está en la justificación
   const srcHTML = (q, pid) => { const s = q.src?.[pid]; return s ? `<a href="${esc(s[0])}" target="_blank" rel="noopener noreferrer">${esc(s[1])}</a> <span class="src-t">(${esc(SRC_TYPE[s[2]])}, ${esc(fmtDate(s[3]))})</span>` : ""; };
   // Programa del 29N de cada candidatura (src/programas.src.mjs): enlace oficial o «aún no publicado»
@@ -111,7 +111,7 @@ export function buildPages({ OUT, SITE, head, statsJs, arribaJs, owner }) {
 <nav class="mp-bar" aria-label="Secciones principales">${MP_BAR.map(([h, t, ic]) => `<a href="${h}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${t}</span></a>`).join("")}</nav>
 ${statsJs ? `<script src="/assets/stats.js?v=${statsJs}" defer></script>` : ""}
 <script src="/assets/arriba.js?v=${arribaJs}" defer></script>`;
-  const cta = (t, href = "/test/", label = "Hacer el test") => `<aside class="cta-box" aria-label="${t}"><p class="h3">${t}</p><p>Responde el test en 3, 5, 10 o 20 minutos y compara tus respuestas con las candidaturas de tu provincia, pregunta a pregunta. Gratis, sin registro y sin que tus respuestas salgan de tu navegador.</p><p><a class="btn btn-primary" href="${href}">${label}</a></p></aside>`;
+  const cta = (t, href = "/test/", label = "Hacer el test") => `<aside class="cta-box" aria-label="${t}"><p class="h3">${t}</p><p>Haz el test en unos 4 minutos (15 preguntas) o en 10 (40 preguntas) y compara tus respuestas con las candidaturas de tu provincia, tema a tema. Gratis, sin registro y sin que tus respuestas salgan de tu navegador.</p><p><a class="btn btn-primary" href="${href}">${label}</a></p></aside>`;
   const method = `<p class="small muted">Las posturas se asignan de 1 a 5 a partir de programas electorales, votaciones en las Cortes, decisiones de gobierno y declaraciones públicas. <b>Documentada</b>: hay evidencia explícita. <b>Estimada</b>: se deduce de su línea general y se marca siempre. Si no conocemos la postura de un partido, no se le asigna ninguna. Datos actualizados el ${esc(updated)}.</p>`;
   // Menú: marca la sección actual (aria-current) igual que en la portada; las subpáginas cuentan como su sección
   const NAV_SEC = { partidos: "/partidos/", politicos: "/partidos/", comparar: "/partidos/", temas: "/temas/", tests: "/temas/", preguntas: "/temas/", provincias: "/provincias/", resultados: "/resultados/", historico: "/resultados/", elecciones: "/resultados/", escanos: "/resultados/", debates: "/resultados/", programas: "/resultados/", votar: "/resultados/", calendario: "/resultados/", explicado: "/explicado/", glosario: "/explicado/", instituciones: "/explicado/", actualidad: "/actualidad/", gobierno: "/actualidad/", promesas: "/actualidad/", leyes: "/actualidad/", agenda: "/actualidad/", test: "/test/" };
@@ -242,7 +242,7 @@ ${S.items.map(row).join("")}
       body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">${esc(a.name)}: qué piensa cada partido</h1>
   ${SUMM[a.id] ? `<p class="lede">Qué propone cada candidatura sobre ${esc(a.name.toLowerCase())}, con sus fuentes.</p></header>
 ${summBox(a.id)}
-<p>Las ${qs.length} preguntas del Test 29N sobre ${esc(a.name.toLowerCase())}, con su contexto neutral y la postura de cada candidatura, de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo).</p>` : `<p class="lede">Las ${qs.length} preguntas del Test 29N sobre ${esc(a.name.toLowerCase())}, con su contexto neutral y la postura de cada candidatura, de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo).</p></header>
+<p>Las ${qs.length} preguntas del test político sobre ${esc(a.name.toLowerCase())}, con su contexto neutral y la postura de cada candidatura, de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo).</p>` : `<p class="lede">Las ${qs.length} preguntas del test político sobre ${esc(a.name.toLowerCase())}, con su contexto neutral y la postura de cada candidatura, de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo).</p></header>
 ${cta("¿Y tú qué piensas?")}`}
 <nav class="q-index" aria-label="Preguntas de este tema"><p class="label">${qs.length} preguntas en esta página</p><ol>${qs.map((q) => `<li><a href="#${q.id}"><span class="q-code">${qCode(q)}</span>${esc(q.short)}</a></li>`).join("")}</ol></nav>
 ${method}<p class="small muted">Las etiquetas con borde discontinuo y en cursiva son posturas estimadas. Toca un partido para ver todas sus posturas.</p>
@@ -274,10 +274,10 @@ ${cta("¿Y tú qué opinas? Responde el test")}
   page({
     path: "/preguntas/",
     title: `Las ${B.questions.length} preguntas del test, partido a partido · Mirada Política`,
-    desc: `Todas las cuestiones del Test 29N para las elecciones generales del 29N, cada una con su contexto neutral y la postura de cada candidatura.`,
+    desc: `Todas las cuestiones del test político para las elecciones generales del 29N, cada una con su contexto neutral y la postura de cada candidatura.`,
     crumbs: [{ name: "Preguntas", url: `${SITE}preguntas/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Qué piensa cada partido, pregunta a pregunta</h1>
-  <p class="lede">Las ${B.questions.length} cuestiones del Test 29N, agrupadas en ${B.areas.length} áreas. Cada una tiene su página con el contexto neutral y la postura de cada candidatura.</p></header>
+  <p class="lede">Las ${B.questions.length} cuestiones del test político, agrupadas en ${B.areas.length} áreas. Cada una tiene su página con el contexto neutral y la postura de cada candidatura.</p></header>
 ${cta("Responde tú y compara")}
 ${B.areas.map((a) => `<section aria-labelledby="pa-${a.id}"><h2 class="h3" id="pa-${a.id}"><a href="/temas/${slug(a.name)}/">${esc(a.letter)} · ${esc(a.name)}</a></h2><ul class="dots">${B.questions.filter((q) => q.area === a.id).map((q) => `<li><a href="/preguntas/${q.id.toLowerCase()}/">${esc(q.short)}</a></li>`).join("")}</ul></section>`).join("")}`
   });
@@ -321,7 +321,7 @@ ${cta(`¿Estás más cerca de ${esc(A.ab)} o de ${esc(Bp.ab)}?`)}
     desc: "En qué coinciden y en qué se diferencian las principales candidaturas de las elecciones generales del 29N, con los mismos datos y fuentes que el test.",
     crumbs: [{ name: "Comparar", url: `${SITE}comparar/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Comparar partidos, dos a dos</h1>
-  <p class="lede">Comparativas neutrales entre candidaturas cercanas o rivales, con las posturas que usa el Test 29N. En el test puedes comparar cualquier pareja con tus propias respuestas.</p></header>
+  <p class="lede">Comparativas neutrales entre candidaturas cercanas o rivales, con las posturas que usa el test político. En el test puedes comparar cualquier pareja con tus propias respuestas.</p></header>
 <ul class="sp-cards">${PAIRS.map(([a, b]) => `<li><a href="${pairPath(a, b)}">${logo(a)}${logo(b)}<span><b>${esc(P[a].ab)} y ${esc(P[b].ab)}</b><span class="small muted">${esc(P[a].name)} · ${esc(P[b].name)}</span></span></a></li>`).join("")}</ul>
 ${cta("Compárate tú con cualquier candidatura")}`
   });
@@ -337,15 +337,15 @@ ${cta("Compárate tú con cualquier candidatura")}`
   const cols = Object.keys(rowsOpen[0]);
   mkdirSync(`${OUT}/datos`, { recursive: true });
   writeFileSync(`${OUT}/datos/posturas.csv`, "\ufeff" + [cols.join(","), ...rowsOpen.map((r) => cols.map((c) => csvCell(r[c])).join(","))].join("\r\n") + "\r\n");
-  writeFileSync(`${OUT}/datos/posturas.json`, JSON.stringify({ titulo: "Posturas de las candidaturas del Test 29N", licencia: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.es)", atribucion: `Test 29N (${SITE.replace(/\/$/, "")})`, actualizado: B.updated, escala: "1 = totalmente en desacuerdo … 5 = totalmente de acuerdo; en los dilemas, 1 = claramente A … 5 = claramente B", posturas: rowsOpen }, null, 1));
+  writeFileSync(`${OUT}/datos/posturas.json`, JSON.stringify({ titulo: "Posturas de las candidaturas del test político", licencia: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.es)", atribucion: `Mirada Política (${SITE.replace(/\/$/, "")})`, actualizado: B.updated, escala: "1 = totalmente en desacuerdo … 5 = totalmente de acuerdo; en los dilemas, 1 = claramente A … 5 = claramente B", posturas: rowsOpen }, null, 1));
   const nSrcOpen = rowsOpen.filter((r) => r.fuente_url).length, nSrcInfOpen = rowsOpen.filter((r) => r.fuente_url && r.estimada).length, nEstOpen = rowsOpen.filter((r) => r.estimada).length;
   page({
     path: "/datos/",
     title: "Datos abiertos: posturas de los partidos del 29N en CSV y JSON · Mirada Política",
-    desc: `Descarga gratis las ${rowsOpen.length} posturas de las candidaturas del Test 29N en CSV y JSON, con fuentes y licencia CC BY 4.0, para periodistas, docentes e investigadores.`,
+    desc: `Descarga gratis las ${rowsOpen.length} posturas de las candidaturas del test político en CSV y JSON, con fuentes y licencia CC BY 4.0, para periodistas, docentes e investigadores.`,
     crumbs: [{ name: "Datos abiertos", url: `${SITE}datos/` }],
     body: `<header class="sp-head"><p class="label">Para periodistas, docentes e investigadores</p><h1 class="h1">Datos abiertos</h1>
-  <p class="lede">Todas las posturas que usa el Test 29N, listas para descargar y reutilizar: ${rowsOpen.length} posturas de ${PD.order.length} candidaturas${PD.order.some((pid) => P[pid].out) ? ` (incluidas ${PD.order.filter((pid) => P[pid].out).length} que han anunciado que no se presentan)` : ""} en ${B.questions.length} cuestiones.</p></header>
+  <p class="lede">Todas las posturas que usa el test político, listas para descargar y reutilizar: ${rowsOpen.length} posturas de ${PD.order.length} candidaturas${PD.order.some((pid) => P[pid].out) ? ` (incluidas ${PD.order.filter((pid) => P[pid].out).length} que han anunciado que no se presentan)` : ""} en ${B.questions.length} cuestiones.</p></header>
 <section aria-labelledby="h-dl"><h2 class="h2" id="h-dl">Descargas</h2>
 <p><a class="btn btn-primary" href="/datos/posturas.csv" download>Descargar CSV</a> <a class="btn btn-ghost" href="/datos/posturas.json" download>Descargar JSON</a></p>
 <p class="small muted">Datos actualizados el ${esc(updated)}. El CSV usa comas como separador y codificación UTF-8, y se abre en Excel, LibreOffice o Google Sheets.</p></section>
@@ -355,7 +355,7 @@ ${cta("Compárate tú con cualquier candidatura")}`
 <li>La fuente enlazada, con título, tipo y fecha, cuando existe. Por ahora la tienen ${nSrcOpen} posturas: ${srcSplit(nSrcOpen - nSrcInfOpen, nSrcInfOpen)} (la fuente no basta para documentarlas). Para reproducir el recuento: filas con <code>fuente_url</code> y <code>estimada</code> = false, frente a <code>estimada</code> = true. El resto de las documentadas se basa en programas, votaciones y declaraciones que se irán enlazando una a una.</li>
 <li>Las posturas desconocidas no aparecen: no se rellenan ni se toman como neutrales.</li></ul></section>
 <section aria-labelledby="h-lic"><h2 class="h2" id="h-lic">Licencia</h2>
-<p>Los datos se publican con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Creative Commons Atribución 4.0 (CC BY 4.0)</a>: puedes copiarlos, adaptarlos y usarlos, también con fines comerciales, siempre que cites la fuente, por ejemplo «Fuente: Test 29N (${HOST})», y no des a entender que el Test 29N respalda tu uso.</p>
+<p>Los datos se publican con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Creative Commons Atribución 4.0 (CC BY 4.0)</a>: puedes copiarlos, adaptarlos y usarlos, también con fines comerciales, siempre que cites la fuente, por ejemplo «Fuente: Mirada Política (${HOST})», y no des a entender que Mirada Política respalda tu uso.</p>
 <p class="small muted">Las posturas son una interpretación documentada de programas, votaciones y declaraciones, no un dato oficial de los partidos. Si ves un error, escribe a <a href="mailto:test29n.es@gmail.com">test29n.es@gmail.com</a>.</p></section>
 ${method}`
   });
@@ -369,7 +369,7 @@ ${method}`
   }
   const miniData = { site: SITE, qs: miniQs.map((q) => ({ id: q.id, text: q.text, type: q.type, A: q.A || "", B: q.B || "" })), parties: STATEWIDE.map((pid) => ({ ab: P[pid].ab, name: P[pid].name, color: P[pid].color, pos: Object.fromEntries(miniQs.map((q) => [q.id, q.pos[pid]])) })) };
   mkdirSync(`${OUT}/insertar`, { recursive: true });
-  writeFileSync(`${OUT}/insertar/mini.js`, `// Mini test del Test 29N: todo se calcula aquí, sin cookies, sin guardar nada y sin enviar respuestas.
+  writeFileSync(`${OUT}/insertar/mini.js`, `// Mini test del test político: todo se calcula aquí, sin cookies, sin guardar nada y sin enviar respuestas.
 (() => {
 const D = ${JSON.stringify(miniData)};
 const LIK = ["Totalmente en desacuerdo", "En desacuerdo", "Ni de acuerdo ni en desacuerdo", "De acuerdo", "Totalmente de acuerdo"];
@@ -397,7 +397,7 @@ el.addEventListener("click", (e) => {
 q();
 })();
 `);
-  writeFileSync(`${OUT}/insertar/index.html`, `${head("Mini test de 5 preguntas · Mirada Política", "Mini test político de 5 preguntas del Test 29N para insertar en otras webs, sin cookies ni rastreo.", '<meta name="robots" content="noindex">\n', "/")}
+  writeFileSync(`${OUT}/insertar/index.html`, `${head("Mini test de 5 preguntas · Mirada Política", "Mini test político de 5 preguntas del test político para insertar en otras webs, sin cookies ni rastreo.", '<meta name="robots" content="noindex">\n', "/")}
 <body class="mini-body">
 <main class="mini-wrap"><h1 class="mini-brand"><a href="${SITE}" target="_blank" rel="noopener"><b>Test</b> 29N</a> · Mini test político · Elecciones generales del 29N</h1>
 <div id="mini" aria-live="polite"><noscript><p>El mini test necesita JavaScript. <a href="${SITE}" target="_blank" rel="noopener">Haz el test completo en ${HOST}</a>.</p></noscript></div>
@@ -406,7 +406,7 @@ q();
 </body>
 </html>
 `);
-  const iframeCode = `<iframe src="${SITE}insertar/" title="Mini test político del Test 29N" width="100%" height="560" style="border:1px solid #D2D5CC;border-radius:12px;max-width:640px" loading="lazy"></iframe>`;
+  const iframeCode = `<iframe src="${SITE}insertar/" title="Mini test político del test político" width="100%" height="560" style="border:1px solid #D2D5CC;border-radius:12px;max-width:640px" loading="lazy"></iframe>`;
 
   // ── Provincias: escaños del real decreto y candidaturas que se presentan según los datos del test
   const provRegion = Object.fromEntries(PD.regions.flatMap((r) => r.provs.map((x) => [x.id, r.id])));
@@ -599,28 +599,28 @@ ${cta("O responde el test completo")}`
   // ── Confianza (T8): sobre el proyecto y metodología
   // /correcciones/ ya no es pública (28 oct 2026): aviso sin indexar que lleva a /sobre/
   mkdirSync(`${OUT}/correcciones`, { recursive: true });
-  writeFileSync(`${OUT}/correcciones/index.html`, `${head("Página trasladada · Mirada Política", "Esta página se ha trasladado a «Sobre el proyecto» del Test 29N.", `<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=/sobre/">\n`, "/")}<body><main class="wrap"><h1>Página trasladada</h1><p><a href="/sobre/">Ir a «Sobre el proyecto»</a></p></main></body></html>\n`);
+  writeFileSync(`${OUT}/correcciones/index.html`, `${head("Página trasladada · Mirada Política", "Esta página se ha trasladado a «Sobre el proyecto» del test político.", `<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=/sobre/">\n`, "/")}<body><main class="wrap"><h1>Página trasladada</h1><p><a href="/sobre/">Ir a «Sobre el proyecto»</a></p></main></body></html>\n`);
   page({
     path: "/sobre/",
-    title: "Sobre el Test 29N: quién lo hace, financiación y correcciones",
-    desc: "Quién está detrás del Test 29N, por qué existe, cómo se financia, por qué es independiente y cómo se corrigen los errores.",
+    title: "Quién hace Mirada Política: responsable, financiación y correcciones",
+    desc: "Quién está detrás de Mirada Política, por qué existe, cómo se financia, por qué es independiente y cómo se corrigen los errores.",
     crumbs: [{ name: "Sobre el proyecto", url: `${SITE}sobre/` }],
     body: `<header class="sp-head"><p class="label">Transparencia</p><h1 class="h1">Sobre el proyecto</h1>
-  <p class="lede">El Test 29N es un test político gratuito para las elecciones generales del 29 de noviembre de 2026. Ayuda a comparar tus ideas con las de las candidaturas de tu provincia, tema a tema. No te dice a quién votar.</p></header>
-<section aria-labelledby="h-nombre"><h2 class="h2" id="h-nombre">Mirada Política</h2><p>Desde la noche electoral del 29 de noviembre de 2026, la web se llama <b>Mirada Política</b> y está en ${esc(HOST)}. Es la misma web, con los mismos datos, las mismas reglas de neutralidad y el Test 29N, que sigue disponible. Las direcciones antiguas de ${DOMINIO_ANTERIOR} llevan a la página equivalente.</p></section>
+  <p class="lede">Mirada Política es una web gratuita de información política de España: las noticias de la semana explicadas, el Gobierno, los partidos y sus líderes, y un test político para comparar tus ideas con las de las candidaturas. Neutral, con la fuente de cada dato, y no te dice a quién votar.</p></header>
+<section aria-labelledby="h-nombre"><h2 class="h2" id="h-nombre">Mirada Política</h2><p>Desde la noche electoral del 29 de noviembre de 2026, la web se llama <b>Mirada Política</b> y está en ${esc(HOST)}. Es la misma web, con los mismos datos, las mismas reglas de neutralidad y el test político del 29N, que sigue disponible. Las direcciones antiguas de ${DOMINIO_ANTERIOR} llevan a la página equivalente.</p></section>
 <section aria-labelledby="h-quien"><h2 class="h2" id="h-quien">Quién lo hace</h2><p>Responsable editorial: <b>David Rey</b>. Lo hace a título particular, sin vínculo con ningún partido, medio, empresa ni institución, y se financia con sus fondos propios. Escribe y revisa las noticias de «La semana en política» y comprueba cada fuente antes de enlazarla.</p></section>
 <section aria-labelledby="h-porque"><h2 class="h2" id="h-porque">Por qué existe</h2><p>Porque es difícil saber qué propone cada partido en cada tema. El test reúne las posturas de las candidaturas, explica el contexto de cada pregunta de forma neutral y enlaza las fuentes para que cualquiera pueda comprobarlas.</p></section>
 <section aria-labelledby="h-dinero"><h2 class="h2" id="h-dinero">Cómo se financia</h2><p>Es gratuito y no tiene publicidad. No tiene financiación externa: lo ha pagado su autor con su propio dinero. Si quieres apoyarlo, aportar es opcional y no cambia ningún resultado. No recibe dinero de partidos ni de instituciones.</p></section>
 <section aria-labelledby="h-indep"><h2 class="h2" id="h-indep">Independencia y privacidad</h2><ul class="dots"><li>Las mismas reglas para todas las candidaturas: posturas de 1 a 5 basadas en programas, votaciones, leyes y declaraciones, marcadas como «estimadas» cuando no hay una fuente directa.</li><li>Sin registro ni cookies. Tus respuestas se quedan en tu navegador; el contador de visitas no registra lo que respondes.</li><li>No es una encuesta ni una recomendación de voto.</li></ul></section>
-<section aria-labelledby="h-corr"><h2 class="h2" id="h-corr">Cómo se corrigen los errores</h2><p>Cada postura tiene un enlace «¿Ves un error?» que abre un correo con la pregunta y el partido. Cada aviso se revisa con fuentes y, si hay que cambiar algo, se corrige la postura y su fuente. Contacto: <a href="mailto:test29n.es@gmail.com?subject=${encodeURIComponent("Test 29N")}">escribe un correo</a>.</p>
+<section aria-labelledby="h-corr"><h2 class="h2" id="h-corr">Cómo se corrigen los errores</h2><p>Cada postura tiene un enlace «¿Ves un error?» que abre un correo con la pregunta y el partido. Cada aviso se revisa con fuentes y, si hay que cambiar algo, se corrige la postura y su fuente. Contacto: <a href="mailto:test29n.es@gmail.com?subject=${encodeURIComponent("Mirada Política")}">escribe un correo</a>.</p>
 <p class="small muted">Más detalles en la <a href="/metodologia/">metodología</a> y en la página de <a href="/prensa/">prensa</a>.</p></section>`
   });
   const M = METH, pN = (pid) => esc(P[pid]?.name || pid);
   const pctN = (a, b) => Math.round((a / b) * 100);
   page({
     path: "/metodologia/",
-    title: "Metodología del Test 29N: cómo se calcula y sus límites",
-    desc: "Cómo calcula el Test 29N tu coincidencia con cada candidatura, con pruebas reproducibles: perfiles que imitan a cada partido, perfiles aleatorios, sesgo hacia el centro y posturas con fuente por partido.",
+    title: "Metodología del test político: cómo se calcula y sus límites",
+    desc: "Cómo calcula el test político de Mirada Política tu coincidencia con cada candidatura, con pruebas reproducibles: perfiles que imitan a cada partido, perfiles aleatorios, sesgo hacia el centro y posturas con fuente por partido.",
     crumbs: [{ name: "Metodología", url: `${SITE}metodologia/` }],
     body: `<header class="sp-head"><p class="label">Transparencia</p><h1 class="h1">Metodología</h1>
   <p class="lede">Cómo se calcula tu coincidencia, cómo lo comprobamos y qué límites tiene. Las cifras de esta página las genera un programa con el mismo cálculo que usa el test (datos del ${esc(fmtDate(M.datos))}).</p></header>
@@ -693,7 +693,7 @@ ${cta("Pon a prueba tus ideas")}`
     desc: `Qué proponen las ${live.length} candidaturas de las elecciones generales del 29 de noviembre de 2026 en vivienda, impuestos, inmigración, sanidad y otros temas, con fuentes.`,
     crumbs: [{ name: "Partidos", url: `${SITE}partidos/` }],
     body: `<header class="sp-head"><p class="label">Elecciones generales del 29 de noviembre de 2026</p><h1 class="h1">Las candidaturas y sus posturas</h1>
-  <p class="lede">Qué piensa cada candidatura sobre las ${B.questions.length} cuestiones del Test 29N, con sus propuestas destacadas y las fuentes de sus posturas. ¿Han publicado ya su programa? Consulta los <a href="/programas/">programas electorales del 29N</a>.</p></header>
+  <p class="lede">Qué piensa cada candidatura sobre las ${B.questions.length} cuestiones del test político, con sus propuestas destacadas y las fuentes de sus posturas. ¿Han publicado ya su programa? Consulta los <a href="/programas/">programas electorales del 29N</a>.</p></header>
 ${cta("¿Con cuál coincides más?")}
 <ul class="sp-cards">${live.map((pid) => { const p = P[pid]; return `<li><a href="/partidos/${pid}/">${logo(pid)}<span><b>${esc(p.name)}</b><span class="small muted">${esc(p.tag)} · ${esc(scopeText(p))}</span></span></a></li>`; }).join("")}</ul>
 ${(() => { // Candidaturas proclamadas en el BOE que no están en el test (sin posturas verificadas): agrupadas por siglas
@@ -900,15 +900,15 @@ ${cta("Compara tus ideas con las candidaturas")}`
 
   // ── Prensa y difusión
   const nSrc = B.questions.reduce((n, q) => n + Object.keys(q.src || {}).length, 0);
-  const embed = `<a href="${SITE}" title="Test 29N: test político para las elecciones del 29N"><img src="${SITE}boton-test29n.png" alt="Haz el Test 29N: ¿con qué partido coincides el 29N?" width="320" height="100"></a>`;
-  const embedText = `<a href="${SITE}">Test 29N</a>: test político gratuito para las elecciones generales del 29N. Compara tus respuestas con las candidaturas de tu provincia, tema a tema.`;
+  const embed = `<a href="${SITE}" title="Mirada Política: información política de España y test político"><img src="${SITE}boton-test29n.png" alt="Haz el test político: ¿con qué partido coincides el 29N?" width="320" height="100"></a>`;
+  const embedText = `<a href="${SITE}">Mirada Política</a>: información política de España, neutral y con fuentes, y un test político gratuito. Compara tus respuestas con las candidaturas de tu provincia, tema a tema.`;
   page({
     path: "/prensa/",
     title: "Prensa y difusión · Mirada Política",
-    desc: "Información sobre el Test 29N para medios, creadores y docentes: qué es, cómo funciona, imágenes y un botón para enlazarlo desde tu web.",
+    desc: "Información sobre Mirada Política para medios, creadores y docentes: qué es, cómo funciona, imágenes y un botón para enlazarla desde tu web.",
     crumbs: [{ name: "Prensa", url: `${SITE}prensa/` }],
     body: `<header class="sp-head"><p class="label">Para medios, creadores y docentes</p><h1 class="h1">Prensa y difusión</h1>
-  <p class="lede">El Test 29N es un test político gratuito e independiente para las elecciones generales del 29 de noviembre de 2026. Puedes citarlo, enlazarlo y usar sus imágenes libremente.</p></header>
+  <p class="lede">Mirada Política es una web gratuita e independiente de información política de España, con un test político para comparar tus ideas con las de las candidaturas. Puedes citarla, enlazarla y usar sus imágenes libremente.</p></header>
 <section aria-labelledby="h-que"><h2 class="h2" id="h-que">En pocas palabras</h2>
 <ul class="dots">
   <li><b>${B.questions.length} preguntas</b> en ${B.areas.length} áreas, cada una con contexto neutral: hechos, conceptos y los argumentos de ambos lados.</li>
@@ -922,11 +922,11 @@ ${cta("Compara tus ideas con las candidaturas")}`
 <section aria-labelledby="h-guia"><h2 class="h2" id="h-guia">Guía para votar y calendario</h2>
 <p>Para acompañar una noticia o un vídeo sobre las elecciones: <a href="/votar/">Cómo votar el 29N</a> (documentos, dónde votar, voto por correo, desde el extranjero y accesible) y el <a href="/calendario/">calendario electoral</a>, con enlaces a las fuentes oficiales.</p></section>
 <section aria-labelledby="h-desc"><h2 class="h2" id="h-desc">Descripción para citarlo</h2>
-<p class="dinfo"><b>Corta:</b> Test 29N, un test político gratuito para las elecciones generales del 29N que compara tus respuestas con las candidaturas de tu provincia, tema a tema.</p>
-<p class="dinfo"><b>Larga:</b> El Test 29N plantea ${B.questions.length} cuestiones de la actualidad política española con contexto neutral y calcula, pregunta a pregunta, cuánto coinciden tus respuestas con las posturas de las candidaturas de tu provincia. Muestra tu perfil en siete dimensiones, explica qué respuestas pesan más y enlaza las fuentes de las posturas. Es gratuito, no pide registro y no guarda las respuestas fuera del navegador.</p></section>
+<p class="dinfo"><b>Corta:</b> Mirada Política, una web gratuita e independiente de información política de España: las noticias de la semana explicadas, el Gobierno, los partidos y un test político para comparar tus ideas con las candidaturas.</p>
+<p class="dinfo"><b>Larga:</b> Mirada Política explica cada semana las noticias políticas de España con su fuente, sigue al Gobierno, los partidos y sus líderes, y ofrece un test político que plantea ${B.questions.length} cuestiones de la actualidad política española con contexto neutral y calcula, pregunta a pregunta, cuánto coinciden tus respuestas con las posturas de las candidaturas de tu provincia. Muestra tu perfil en siete dimensiones, explica qué respuestas pesan más y enlaza las fuentes de las posturas. Es gratuito, no pide registro y no guarda las respuestas fuera del navegador.</p></section>
 <section aria-labelledby="h-img"><h2 class="h2" id="h-img">Imágenes</h2>
 <p><a href="/og.png">Imagen de presentación (1200 × 630, PNG)</a> · <a href="/boton-test29n.png">Botón para enlazar (640 × 200, PNG)</a> · <a href="/icon-512.png">Logotipo (512 × 512, PNG)</a></p>
-<p><img src="/boton-test29n.png" alt="Botón del Test 29N" width="320" height="100" loading="lazy"></p></section>
+<p><img src="/boton-test29n.png" alt="Botón del test político" width="320" height="100" loading="lazy"></p></section>
 <section aria-labelledby="h-embed"><h2 class="h2" id="h-embed">Enlázalo desde tu web o blog</h2>
 <p>Copia este código y pégalo en tu web. Solo es un enlace con imagen: no carga ningún script ni recoge datos de tus lectores.</p>
 <pre class="embed" tabindex="0"><code>${esc(embed)}</code></pre>

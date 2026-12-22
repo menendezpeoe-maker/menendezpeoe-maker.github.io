@@ -69,7 +69,7 @@ await browser.close();
 
 console.log("Glosario");
 const g = await get("glosario/");
-ok(g.status === 200 && GLOSARIO.every((x) => g.text.includes(`<dt>${x.t.replace(/'/g, "&#39;")}</dt>`)), `las ${GLOSARIO.length} definiciones aparecen`);
+ok(g.status === 200 && GLOSARIO.every((x) => (g.text.includes(`<dt>${x.t.replace(/'/g, "&#39;")}</dt>`) || g.text.includes(`<dt>${x.t}</dt>`))), `las ${GLOSARIO.length} definiciones aparecen`);
 ok(GLOSARIO.every((x) => /^https:\/\/www\.boe\.es\//.test(x.f[0]) && x.f[1]), "cada definición enlaza su base legal en el BOE");
 const home = await get("");
 ok(/href="\/?provincias\/"/.test(home.text) && /href="\/?glosario\/"/.test(home.text), "el pie de la portada enlaza provincias y glosario");

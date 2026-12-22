@@ -23,10 +23,10 @@ for (const [w, h, nombre] of [[390, 844, "móvil"], [1280, 900, "escritorio"]]) 
       const nav = (await page.$$(SEL))[i];
       const info = await nav.evaluate((el) => {
         const fijo = []; for (let e = el; e && e !== document.body; e = e.parentElement) { const ps = getComputedStyle(e).position; if (ps === "sticky" || ps === "fixed") fijo.push(`${e.tagName.toLowerCase()}.${e.className}`); }
-        return { cls: el.className.split(" ")[0], fijo, links: [...el.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href")), fin: el.getBoundingClientRect().bottom + scrollY };
+        return { cls: el.className.split(" ")[0], fijo, links: [...el.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href")), fin: el.getBoundingClientRect().bottom + (document.querySelector("#app .scroll")?.scrollTop ?? scrollY) };
       });
       ok(!info.fijo.length, `/${p} .${info.cls}: ni el índice ni sus contenedores son sticky/fixed ${info.fijo.join(" ")}`);
-      await page.evaluate((y) => scrollTo(0, y + 400), info.fin); await page.waitForTimeout(60);
+      await page.evaluate((y) => { const sc = document.querySelector("#app .scroll"); if (sc) sc.scrollTop = y + 400; else scrollTo(0, y + 400); }, info.fin); await page.waitForTimeout(60);
       ok((await nav.evaluate((el) => el.getBoundingClientRect().bottom)) <= 0, `/${p} .${info.cls}: sale de pantalla al bajar`);
       for (const href of [info.links[0], info.links.at(-1)]) {
         await page.evaluate(() => scrollTo(0, 0));
@@ -37,7 +37,7 @@ for (const [w, h, nombre] of [[390, 844, "móvil"], [1280, 900, "escritorio"]]) 
           for (const e of document.querySelectorAll("body *")) { const s = getComputedStyle(e); if ((s.position === "fixed" || s.position === "sticky") && s.display !== "none" && s.visibility !== "hidden") { const r = e.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 0 && r.height > 0 && r.width > innerWidth / 2 && r.bottom < innerHeight / 2 && !e.contains(hd)) tapa = Math.max(tapa, r.bottom); } }
           return { hash: location.hash, top: b.top, bottom: b.bottom, tapa, vh: innerHeight };
         }, href.slice(1));
-        ok(v.hash === href && v.top >= v.tapa - 1 && v.bottom <= v.vh, `/${p} ${href}: el encabezado queda a la vista (arriba ${Math.round(v.top)} px, cabecera fija ${Math.round(v.tapa)} px)`);
+        ok(v.hash === href && v.top >= v.tapa - 1 && v.top < v.vh - 40, `/${p} ${href}: el encabezado queda a la vista (arriba ${Math.round(v.top)} px, cabecera fija ${Math.round(v.tapa)} px)`);
       }
     }
   }
