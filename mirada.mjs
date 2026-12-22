@@ -5,7 +5,8 @@
 // - Enlaces antiguos del test (/?tema=…, /?prov=…) siguen funcionando: abren el test nuevo.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { noticias } from "./noticias.mjs";
+import { noticias, AUTOR } from "./noticias.mjs";
+import { personas } from "./personas.mjs";
 
 const h8 = (b) => createHash("sha256").update(b).digest("hex").slice(0, 10);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -65,7 +66,7 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   // Dirección y título de la pestaña según la vista (las vistas sin ruta propia quedan en la portada)
   const PATHS = { inicio: "/", test: "/test/", resultados: "/resultados/", semana: "/actualidad/", gobierno: "/gobierno/" };
   // En el primer dibujo se respeta la dirección de entrada (?prov=, #mi-test=…); después, cada vista con ruta propia pone la suya.
-  const SYNC = `let SYNC0 = true; function syncUrl() { try { const want = ${JSON.stringify(PATHS)}[S.v] || "/";
+  const SYNC = `let SYNC0 = true; function syncUrl() { try { const want = S.v === "politico" && S.polid ? "/quien-es-quien/" + S.polid + "/" : S.v === "politicos" && S.polv === "dest" ? "/quien-es-quien/" : S.v === "nota" && S.nu ? S.nu : S.v === "noticias" ? "/actualidad/archivo/" : S.v === "elecciones" ? "/elecciones-2027/" : ${JSON.stringify(PATHS)}[S.v] || "/";
   if (SYNC0) { SYNC0 = false; return; } if (location.pathname + location.search + location.hash !== want) history.replaceState(history.state, "", want);
   const t = S.v === "inicio" ? "" : pageTitle(); document.title = (t ? t + " · " : "") + "Mirada Política";
   if (window.__mpc) window.__mpc("/app/" + S.v, document.title); } catch (_) {} }\n`;
@@ -84,7 +85,7 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   js = js.replaceAll("miradapolitica.es", new URL(SITE).host);
   // Arranque por ruta y enlaces antiguos del test
   const BOOT = `(() => { try { if (/^#mi-test=/.test(location.hash)) return; const th = /^#test=([a-z0-9-]+)$/.exec(location.hash);
-  if (th) { S.v = "test"; S.tm = th[1]; S.ti = "0"; S.tr = ""; return; } const rv = document.documentElement.dataset.view; if (rv && VIEWS[rv]) S.v = rv;
+  if (th) { S.v = "test"; S.tm = th[1]; S.ti = "0"; S.tr = ""; return; } const rv = document.documentElement.dataset.view; if (rv && VIEWS[rv]) S.v = rv; const rs = document.documentElement.dataset.s; if (rv && rs) rs.split(";").forEach((kv) => { const i = kv.indexOf("="); if (i > 0) S[kv.slice(0, i)] = kv.slice(i + 1); });
   const q = new URLSearchParams(location.search), tema = q.get("tema"), pv = q.get("prov");
   if (pv && PROVS.some((x) => x.id === pv)) { S.prov = pv; PICK = true; if (!tema) S.v = "test"; }
   if (tema && D.topics && D.topics[tema]) { S.v = "test"; S.tm = "tema-" + tema; S.ti = "0"; S.tr = ""; }
@@ -114,12 +115,30 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
     { path: "actualidad/", view: "semana", title: "La semana en política: noticias de España explicadas · Mirada Política", desc: "Las noticias políticas de la semana en España, explicadas: qué ha pasado, qué significa para ti, qué dice cada partido y qué viene después. Neutral y con la fuente oficial de cada dato." },
     { path: "gobierno/", view: "gobierno", title: "Gobierno de España: en funciones, investidura y nuevo Gobierno · Mirada Política", desc: "Quién forma el Gobierno en funciones, cómo se elige al nuevo presidente tras el 29N y qué propone cada partido en lo que se negocia, con fuentes oficiales." },
   ];
+  // Páginas propias dibujadas por la aplicación (plan de audiencia, 22 dic 2026): cada noticia, el archivo, cada político
+  // y las elecciones de 2027. Mismas URL que las páginas estáticas a las que sustituyen (no cambiar nunca).
+  { const cut = (t, n = 158) => (t.length > n ? t.slice(0, t.lastIndexOf(" ", n - 3)) + "…" : t);
+    const ORG = { "@type": "Organization", name: "Mirada Política", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}icon-512.png` } };
+    const AUT = { "@type": "Person", name: AUTOR, url: `${SITE}sobre/`, jobTitle: "Responsable editorial" };
+    const eds = noticias();
+    eds.forEach((e, ei) => e.notas.forEach((x) => { if (!x.u) return;
+      const img = x.foto?.src ? SITE + x.foto.src.replace(/^\//, "") : null, desc = cut(x.qp);
+      ROUTES.push({ path: x.u.slice(1), view: "nota", s: `nu=${x.u}`, title: `${x.t} · Mirada Política`, desc, img, type: "article", pub: x.f,
+        ld: { "@context": "https://schema.org", "@type": "NewsArticle", headline: x.t.slice(0, 110), description: desc, datePublished: x.f, dateModified: ei === 0 ? e.upd : x.f, inLanguage: "es-ES", mainEntityOfPage: SITE + x.u.slice(1), ...(img ? { image: [img] } : {}), author: AUT, publisher: ORG, ...(x.ter ? { contentLocation: { "@type": "Place", name: x.ter } } : {}) } }); }));
+    if (eds.length) ROUTES.push({ path: "actualidad/archivo/", view: "noticias", title: "Archivo de noticias de política española, semana a semana · Mirada Política", desc: `Las ${eds.reduce((a, e) => a + e.notas.length, 0)} noticias de «La semana en política» desde las elecciones del 29N, explicadas y con su fuente. Ninguna se borra.` });
+    const PS = personas();
+    ROUTES.push({ path: "quien-es-quien/", view: "politicos", s: "polv=dest", title: "Quién es quién en la política española: Gobierno, presidentes y líderes · Mirada Política", desc: `Los ${PS.length} nombres clave de la política española: Gobierno, presidentes autonómicos y líderes de los partidos, con su cargo actual y sus noticias.`,
+      ld: { "@context": "https://schema.org", "@type": "ItemList", itemListElement: PS.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}quien-es-quien/${x.id}/`, name: x.name })) } });
+    for (const x of PS) ROUTES.push({ path: `quien-es-quien/${x.id}/`, view: "politico", s: `polid=${x.id}`, title: `${x.name}: quién es, cargo actual y últimas noticias · Mirada Política`, desc: cut(`${x.name} (${x.pl}): ${x.role}.`), type: "profile",
+      ld: { "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: x.name, ...(x.full && x.full !== x.name ? { alternateName: x.full } : {}), description: x.role } } });
+    ROUTES.push({ path: "elecciones-2027/", view: "elecciones", title: "Elecciones municipales y autonómicas 2027: fecha y quién vota · Mirada Política", desc: "Las municipales y autonómicas son el 23 de mayo de 2027: qué comunidades votan, quién gobierna cada una hoy y el calendario electoral que viene, con la norma de cada fecha." });
+  }
   const CSP = csp;
   if (!CSP || !CSP.includes("script-src 'self'") || CSP.includes("unsafe-eval")) throw new Error("mirada: CSP inesperada");
   for (const r of ROUTES) {
     const url = SITE + r.path;
     const out = `<!DOCTYPE html>
-<html lang="es" data-view="${r.view}">
+<html lang="es" data-view="${r.view}"${r.s ? ` data-s="${esc(r.s)}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,12 +148,12 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
 <meta name="robots" content="max-image-preview:large">
 <link rel="alternate" type="application/rss+xml" title="Mirada Política · La semana en política" href="/feed.xml">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mirada Política"><meta property="og:title" content="${esc(r.title)}"><meta property="og:description" content="${esc(r.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="es_ES">
-<meta property="og:image" content="${SITE}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(r.title)}"><meta name="twitter:description" content="${esc(r.desc)}"><meta name="twitter:image" content="${SITE}og.png">
+<meta property="og:type" content="${r.type || "website"}"><meta property="og:site_name" content="Mirada Política"><meta property="og:title" content="${esc(r.title)}"><meta property="og:description" content="${esc(r.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="es_ES">
+${r.img ? `<meta property="og:image" content="${r.img}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">` : `<meta property="og:image" content="${SITE}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">`}${r.pub ? `<meta property="article:published_time" content="${r.pub}">` : ""}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(r.title)}"><meta name="twitter:description" content="${esc(r.desc)}"><meta name="twitter:image" content="${r.img || SITE + "og.png"}">
 <meta name="theme-color" content="#f8f6f0">
 ${ICONS}
-${r.path ? "" : LD}
+${r.path ? "" : LD}${r.ld ? `<script type="application/ld+json">${JSON.stringify(r.ld).replace(/</g, "\\u003c")}</script>` : ""}
 <link rel="preload" href="/assets/fonts/${FONT}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/mirada-fonts.css?v=${v.f}">
 <link rel="stylesheet" href="/assets/mirada.css?v=${v.css}">

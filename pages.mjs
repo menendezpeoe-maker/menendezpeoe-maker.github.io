@@ -12,9 +12,7 @@ const TT_STEPS = [[/ · Mirada Política$/, ""], [/, tema a tema$/, ""], [/(cada
 const tt = (s) => { for (const [re, to, onlyIfFits] of TT_STEPS) { if (s.length <= 60) break; const t = s.replace(re, to); if (!onlyIfFits || t.length <= 60) s = t; } return s; };
 import { GLOSARIO } from "./src/glosario.src.mjs";
 import { EXPLICADORES } from "./src/explicadores.src.mjs";
-import { paginasNoticias, noticias, fLarga } from "./noticias.mjs";
-import { paginasPersonas } from "./personas.mjs";
-import { paginaElecciones2027 } from "./elecciones2027.mjs";
+import { noticias } from "./noticias.mjs";
 import { TOPICS } from "./src/temas.src.mjs";
 import { PROGRAMAS } from "./src/programas.src.mjs";
 import { DEBATES } from "./src/debates.src.mjs";
@@ -684,10 +682,9 @@ ${cta("Pon a prueba tus ideas")}`
   });
 
   // ── Noticias de «La semana»: una página permanente por noticia y el archivo por semanas (noticias.mjs)
-  paginasNoticias({ page, SITE, esc, parties: P, explicadores: new Set(EXPLICADORES.map((e) => e[0])) });
-  // ── Quién es quién: una página por político destacado (personas.mjs)
-  paginasPersonas({ page, SITE, esc, OUT, parties: P, eds: noticias(), fLarga });
-  paginaElecciones2027({ page, SITE, esc });
+  // Desde el 22 dic 2026 las dibuja la aplicación (mirada.mjs, con el mismo diseño que el resto de la web); aquí solo se
+  // registran las URL nuevas en src/noticias-urls.json. Las de Quién es quién y Elecciones 2027, también en mirada.mjs.
+  noticias({ write: true });
 
   // ── Índices
   page({
