@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://miradapolitica.es/sitemap.xml
+Sitemap: https://miradapolitica.es/sitemap-noticias.xml
