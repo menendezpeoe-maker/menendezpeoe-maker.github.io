@@ -1,6 +1,6 @@
 # Estado del plan (lo más reciente arriba)
 
-## 2026-12-22 (tarde) · Fase 2 del plan de audiencia: Quién es quién con página propia (titular, 13:21: «ocúpate de llegar al máximo de audiencia»)
+## 2026-12-22 (tarde) · Fase 2 del plan de audiencia: Quién es quién con página propia · PUBLICADO 14:58 (main b27fa45, IndexNow 361 URL) (titular, 13:21: «ocúpate de llegar al máximo de audiencia»)
 - `personas.mjs` (llamado por pages.mjs): una página por político destacado de la aplicación (D.pols de app/mirada.html: 61) en /quien-es-quien/<id>/ (ProfilePage + Person: cargo, partido, foto con crédito, noticias en las que aparece, más del mismo partido o del Gobierno) e índice /quien-es-quien/ por grupos (Gobierno en orden: presidente y vicepresidencias primero). El id de D.pols es la URL: no cambiarlo nunca. Fotos en dist/assets/pol/.
 - Noticias: bloque «Quién aparece en esta noticia» con enlaces a las fichas (por nombre completo, sin apellidos sueltos). Enlace «Quién es quién» en el pie de las páginas estáticas y de la aplicación.
 - Las fichas se actualizan solas al cambiar D.pols o app/semana.js (las tareas programadas no tienen que hacer nada distinto).
