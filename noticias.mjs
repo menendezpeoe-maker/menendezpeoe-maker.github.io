@@ -40,6 +40,7 @@ export function noticias({ write = false } = {}) {
   return eds;
 }
 
+export const AUTOR = "David Rey";
 const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 export const fLarga = (d) => { const [y, m, dd] = d.split("-").map(Number); return `${dd} de ${MES[m - 1]} de ${y}`; };
 const rango = (e) => { const [, m1, d1] = e.del.split("-").map(Number), [y2, m2, d2] = e.al.split("-").map(Number); return m1 === m2 ? `del ${d1} al ${d2} de ${MES[m2 - 1]} de ${y2}` : `del ${d1} de ${MES[m1 - 1]} al ${d2} de ${MES[m2 - 1]} de ${y2}`; };
@@ -50,6 +51,8 @@ export function paginasNoticias({ page, SITE, esc, parties, explicadores }) {
   if (!eds.length) return;
   const ext = (l, u) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`;
   const ORG = { "@type": "Organization", name: "Mirada Política", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}icon-512.png` } };
+  // Autor con nombre (responsable editorial) y su página: Google lo usa para valorar la fiabilidad de una web de noticias
+  const AUT = { "@type": "Person", name: AUTOR, url: `${SITE}sobre/#h-quien`, jobTitle: "Responsable editorial" };
   eds.forEach((e, ei) => e.notas.forEach((x, i) => {
     const img = x.foto?.src ? SITE + x.foto.src.replace(/^\//, "") : null;
     const who = (v) => esc(v.who || parties[v.p]?.name || v.ab || "");
@@ -61,12 +64,12 @@ export function paginasNoticias({ page, SITE, esc, parties, explicadores }) {
       desc,
       img, pub: x.f, mod: ei === 0 ? e.upd : x.f,
       crumbs: [{ name: "Actualidad", url: `${SITE}actualidad/` }, { name: "Archivo de noticias", url: `${SITE}actualidad/archivo/` }, { name: x.st || x.t.split(" ").slice(0, 5).join(" ") + "…", url: SITE + x.u.slice(1) }],
-      ld: { "@context": "https://schema.org", "@type": "NewsArticle", headline: x.t.slice(0, 110), description: desc, datePublished: x.f, dateModified: ei === 0 ? e.upd : x.f, inLanguage: "es-ES", mainEntityOfPage: SITE + x.u.slice(1), ...(img ? { image: [img] } : {}), author: ORG, publisher: ORG, ...(x.ter ? { contentLocation: { "@type": "Place", name: x.ter } } : {}) },
+      ld: { "@context": "https://schema.org", "@type": "NewsArticle", headline: x.t.slice(0, 110), description: desc, datePublished: x.f, dateModified: ei === 0 ? e.upd : x.f, inLanguage: "es-ES", mainEntityOfPage: SITE + x.u.slice(1), ...(img ? { image: [img] } : {}), author: AUT, publisher: ORG, ...(x.ter ? { contentLocation: { "@type": "Place", name: x.ter } } : {}) },
       head: '<link rel="stylesheet" href="/assets/mirada-fonts.css">',
       body: `<article class="nw">
 <header class="nw-h"><p class="nw-k"><a href="/actualidad/">La semana en política</a><span>nº ${e.n}</span></p>
 <h1 class="nw-t">${esc(x.t)}</h1>
-<p class="nw-m"><time datetime="${x.f}">${fLarga(x.f)}</time>${x.ter ? `<span>${esc(x.ter)}</span>` : ""}<span>${Math.max(1, Math.round([x.qp, x.ti, x.pi, ...(x.voces || []).map((v) => v.txt)].join(" ").split(/\s+/).length / 200))} min de lectura</span></p></header>
+<p class="nw-m"><span>Por <a href="/sobre/#h-quien" rel="author">${AUTOR}</a></span><time datetime="${x.f}">${fLarga(x.f)}</time>${x.ter ? `<span>${esc(x.ter)}</span>` : ""}<span>${Math.max(1, Math.round([x.qp, x.ti, x.pi, ...(x.voces || []).map((v) => v.txt)].join(" ").split(/\s+/).length / 200))} min de lectura</span></p></header>
 ${x.foto?.src ? `<figure class="nw-fig"><img src="${esc(x.foto.src)}" alt="${esc(x.foto.alt || "")}" width="1280" height="720" decoding="async" fetchpriority="high"><figcaption>${esc(x.foto.pie || x.foto.alt || "")}${x.foto.aut ? ` · ${esc(x.foto.aut)}` : ""}${x.foto.lic ? ` · ${x.foto.url ? ext(x.foto.lic, x.foto.url) : esc(x.foto.lic)}` : ""}</figcaption></figure>` : `<div class="nw-ph" aria-hidden="true"><span>${esc(x.st || x.ter || "Política")}</span></div>`}
 <div class="nw-b">
 ${x.dato ? `<p class="nw-dato"><b>${esc(x.dato[0])}</b><span>${esc(x.dato[1])}</span></p>` : ""}
@@ -91,4 +94,30 @@ ${x.voces?.length ? `<section class="nw-vz"><h2 class="nw-sh">Qué dicen</h2><ul
   <p class="nw-lede nw-in">Todas las noticias publicadas en Mirada Política, semana a semana. Solo hechos comprobables, explicados y con su fuente. Las noticias no se borran: cuando llegan las nuevas, las anteriores pasan aquí.</p></header>
 ${eds.map((e) => `<section><h2 class="nw-sh" id="semana-${e.n}">Semana ${rango(e)} <small>nº ${e.n} · ${e.notas.length} noticias</small></h2><ul class="nw-arch">${e.notas.map((x) => `<li><a href="${x.u}">${x.foto?.src ? `<img src="${esc(x.foto.src)}" alt="" width="160" height="90" loading="lazy">` : `<span class="nw-ph"><span>${esc(x.st || x.ter || "Política")}</span></span>`}<span><b>${esc(x.t)}</b><span class="nw-d">${fLarga(x.f)}${x.ter && x.ter !== "España" ? ` · ${esc(x.ter)}` : ""}</span></span></a></li>`).join("")}</ul></section>`).join("\n")}</div>`
   });
+}
+
+// Feed RSS (/feed.xml) y sitemap de noticias de Google (/sitemap-noticias.xml, solo las de los dos últimos días):
+// lectores de noticias, Google News, Bing y agregadores encuentran cada noticia nueva sin esperar al rastreo.
+export function feedsNoticias({ OUT, SITE, now = new Date() }) {
+  const eds = noticias();
+  if (!eds.length) return { rss: 0, news: 0 };
+  const xe = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const all = eds.flatMap((e) => e.notas).filter((x) => x.u).sort((a, b) => b.f.localeCompare(a.f));
+  const rfc = (d) => new Date(d + "T12:00:00+01:00").toUTCString();
+  const items = all.slice(0, 50).map((x) => {
+    const img = x.foto?.src ? SITE + x.foto.src.replace(/^\//, "") : "";
+    return `<item><title>${xe(x.t)}</title><link>${SITE}${x.u.slice(1)}</link><guid isPermaLink="true">${SITE}${x.u.slice(1)}</guid><pubDate>${rfc(x.f)}</pubDate><dc:creator>${AUTOR}</dc:creator>${x.st ? `<category>${xe(x.st)}</category>` : ""}<description>${xe(x.qp)}</description>${img ? `<enclosure url="${xe(img)}" type="image/${/\.png$/.test(img) ? "png" : /\.jpe?g$/.test(img) ? "jpeg" : "webp"}" length="0"/>` : ""}</item>`;
+  }).join("\n");
+  writeFileSync(`${OUT}/feed.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel><title>Mirada Política · La semana en política</title><link>${SITE}actualidad/</link><atom:link href="${SITE}feed.xml" rel="self" type="application/rss+xml"/><description>Noticias políticas de España explicadas, neutrales y con su fuente.</description><language>es-ES</language><lastBuildDate>${rfc(all[0].f)}</lastBuildDate>
+${items}
+</channel></rss>
+`);
+  const lim = new Date(now.getTime() - 2 * 864e5).toISOString().slice(0, 10);
+  const rec = all.filter((x) => x.f >= lim);
+  writeFileSync(`${OUT}/sitemap-noticias.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${rec.map((x) => `<url><loc>${SITE}${x.u.slice(1)}</loc><news:news><news:publication><news:name>Mirada Política</news:name><news:language>es</news:language></news:publication><news:publication_date>${x.f}</news:publication_date><news:title>${xe(x.t)}</news:title></news:news></url>`).join("")}</urlset>
+`);
+  return { rss: Math.min(50, all.length), news: rec.length };
 }

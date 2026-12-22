@@ -210,7 +210,7 @@ Nota: las páginas estáticas (T9) se generan desde los datos al publicar, así 
 - **Botón «¿Ves un error?» en cada postura:** un enlace `mailto:` a test29n.es@gmail.com con asunto prellenado (pregunta y partido).
 - **Página /correcciones/:** registro público de cambios de posturas con fecha, generado desde los datos y el historial de notas.
 - **Página /sobre/:**
-  - Quién lo hace: seudónimo «Dery», nunca el nombre real.
+  - Quién lo hace: responsable editorial «David Rey» (decisión del titular, 28 nov 2026; sustituye al seudónimo «Dery»).
   - Por qué y cómo se financia (aportaciones voluntarias, sin cifras inventadas).
   - Independencia y política de correcciones.
 - **Informe de metodología /metodologia/** con cifras reproducibles generadas por un script (`qa/metodologia.mjs`):

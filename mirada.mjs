@@ -101,7 +101,7 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
   const v = { css: h8(css), js: h8(js), f: h8(readFileSync("assets/mirada-fonts.css")) };
   // 3) Cuerpo: solo la aplicación (la barra y las notas de la maqueta no se publican) y un resumen para quien no tenga JavaScript
   if (!html.includes('<div class="app" id="app"></div>')) throw new Error("mirada: falta el contenedor #app");
-  const NOSCRIPT = `<noscript><div style="max-width:720px;margin:0 auto;padding:24px 18px;font:16px/1.5 system-ui,sans-serif"><p><b>Mirada Política</b></p><p>Información política de España, neutral y con la fuente de cada dato. Esta portada necesita JavaScript; el resto de la web funciona sin él:</p><ul>${LINKS.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul><p>${UPD}.</p></div></noscript>`;
+  const NOSCRIPT = `<noscript><div style="max-width:720px;margin:0 auto;padding:24px 18px;font:16px/1.5 system-ui,sans-serif"><p><b>Mirada Política</b></p><p>Información política de España, neutral y con la fuente de cada dato. Todas las secciones:</p><ul>${LINKS.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul><p>${UPD}.</p></div></noscript>`;
   const body = `\n${NOSCRIPT}\n<div class="stage"><div class="app" id="app"></div></div>\n`;
   const ICONS = `<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">`;
   const LD = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", name: "Mirada Política", alternateName: ["Test 29N"], url: SITE, inLanguage: "es" }, { "@type": "Organization", name: "Mirada Política", url: SITE, logo: SITE + "icon-512.png" }] }).replace(/</g, "\\u003c")}</script>`;
@@ -126,6 +126,8 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 <title>${esc(r.title)}</title>
 <meta name="description" content="${esc(r.desc)}">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Mirada Política · La semana en política" href="/feed.xml">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mirada Política"><meta property="og:title" content="${esc(r.title)}"><meta property="og:description" content="${esc(r.desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="es_ES">
 <meta property="og:image" content="${SITE}og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">

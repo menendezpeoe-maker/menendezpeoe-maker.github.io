@@ -5,6 +5,8 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, copyFileSync, existsSyn
 import { createHash } from "node:crypto";
 import { buildPages } from "./pages.mjs";
 import { buildMirada } from "./mirada.mjs";
+import { feedsNoticias } from "./noticias.mjs";
+import { prerender } from "./prerender.mjs";
 import { PROGRAMAS } from "./src/programas.src.mjs";
 import { RES2029 } from "./src/resultados2029.src.mjs";
 import { SITE, HOST } from "./sitio.mjs";
@@ -95,6 +97,8 @@ const head = (title, desc, extra = "", B = "") => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${desc}">
+<meta name="robots" content="max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="Mirada Política · La semana en política" href="/feed.xml">
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#F2F3EE" media="(prefers-color-scheme: light)">
@@ -204,7 +208,9 @@ Cada postura de partido (escala de 1 a 5) cita su fuente: programa electoral, vo
 - [Partidos y posturas (JSON)](${SITE}data/partidos.json)
 - [Preguntas (JSON)](${SITE}data/preguntas.json)
 `);
-writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\nSitemap: ${SITE}sitemap-noticias.xml\n`);
+// Feed RSS y sitemap de noticias (noticias.mjs)
+{ const f = feedsNoticias({ OUT, SITE }); console.log(`Feed RSS: ${f.rss} noticias · sitemap de noticias: ${f.news}`); }
 // Verificación de Bing Webmaster Tools del dominio actual (no quitar).
 writeFileSync(`${OUT}/BingSiteAuth.xml`, `<?xml version="1.0"?>\n<users>\n\t<user>9ECAC2BFD0230D4D942C827B66BB8C6D</user>\n</users>\n`);
 // Páginas estáticas por candidatura, por tema y de prensa (pages.mjs), con los mismos datos que el test
@@ -214,6 +220,8 @@ const pages = buildPages({ OUT, SITE, head, statsJs: v.stats, arribaJs: v.arriba
 const mirada = buildMirada({ OUT, SITE, statsJs: v.stats, csp });
 for (const r of mirada.routes) if (r && !pages.includes(SITE + r)) pages.push(SITE + r);
 console.log(`Mirada Política: ${mirada.routes.length} rutas, ${mirada.imgs} imágenes`);
+// HTML real en las rutas de la aplicación (prerender.mjs): lo leen buscadores, Discover y vistas previas de enlaces
+if (process.env.NO_PRERENDER !== "1") await prerender({ OUT, routes: mirada.routes });
 // Fecha de última modificación real de cada página (sitemap): solo cambia cuando cambia su contenido.
 // Se guarda en src/lastmod.json (ruta → [huella, fecha]); hay que hacer commit de ese archivo tras publicar.
 const LM_FILE = "src/lastmod.json", today = new Date().toISOString().slice(0, 10);

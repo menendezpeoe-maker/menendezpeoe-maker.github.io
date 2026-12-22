@@ -14,7 +14,7 @@ No vuelvas a analizar lo que ya funciona. Busca con `grep` en vez de leer archiv
 - Neutralidad: nunca recomendar voto; nada que parezca una encuesta, ni publicar o promocionar del 24 al 28 de noviembre. Única excepción (titular, 14 nov): fichas verificadas de /debates/ del 24 al 27, según plan/DEBATES.md.
 - Nada inventado: posturas, fuentes, fechas y cifras, siempre verificadas y enlazadas.
 - Coherencia en toda la web (norma permanente del titular, 15 nov): cada vez que entra información nueva (programa, postura, fuente, debate, dato), se actualizan también todas las secciones a las que afecta (fichas de partido, comparativas, /programas/, /debates/, temas y preguntas, portada y contadores, metodología, prensa, datos, sitemap y textos fijos), con el procedimiento de plan/BARRIDO.md, y se anota en ESTADO.md qué secciones se tocaron.
-- Privacidad: sin registro ni cookies; el contador no registra respuestas. Responsable público: «Dery». Ningún dato bancario.
+- Privacidad: sin registro ni cookies; el contador no registra respuestas. Responsable público: «David Rey», responsable editorial (decisión del titular, 28 nov 2026; antes «Dery»). Ningún dato bancario.
 - Los términos privados se leen de la variable `PRIVATE_TERMS`; nunca se escriben en el repositorio.
 - `fuente` es la única fuente de verdad: primero se sube a `fuente` y después se publica en `main` (que solo contiene `dist/`). Nunca se fuerza un push.
 - Commits con la misma identidad (nombre y correo) que el último commit de `fuente` (`git log -1 --format='%an <%ae>' origin/fuente`), sin identificadores de modelo.

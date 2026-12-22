@@ -1,5 +1,13 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-22 · Fase 1 del plan de audiencia: Google ve la web (petición del titular, 21 dic)
+- Plan completo: https://claude.ai/artifact/9JJ1zRrSmy59Zz2JgTmqQK (hilo «Aumentar audiencia y retención de la web»).
+- HTML real en /, /actualidad/, /gobierno/, /resultados/ y /test/: `prerender.mjs` (llamado por publish.mjs) abre cada ruta de dist/ en Chromium (Playwright, movimiento reducido, 1280 px) y escribe en #app lo que dibuja la aplicación; al cargar, la aplicación lo vuelve a dibujar igual (CLS 0 medido a 390 y 1366 px). Antes los buscadores solo leían «Esta portada necesita JavaScript». Sin Playwright, avisa y publica como antes; `NO_PRERENDER=1` lo desactiva.
+- Discover y Google News: `<meta name="robots" content="max-image-preview:large">` en todas las páginas; autor de cada noticia = persona «David Rey» (responsable editorial, enlace a /sobre/#h-quien) en NewsArticle y firma visible «Por David Rey»; feed RSS /feed.xml (50 últimas, con foto) enlazado en todas las páginas; /sitemap-noticias.xml (noticias de los dos últimos días) en robots.txt. Las noticias con foto ya la usaban como og:image (23 de 41).
+- /sobre/: «Quién lo hace» pasa de «Dery» a «David Rey», como ya decía la aplicación (decisión del titular, 28 nov). CLAUDE.md, PLAN.md (regla de quién lo hace) y qa/confianza actualizados.
+- Pruebas: test, paginas y difusion 10/12 (temas y support esperan el test antiguo, como antes). XML de feed y sitemap de noticias válidos.
+- Secciones tocadas: portada y rutas de la aplicación (HTML previo), todas las páginas (cabecera), noticias, /sobre/, robots.txt.
+
 ## 2026-12-21 · La semana nº 4 (21–27 dic)
 - Actualización semanal (lunes). nº 3 pasa entero a SEM.arch (18 noticias: se añadieron caso Kitchen, 15 dic, y muerte de Pasqual Maragall, 13 dic). nº 4 abre con 7 noticias: Mesa del Congreso (constitución 23 dic), Armengol al frente del Grupo Socialista, traspaso (28 documentos), Fiscalía Europea y diputado de Vox, PSOE pide a Feijóo aclarar concesiones a Vox, Puigdemont deja el Parlament, RD 1099/2026 (armas). Foto nueva: puigdemont.webp (Parlament de Catalunya, Commons).
 - Quién es quién: rol de Puigdemont actualizado (renuncia al escaño, 18 dic). D.updated → 2026-12-21. Agenda: el próximo hito sigue siendo el 23 dic (se calcula por fecha).
