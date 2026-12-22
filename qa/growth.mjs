@@ -2,6 +2,7 @@
 // Uso: NODE_PATH=$(npm root -g) node qa/growth.mjs   (BASE: test; SITE: dist servido, por defecto :8766)
 import { createRequire } from "module";
 import { noticias } from "../noticias.mjs";
+import { personas } from "../personas.mjs";
 import { goSection } from "./_nav.mjs";
 import fs from "fs";
 const require = createRequire(import.meta.url);
@@ -66,7 +67,7 @@ console.log("Páginas por candidatura y por tema");
   const { ctx, page } = await newPage();
   const sitemap = await (await fetch(SITE + "sitemap.xml")).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  ok(locs.length === 1 + pd.parties.length + bank.areas.length + 3 + bank.questions.length + 1 + 10 + 1 + 1 + 2 + 53 + 1 + 1 + 7 + 2 + 1 + 1 + 1 + EXPLICADORES.length /* explicado/ + explicadores */ + 4 /* /test/, /resultados/, /actualidad/, /gobierno/ */ + 1 + noticias().reduce((n, e) => n + e.notas.length, 0) /* archivo + una página por noticia */, `el sitemap incluye la portada y las ${locs.length - 1} páginas nuevas`);
+  ok(locs.length === 1 + pd.parties.length + bank.areas.length + 3 + bank.questions.length + 1 + 10 + 1 + 1 + 2 + 53 + 1 + 1 + 7 + 2 + 1 + 1 + 1 + EXPLICADORES.length /* explicado/ + explicadores */ + 4 /* /test/, /resultados/, /actualidad/, /gobierno/ */ + 1 + noticias().reduce((n, e) => n + e.notas.length, 0) /* archivo + una página por noticia */ + 1 + personas().length /* quién es quién */, `el sitemap incluye la portada y las ${locs.length - 1} páginas nuevas`);
   const paths = locs.map((u) => new URL(u).pathname);
   let bad = [], estOk = true, srcOk = true, canon = true;
   for (const pid of pd.order) {

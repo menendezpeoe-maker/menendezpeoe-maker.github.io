@@ -12,7 +12,8 @@ const TT_STEPS = [[/ · Mirada Política$/, ""], [/, tema a tema$/, ""], [/(cada
 const tt = (s) => { for (const [re, to, onlyIfFits] of TT_STEPS) { if (s.length <= 60) break; const t = s.replace(re, to); if (!onlyIfFits || t.length <= 60) s = t; } return s; };
 import { GLOSARIO } from "./src/glosario.src.mjs";
 import { EXPLICADORES } from "./src/explicadores.src.mjs";
-import { paginasNoticias } from "./noticias.mjs";
+import { paginasNoticias, noticias, fLarga } from "./noticias.mjs";
+import { paginasPersonas } from "./personas.mjs";
 import { TOPICS } from "./src/temas.src.mjs";
 import { PROGRAMAS } from "./src/programas.src.mjs";
 import { DEBATES } from "./src/debates.src.mjs";
@@ -104,7 +105,7 @@ export function buildPages({ OUT, SITE, head, statsJs, arribaJs, owner }) {
 <div class="mp-franja" aria-hidden="true">${FRANJA}</div>`;
   const footer = `<footer class="site-foot mp-foot"><div class="wrap mp-foot-g">
   <div><p class="mp-foot-b">Mirada Política</p><p>Información política de España, neutral y con la fuente de cada dato. No recomienda voto. Datos actualizados el ${esc(updated)}.</p></div>
-  <div><p class="label">Secciones</p>${MP_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="/actualidad/archivo/">Archivo de noticias</a></div>
+  <div><p class="label">Secciones</p>${MP_NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="/actualidad/archivo/">Archivo de noticias</a><a href="/quien-es-quien/">Quién es quién</a></div>
   <div><p class="label">Archivo 29N</p><a href="/debates/">Debates</a><a href="/programas/">Programas</a><a href="/votar/">Cómo se votó</a><a href="/calendario/">Calendario electoral</a><a href="/escanos/">Simulador de escaños</a></div>
   <div><p class="label">Transparencia</p><a href="/sobre/">Quién la hace y correcciones</a><a href="/metodologia/">Datos y método</a><a href="/datos/">Datos abiertos</a><a href="/prensa/">Prensa</a></div>
 </div></footer>
@@ -683,6 +684,8 @@ ${cta("Pon a prueba tus ideas")}`
 
   // ── Noticias de «La semana»: una página permanente por noticia y el archivo por semanas (noticias.mjs)
   paginasNoticias({ page, SITE, esc, parties: P, explicadores: new Set(EXPLICADORES.map((e) => e[0])) });
+  // ── Quién es quién: una página por político destacado (personas.mjs)
+  paginasPersonas({ page, SITE, esc, OUT, parties: P, eds: noticias(), fLarga });
 
   // ── Índices
   page({

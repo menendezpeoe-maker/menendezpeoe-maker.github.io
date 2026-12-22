@@ -3,6 +3,7 @@
 // Las URL ya publicadas no cambian nunca: quedan registradas en src/noticias-urls.json y, si luego se retoca el
 // titular, la noticia se reconoce por su fecha y por las palabras del titular y conserva su dirección.
 import { readFileSync, writeFileSync, existsSync } from "fs";
+import { citadas } from "./personas.mjs";
 
 const REG = "src/noticias-urls.json";
 const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -80,6 +81,7 @@ ${x.voces?.length ? `<section class="nw-vz"><h2 class="nw-sh">Qué dicen</h2><ul
 <footer class="nw-src"><p class="nw-tl">Fuentes</p><p>${x.src ? ext(x.src[0].replace(/\.$/, ""), x.src[1]) : "—"}${x.more?.length ? ` · ${x.more.map(([l, u]) => ext(l, u)).join(" · ")}` : ""}</p>${x.ex && explicadores.has(x.ex) ? `<p><a class="nw-ex" href="/explicado/${x.ex}/">Para entenderlo, en 1 minuto →</a></p>` : ""}</footer>
 </div>
 </article>
+${(() => { const ps = citadas([x.t, x.qp, x.ti, x.pi, ...(x.voces || []).flatMap((v) => [v.who, v.txt])].filter(Boolean).join(" ")); return ps.length ? `<nav class="nw-mas" aria-label="Personas en esta noticia"><h2 class="nw-sh">Quién aparece en esta noticia</h2><ul class="qq-c">${ps.map((p) => `<li><a href="${p.u}">${esc(p.name)}</a></li>`).join("")}</ul></nav>` : ""; })()}
 <nav class="nw-mas" aria-label="Más noticias"><h2 class="nw-sh">Más noticias de esa semana</h2><ul class="nw-grid">${sib.map((y) => `<li><a href="${y.u}">${y.foto?.src ? `<img src="${esc(y.foto.src)}" alt="" width="320" height="180" loading="lazy">` : `<span class="nw-ph"><span>${esc(y.st || y.ter || "Política")}</span></span>`}<b>${esc(y.t)}</b><span class="nw-d">${fLarga(y.f)}</span></a></li>`).join("")}</ul>
 <p class="nw-cta"><a class="btn btn-primary" href="/actualidad/">Ver las noticias de esta semana</a> <a class="btn" href="/actualidad/archivo/">Todas las semanas</a></p></nav>`
     });

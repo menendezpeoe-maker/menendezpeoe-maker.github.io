@@ -1434,3 +1434,14 @@ html:has(.site-head) { scroll-padding-top: 76px; }
 .nw-in { margin-top: 14px !important; } .nw-in::first-letter { float: none; font: inherit; margin: 0; }
 .nw-ph, .nw-grid .nw-ph, .nw-arch .nw-ph { background: #12151c; color: #f5c400; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
 .nw-arch .nw-ph { font-size: 13px; padding: 6px; line-height: 1.15; }
+
+/* Quién es quién: fichas de político (personas.mjs, 22 dic 2026) */
+.qq-h { display: flex; gap: 18px; align-items: center; }
+.qq-f { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex: none; background: var(--sheet-2); }
+.qq-l { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 18px; }
+.qq-l a { display: flex; gap: 12px; align-items: center; color: var(--ink); text-decoration: none; padding: 6px 0; }
+.qq-l img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.qq-l b { display: block; }
+.qq-c { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.qq-c a { display: inline-block; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); text-decoration: none; }
+@media (max-width: 520px) { .qq-f { width: 84px; height: 84px; } }
