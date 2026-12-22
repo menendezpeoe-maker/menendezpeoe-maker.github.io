@@ -1265,5 +1265,12 @@ a,[data-go].lnk{text-underline-offset:3px}
 @keyframes tbq{from{transform:translateY(3px);opacity:.6}}
 @media (prefers-reduced-motion:reduce){.st-i .st-r,.tabbar svg,.hemi circle{animation:none!important}.rv{opacity:1;transform:none;transition:none}.pcard:active,.polc:active,.hm-p:active{transform:none}}
 
+/* páginas propias (22 dic 2026): noticia, archivo, elecciones 2027 */
+.nota{max-width:780px}.nota-h h1{font:600 clamp(28px,4.2vw,42px)/1.12 Fraunces,Georgia,serif;color:var(--ink);margin:6px 0 8px}.nota-by{margin:0 0 14px}.nota-b{max-width:700px;margin-top:14px}.nota-e{font-size:19px;line-height:1.55}.nota .sx-f{margin:0}
+.nl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:8px}.nl-c{display:grid;gap:6px;color:var(--ink);text-decoration:none}.nl-ph{background:var(--ink);color:#f5c400;font:700 15px/1.2 Onest,system-ui,sans-serif;font-style:normal;padding:8px;text-align:center}.nl-c b{font:600 17px/1.25 Fraunces,Georgia,serif}.nl-c img,.nl-c .nl-ph{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:10px;display:flex;align-items:center;justify-content:center}.nl-c b{line-height:1.3}
+.nl-l{display:grid}.nl-r{display:grid;gap:2px;padding:10px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.nl-r:hover b{text-decoration:underline}
+@media(max-width:600px){.nl-g{grid-template-columns:1fr 1fr;gap:14px 12px}.nl-c b{font-size:15px}}a.polc,a.prow,a.face{text-decoration:none;color:inherit}.nota-ps a.face{text-decoration:none;color:var(--ink)}
+.e27g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:12px 16px 16px}.e27c{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px}.e27c .prow{text-decoration:none;color:var(--ink);padding:6px 0 0}
+
 /* producción: pie con todas las páginas */
 .sm2{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}.sm2 div{display:flex;flex-wrap:wrap;gap:2px 16px}.sm2 div a{display:inline-block;padding:6px 0}.sm2 a{color:var(--ink2);font-size:13.5px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.sm2 a:hover{color:var(--ink);text-decoration-color:currentColor}.sm2-u{margin:10px 0 0;font-size:12.5px;color:var(--ink3)}
