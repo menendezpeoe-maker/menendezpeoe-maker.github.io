@@ -1445,3 +1445,8 @@ html:has(.site-head) { scroll-padding-top: 76px; }
 .qq-c { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
 .qq-c a { display: inline-block; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); text-decoration: none; }
 @media (max-width: 520px) { .qq-f { width: 84px; height: 84px; } }
+/* Elecciones 2027 (elecciones2027.mjs) */
+.e27 { list-style: none; padding: 0; margin: 0 0 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.e27 li { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px; }
+.e27 li span { font-size: 14.5px; color: var(--ink-3); }
+.nw-dato { flex-wrap: wrap; }

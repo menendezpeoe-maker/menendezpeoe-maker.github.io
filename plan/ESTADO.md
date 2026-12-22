@@ -4,7 +4,8 @@
 - `personas.mjs` (llamado por pages.mjs): una página por político destacado de la aplicación (D.pols de app/mirada.html: 61) en /quien-es-quien/<id>/ (ProfilePage + Person: cargo, partido, foto con crédito, noticias en las que aparece, más del mismo partido o del Gobierno) e índice /quien-es-quien/ por grupos (Gobierno en orden: presidente y vicepresidencias primero). El id de D.pols es la URL: no cambiarlo nunca. Fotos en dist/assets/pol/.
 - Noticias: bloque «Quién aparece en esta noticia» con enlaces a las fichas (por nombre completo, sin apellidos sueltos). Enlace «Quién es quién» en el pie de las páginas estáticas y de la aplicación.
 - Las fichas se actualizan solas al cambiar D.pols o app/semana.js (las tareas programadas no tienen que hacer nada distinto).
-- Pruebas: test, paginas y difusion 11/12 tras actualizar qa/growth (cuenta las fichas); temas y support esperan el test antiguo, como antes.
+- Nueva página permanente /elecciones-2027/ (`elecciones2027.mjs`): municipales y autonómicas del 23 de mayo de 2027 (LOREG art. 42.3), las 7 comunidades + Ceuta y Melilla de ese día, Baleares, Canarias y C. Valenciana «como tarde el 27 de junio», quién preside hoy cada una (enlace a su ficha), FAQ (FAQPage). Al publicarse cada convocatoria en el BOE, poner la fecha oficial y el enlace. Enlace en los pies.
+- Pruebas: test, paginas y difusion 10/12 tras actualizar qa/growth (cuenta fichas y la página de 2027); temas y support esperan el test antiguo, como antes.
 
 ## 2026-12-22 (10:58) · Fase 1 del plan de audiencia: Google ve la web (petición del titular, 21 dic) · PUBLICADO (main ee56843)
 - Plan completo: https://claude.ai/artifact/9JJ1zRrSmy59Zz2JgTmqQK (hilo «Aumentar audiencia y retención de la web»).
