@@ -1,6 +1,6 @@
 # Estado del plan (lo más reciente arriba)
 
-## 2026-12-23 (noche) · Constitución de las Cortes en «La semana» nº 4 (búsqueda diaria, noticia de máxima importancia) · PUBLICADO
+## 2026-12-23 (noche) · Constitución de las Cortes en «La semana» nº 4 (búsqueda diaria, noticia de máxima importancia) · PUBLICADO ~21:35 (main 9ec06867, IndexNow 200 · 366 URL, qa en directo TODO OK)
 - 5 noticias nuevas arriba (nº 4 pasa de 7 a 12): Álvarez de Toledo presidenta del Congreso (186 votos PP+Vox+UPN; Mesa PP 3, PSOE 3, Vox 2, ERC 1; foto Commons CC BY 2.0 PP Comunidad de Madrid), consultas del Rey 28–29 dic (Feijóo sitúa la investidura la semana del 11 ene, según fuentes del PP), indulto parcial a García Ortiz (RD 1146/2026, BOE 22 dic), Rollán reelegido en el Senado (156) con García-Máiquez (Vox) y Montero (PSOE) de vicepresidentes, y RDL 47–49/2026.
 - Secciones tocadas: app/semana.js (notas, upd, prox = consultas 28 dic), AG de app/mirada.html (consultas con fecha, investidura con la previsión del PP), cargo de Armengol en Quién es quién (vicepresidenta segunda), sello «updated» 23 dic; páginas propias de las 5 noticias y sitemap por el build.
 - En cola sin publicar (una sola fuente): cese del letrado mayor del Congreso (elDiario.es), grupo propio de Vox en el Senado (Europa Press).
