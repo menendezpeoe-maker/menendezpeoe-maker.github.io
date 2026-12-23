@@ -2,6 +2,7 @@
 
 ## 2026-12-23 · Enlaces a la página de cada noticia y noticias relacionadas (titular: «la más transitada»)
 - Titulares de la portada (noticia principal) y de Actualidad (todas las tarjetas) enlazan con <a href> a la página propia de la noticia (la app la abre sin recargar). «Leer la noticia completa» de las historias abre esa página.
+- Datos estructurados: BreadcrumbList (migas) en cada noticia y cada ficha de Quién es quién.
 - Página de noticia: nuevos bloques «Más sobre este asunto» (otras semanas, mismos políticos) y «Lo último en política» (si la noticia es de una semana pasada: 3 de la semana actual), para retener a quien llega desde Google.
 
 ## 2026-12-22 (noche, 2.ª tanda) · Todas las páginas con el diseño de la aplicación y sin textos de la web antigua · PUBLICADO 21:13 (main 58fabb7)

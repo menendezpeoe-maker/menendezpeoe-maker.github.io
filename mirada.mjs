@@ -123,13 +123,13 @@ export function buildMirada({ OUT, SITE, statsJs = "", csp }) {
     const eds = noticias();
     eds.forEach((e, ei) => e.notas.forEach((x) => { if (!x.u) return;
       const img = x.foto?.src ? SITE + x.foto.src.replace(/^\//, "") : null, desc = cut(x.qp);
-      ROUTES.push({ path: x.u.slice(1), view: "nota", s: `nu=${x.u}`, title: `${x.t} · Mirada Política`, desc, img, type: "article", pub: x.f,
+      ROUTES.push({ path: x.u.slice(1), view: "nota", s: `nu=${x.u}`, bc: [["Actualidad", "actualidad/"], [x.t, x.u.slice(1)]], title: `${x.t} · Mirada Política`, desc, img, type: "article", pub: x.f,
         ld: { "@context": "https://schema.org", "@type": "NewsArticle", headline: x.t.slice(0, 110), description: desc, datePublished: x.f, dateModified: ei === 0 ? e.upd : x.f, inLanguage: "es-ES", mainEntityOfPage: SITE + x.u.slice(1), ...(img ? { image: [img] } : {}), author: AUT, publisher: ORG, ...(x.ter ? { contentLocation: { "@type": "Place", name: x.ter } } : {}) } }); }));
     if (eds.length) ROUTES.push({ path: "actualidad/archivo/", view: "noticias", title: "Archivo de noticias de política española, semana a semana · Mirada Política", desc: `Las ${eds.reduce((a, e) => a + e.notas.length, 0)} noticias de «La semana en política» desde las elecciones del 29N, explicadas y con su fuente. Ninguna se borra.` });
     const PS = personas();
     ROUTES.push({ path: "quien-es-quien/", view: "politicos", s: "polv=dest", title: "Quién es quién en la política española: Gobierno, presidentes y líderes · Mirada Política", desc: `Los ${PS.length} nombres clave de la política española: Gobierno, presidentes autonómicos y líderes de los partidos, con su cargo actual y sus noticias.`,
       ld: { "@context": "https://schema.org", "@type": "ItemList", itemListElement: PS.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}quien-es-quien/${x.id}/`, name: x.name })) } });
-    for (const x of PS) ROUTES.push({ path: `quien-es-quien/${x.id}/`, view: "politico", s: `polid=${x.id}`, title: `${x.name}: quién es, cargo actual y últimas noticias · Mirada Política`, desc: cut(`${x.name} (${x.pl}): ${x.role}.`), type: "profile",
+    for (const x of PS) ROUTES.push({ path: `quien-es-quien/${x.id}/`, view: "politico", s: `polid=${x.id}`, bc: [["Quién es quién", "quien-es-quien/"], [x.name, `quien-es-quien/${x.id}/`]], title: `${x.name}: quién es, cargo actual y últimas noticias · Mirada Política`, desc: cut(`${x.name} (${x.pl}): ${x.role}.`), type: "profile",
       ld: { "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: x.name, ...(x.full && x.full !== x.name ? { alternateName: x.full } : {}), description: x.role } } });
     ROUTES.push({ path: "elecciones-2027/", view: "elecciones", title: "Elecciones municipales y autonómicas 2027: fecha y quién vota · Mirada Política", desc: "Las municipales y autonómicas son el 23 de mayo de 2027: qué comunidades votan, quién gobierna cada una hoy y el calendario electoral que viene, con la norma de cada fecha." });
   }
@@ -153,7 +153,7 @@ ${r.img ? `<meta property="og:image" content="${r.img}"><meta property="og:image
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(r.title)}"><meta name="twitter:description" content="${esc(r.desc)}"><meta name="twitter:image" content="${r.img || SITE + "og.png"}">
 <meta name="theme-color" content="#f8f6f0">
 ${ICONS}
-${r.path ? "" : LD}${r.ld ? `<script type="application/ld+json">${JSON.stringify(r.ld).replace(/</g, "\\u003c")}</script>` : ""}
+${r.path ? "" : LD}${r.ld ? `<script type="application/ld+json">${JSON.stringify(r.ld).replace(/</g, "\\u003c")}</script>` : ""}${r.bc ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Inicio", ""], ...r.bc].map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) }).replace(/</g, "\\u003c")}</script>` : ""}
 <link rel="preload" href="/assets/fonts/${FONT}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/mirada-fonts.css?v=${v.f}">
 <link rel="stylesheet" href="/assets/mirada.css?v=${v.css}">
