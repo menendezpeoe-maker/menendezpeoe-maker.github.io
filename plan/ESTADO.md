@@ -1,6 +1,6 @@
 # Estado del plan (lo más reciente arriba)
 
-## 2026-12-24 · Bloque del jueves en «La semana» nº 4 (tarea programada) · PUBLICADO
+## 2026-12-24 · Bloque del jueves en «La semana» nº 4 (tarea programada) · PUBLICADO ~21:40 (main e89a1ed, IndexNow 200 · 372 URL, qa en directo TODO OK)
 - 6 noticias nuevas (nº 4 pasa de 12 a 18), sin foto: ERC, Junts, Bildu, BNG y Adelante Andalucía no irán a las consultas del Rey; PP y Vox anuncian reforma del Reglamento y apuntan a las lenguas cooficiales (PSOE estudia ir al TC); la Mesa releva al letrado mayor (Galindo → Sara Sieira); la AN absuelve a Ignacio González (pieza del caso Lezo); el PSOE pide prisión provisional para condenados de Kitchen; Anticorrupción pide que Calama deje Plus Ultra. Todas con dos medios (Europa Press + elDiario.es).
 - Secciones tocadas: app/semana.js (notas, upd 24 dic), sello «updated» de app/mirada.html; páginas propias y sitemap por el build.
 - Pruebas: test, paginas y difusion 12/12 (temas necesitaba `sh qa/mklocal.sh` en el contenedor nuevo).
