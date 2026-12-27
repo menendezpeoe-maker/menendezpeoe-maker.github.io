@@ -1276,6 +1276,42 @@ a,[data-go].lnk{text-underline-offset:3px}a.hl{color:inherit;text-decoration:non
 .nl-l{display:grid}.nl-r{display:grid;gap:2px;padding:10px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.nl-r:hover b{text-decoration:underline}
 @media(max-width:600px){.nl-g{grid-template-columns:1fr 1fr;gap:14px 12px}.nl-c b{font-size:15px}}a.polc,a.prow,a.face{text-decoration:none;color:inherit}main.vmain{display:block;min-width:0}.nota-ps a.face{text-decoration:none;color:var(--ink)}
 .e27g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:12px 16px 16px}.e27c{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px}.e27c .prow{text-decoration:none;color:var(--ink);padding:6px 0 0}
+
+/* 27 dic: transiciones con dirección, foto compartida noticia ⇄ tarjeta, barra de lectura y detalles de tarjetas */
+html[data-vt=f]::view-transition-old(root){animation:vtfo .2s cubic-bezier(.4,0,1,1) both}
+html[data-vt=f]::view-transition-new(root){animation:vtfi .42s cubic-bezier(.2,.8,.2,1) both}
+html[data-vt=b]::view-transition-old(root){animation:vtbo .2s cubic-bezier(.4,0,1,1) both}
+html[data-vt=b]::view-transition-new(root){animation:vtbi .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtfo{to{opacity:0;transform:translateX(-14px)}}
+@keyframes vtfi{from{opacity:0;transform:translateX(26px)}}
+@keyframes vtbo{to{opacity:0;transform:translateX(14px)}}
+@keyframes vtbi{from{opacity:0;transform:translateX(-26px)}}
+::view-transition-group(mp-hero){animation-duration:.46s;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:5}
+::view-transition-old(mp-hero),::view-transition-new(mp-hero){height:100%;width:100%;object-fit:cover;overflow:clip;border-radius:8px}
+.top,.fr-top{position:relative}
+.rprog{position:absolute;left:0;right:0;top:100%;height:3px;box-shadow:0 1px 3px rgba(15,17,21,.25);background:linear-gradient(90deg,#f5c400,#d99a00);transform-origin:0 50%;transform:scaleX(var(--rp,0));transition:transform .12s linear;pointer-events:none;z-index:2}
+.nl-c img{transition:filter .3s}
+@media (hover:hover){.nl-c:hover img{filter:brightness(.9) saturate(1.05)}.nl-c:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
+.nl-c:active{transform:scale(.985);transition:transform .12s}
+@media (prefers-reduced-motion:reduce){.rprog{transition:none}.nl-c img{transition:none}.nl-c:hover img{filter:none}}
+
+/* 27 dic: noticia con aire de periódico (capitular, cita) y columna lateral en pantallas anchas */
+.nota .sx-d b{white-space:nowrap}
+.nota-e::first-letter{float:left;font:700 3.25em/.8 Fraunces,Georgia,serif;margin:.07em .1em 0 0;color:var(--ink)}
+.nota .sx-pi{border-left:3px solid var(--ink);padding:2px 0 2px 16px;margin:20px 0;font:500 italic 18.5px/1.5 Fraunces,Georgia,serif;color:var(--ink)}
+.nota .sx-pi b{display:block;font:700 11.5px/1.2 Onest,system-ui,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.nota-as{display:none}
+@container (min-width:1040px){
+ .nota-w{display:grid;grid-template-columns:minmax(0,760px) 290px;gap:44px;align-items:start}
+ .nota-as{display:block;position:sticky;top:16px;padding-top:4px;border-top:2px solid var(--ink)}
+ .nota-as .kick{margin:10px 0 6px}
+ .nota-as ol{list-style:none;margin:0 0 12px;padding:0;counter-reset:n}
+ .nota-as li{counter-increment:n;display:grid;grid-template-columns:22px 1fr;column-gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+ .nota-as li:before{content:counter(n);grid-row:span 2;font:600 18px/1.1 Fraunces,Georgia,serif;color:var(--acc)}
+ .nota-as .hl{font:600 15px/1.3 Fraunces,Georgia,serif;color:var(--ink);text-decoration:none}
+ .nota-as .hl:hover{text-decoration:underline;text-decoration-thickness:1px}
+ .nota-as .note{font-size:12px;margin-top:3px}
+}
 </style></head>
 <body>
 <div class="mk"><b>Propuesta 2 · Mirada Política</b><span>Prototipo navegable con los datos reales de la web (107 temas, 30+ candidaturas, sus fuentes). Pulsa todo: tablas, matriz, comparador, buscador. Nada publicado.</span>
@@ -1380,11 +1416,24 @@ const TABKEYS = ["ptab", "rtab", "gtab", "ctab", "polv", "polp", "tview", "area"
 const snap = () => { const sc = $(".scroll", app); return JSON.stringify({ ...S, dr: null, pal: false, menu: false, _top: sc ? sc.scrollTop : 0 }); };
 const push = () => { STACK.push(snap()); if (STACK.length > 60) STACK.shift(); try { history.pushState({ n: STACK.length }, ""); } catch (_) {} };
 let POPPED = false;
-const back = () => { if (!STACK.length) return go("inicio"); const prev = JSON.parse(STACK.pop()), top = prev._top || 0; delete prev._top; NAV = true; EXP.clear(); S = prev; draw(); const sc = $(".scroll", app); if (sc) sc.scrollTop = top; };
+const back = () => { if (!STACK.length) return go("inicio"); const prev = JSON.parse(STACK.pop()), top = prev._top || 0; delete prev._top; const hero = S.v === "nota" ? app.querySelector(".nota .sx-im img") : null; NAV = true; EXP.clear(); S = prev; vtRun(() => { draw(); const sc = $(".scroll", app); if (sc) sc.scrollTop = top; }, "b", hero); };
+// Transiciones entre vistas (27 dic): hacia delante entra desde la derecha y hacia atrás desde la izquierda; la foto de una
+// noticia viaja de su tarjeta a la cabecera de la noticia (y vuelve al ir atrás). Sin View Transitions o con «reducir movimiento», cambio directo.
+let VTI = null;
+addEventListener("pointerdown", (e) => { const c = e.target.closest?.("a,button,[data-go]"), card = c && (c.matches(".nl-c") ? c : c.closest(".nl-c,article,.hm-lead,.card,li")); VTI = card ? card.querySelector("img") : null; }, true);
+function vtRun(run, dir, fromImg) {
+  if (VTON || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden) return run();
+  VTON = true; document.documentElement.dataset.vt = dir;
+  const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 40 && r.bottom > 0 && r.top < innerHeight; };
+  const src = fromImg && vis(fromImg) ? fromImg.getAttribute("src") : null; if (src) fromImg.style.viewTransitionName = "mp-hero";
+  const t = document.startViewTransition(() => { run(); if (!src) return; const to = dir === "f" ? app.querySelector(".nota .sx-im img") : [...app.querySelectorAll("img")].find((i) => i.getAttribute("src") === src && vis(i)); if (to && to.getAttribute("src") === src) to.style.viewTransitionName = "mp-hero"; });
+  t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {});
+  t.finished.catch(() => {}).finally(() => { VTON = false; delete document.documentElement.dataset.vt; app.querySelectorAll("img").forEach((i) => { if (i.style.viewTransitionName) i.style.viewTransitionName = ""; }); if (fromImg) fromImg.style.viewTransitionName = ""; });
+}
 const goBack = () => { POPPED = false; try { history.back(); } catch (_) {} setTimeout(() => { if (!POPPED) back(); }, 180); };
 let PICK = false; try { PICK = !!localStorage.getItem("mp_prov"); } catch (_) {}
 let VTON = false;
-const go = (v, extra = {}) => { if (v === "temas" && !("area" in extra)) extra = { ...extra, area: "", openQ: null }; if (v === "congreso") v = "instituciones"; if (v === "presupuestos") { v = "explica"; extra = { ...extra, ex: "presupuestos" }; } if (v === "provincia" && extra.prov) PICK = true; push(); NAV = true; EXP.clear(); S = { ...S, v, dr: null, pal: false, menu: false, ...extra }; const run = () => { draw(); const sc = $(".scroll", app); if (sc) sc.scrollTop = 0; }; if (!VTON && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden) { VTON = true; const t = document.startViewTransition(run); t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {}); t.finished.catch(() => {}).finally(() => { VTON = false; }); } else run(); };
+const go = (v, extra = {}) => { if (v === "temas" && !("area" in extra)) extra = { ...extra, area: "", openQ: null }; if (v === "congreso") v = "instituciones"; if (v === "presupuestos") { v = "explica"; extra = { ...extra, ex: "presupuestos" }; } if (v === "provincia" && extra.prov) PICK = true; push(); NAV = true; EXP.clear(); S = { ...S, v, dr: null, pal: false, menu: false, ...extra }; const run = () => { draw(); const sc = $(".scroll", app); if (sc) sc.scrollTop = 0; }; vtRun(run, "f", v === "nota" ? VTI : null); };
 addEventListener("popstate", () => { POPPED = true; back(); });
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
 try { const p = localStorage.getItem("mp_prov"); if (p && D.seats[p]) { S.prov = p; S.cprov = p; } } catch (_) {}
@@ -1926,7 +1975,7 @@ function inicio() {
     '<div class="hm-g"><article class="hm-lead' + (lead ? " hm-lh" : "") + '">' + (lead ? '<button class="hm-a" data-go="semana" data-sxj="' + L0.id + '" tabindex="-1" aria-hidden="true"><span class="sx-im"><img src="' + esc(lead.src) + '" alt="" width="640" height="360"><span class="sx-tag">' + secIco(L0.sec) + esc(SECN[L0.sec] || "") + "</span></span></button>" : "") + '<div class="hm-lb">' + sxM(L0) + '<h2>' + (L0.u ? nLink(L0, esc(L0.t)) : '<button data-go="semana" data-sxj="' + L0.id + '">' + esc(L0.t) + '</button>') + '</h2><p class="sx-e">' + esc(L0.qp) + "</p>" + sxTi(L0) + "</div></article>" +
     '</div><p class="hm-more"><button class="cta" data-go="semana">Ver las ' + N.length + ' noticias de la semana →</button></p></section>' +
     '<div class="hm-2"><section class="hm-gob" aria-labelledby="hm-gob-h"><p class="kick">Gobierno</p><h2 id="hm-gob-h">España tiene un Gobierno en funciones</h2>' + (PRE ? '<div class="hm-pre">' + av(PRE, "lg") + "<p><b>" + esc(PRE.name) + "</b>" + esc(PRE.role) + "</p></div>" : "") + '<p class="note">Desde el BOE del 1 de diciembre, hasta que el Congreso invista a un nuevo presidente. Lo siguiente:</p>' + nextSteps(3) + '<p class="sx-l"><button class="cta" data-go="gobierno">El Gobierno y cómo se forma el nuevo →</button></p></section>' +
-    '<section class="hm-par" aria-labelledby="hm-par-h"><p class="kick">Partidos y líderes</p><h2 id="hm-par-h">Quién lidera cada partido</h2><div class="hm-pl">' + (HAS ? CUR.parties.slice(0, 6) : []).map((p) => { const l = LID(p.id); return '<button class="hm-p" data-go="ficha" data-s="pid=' + p.id + '" style="--pc:' + p.c + '">' + (l ? av(l, "") : "") + "<span><b>" + (l ? esc(l.name) : esc(p.l)) + "</b><em>" + (l ? esc(l.role) : "") + '</em></span><span class="hm-pa">' + esc(p.l) + "</span></button>"; }).join("") + '</div><p class="sx-l"><button class="lnk" data-go="partidos">Todos los partidos →</button> · <button class="lnk" data-go="politicos">Los rostros de la política →</button></p></section></div>' +
+    '<section class="hm-par" aria-labelledby="hm-par-h"><p class="kick">Partidos y líderes</p><h2 id="hm-par-h">Quién lidera cada partido</h2><div class="hm-pl">' + (HAS ? CUR.parties.slice(0, 6) : []).map((p) => { const l = LID(p.id); return '<button class="hm-p" data-go="ficha" data-s="pid=' + p.id + '" style="--pc:' + p.c + '">' + (l ? av(l, "") : "") + "<span><b>" + (l ? esc(l.name) : esc(p.l)) + "</b><em>" + (l ? esc(l.role) : "") + '</em></span><span class="hm-pa" style="color:' + txtOn(p.c) + '">' + esc(p.l) + "</span></button>"; }).join("") + '</div><p class="sx-l"><button class="lnk" data-go="partidos">Todos los partidos →</button> · <button class="lnk" data-go="politicos">Los rostros de la política →</button></p></section></div>' +
     tband() +
     '<div class="sec2"><h2>Elecciones del 29N</h2><button class="lnk" data-go="resultados">Todos los resultados →</button></div><div class="hm-res"><article class="wk2-lead"><h2 class="hm-rt">' + resH1() + '</h2><p class="dek">' + resDek() + "</p>" + resSeal() + (HAS ? mjBox(T) : "") + '</article><div class="hm-prov">' + prov + "</div></div>" +
     xlist(["gobierno-en-funciones", "sesion-constitutiva", "investidura"], "Para entender la política de estos días", "Todos los explicadores"); }
@@ -2002,7 +2051,7 @@ function politico() {
   const x = PLM[S.polid], P = PM[x.party], v = polVsParty(x), fg = P && txtOn(P.color);
   const areas = [...new Set(Object.keys(x.pos).map((q) => QM[q]?.a).filter(Boolean))].map((a) => short(AM[a].n).toLowerCase());
   const others = D.pols.filter((y) => y.party === x.party && y.id !== x.id);
-  return `<div class="hero polh" style="--pc:${P ? P.color : "#333"};color:${fg}">${av(x, "xl")}<div style="flex:1"><h1 style="color:inherit">${esc(x.name)}</h1><div style="opacity:.85">${esc(x.full)}</div><div class="hero-m"><span>${esc(x.pl)}</span></div></div>
+  return `<div class="hero polh" style="--pc:${P ? P.color : "#333"};color:${fg}">${av(x, "xl")}<div style="flex:1"><h1 style="color:inherit">${esc(x.name)}</h1>${x.full && x.full !== x.name ? `<div style="opacity:.85">${esc(x.full)}</div>` : ""}<div class="hero-m"><span>${esc(x.pl)}</span></div></div>
   ${P ? `<button class="chip" data-go="ficha" data-s="pid=${P.id};ptab=res">Ficha de ${esc(P.ab)}</button>` : ""}</div>
   <div class="grid g2" style="margin-top:14px"><div class="grid" style="align-content:start">
     <div class="card" style="padding:14px 16px"><h2 style="margin-bottom:6px">Quién es</h2><p style="margin:0;color:var(--ink2)">${esc(x.role)}. ${P ? `Su partido, ${esc(P.name)} (${esc(P.tag.toLowerCase())}), se presentó al 29N en ${esc(P.sl === "Estatal" ? "toda España" : P.sl)}. ` : ""}</p>
@@ -2473,10 +2522,12 @@ function nota() {
   const rel = otras.map((o2) => ({ o2, k: (o2.x.sec && o2.x.sec === x.sec ? 1 : 0) + 2 * polsEn(o2.x).filter((y) => pid.has(y.id)).length })).filter((r) => r.k >= 2).sort((a, b) => b.k - a.k || b.o2.x.f.localeCompare(a.o2.x.f)).slice(0, 4).map((r) => r.o2);
   const ult = e === SEM ? [] : (SEM.notas || []).filter((y) => y.u && !rel.some((r) => r.x === y)).slice(0, 3).map((y) => ({ x: y, e: SEM }));
   const min = Math.max(1, Math.round([x.qp, x.ti, x.pi, ...(x.voces || []).map((v) => v.txt)].join(" ").split(/\s+/).length / 200));
-  return '<div class="mast"><b>La semana en política · nº ' + e.n + '</b><span><a class="lnk" href="/actualidad/">Noticias de esta semana</a> · <a class="lnk" href="/actualidad/archivo/">Archivo</a></span></div><article class="nota">' +
+  return '<div class="mast"><b>La semana en política · nº ' + e.n + '</b><span><a class="lnk" href="/actualidad/">Noticias de esta semana</a> · <a class="lnk" href="/actualidad/archivo/">Archivo</a></span></div><div class="nota-w"><article class="nota">' +
     '<header class="nota-h"><p class="sx-m"><time datetime="' + x.f + '">' + fLarga(x.f) + "</time>" + (x.ter ? " · " + esc(x.ter) : "") + " · " + min + ' min de lectura</p><h1>' + esc(x.t) + '</h1><p class="note nota-by">Por <a class="lnk" href="/sobre/">David Rey</a>, responsable editorial</p></header>' +
     sxFig(x, "lg", true) + '<div class="nota-b"><p class="sx-e nota-e">' + esc(x.qp) + "</p>" + sxDato(x) + sxTi(x) + sxVoces(x) + (x.pi ? '<p class="sx-pi"><b>Por qué importa.</b> ' + esc(x.pi) + "</p>" : "") + sxSrc(x) +
     (x.ex && EXM[x.ex] ? '<p><button class="lnk" data-go="explica" data-s="ex=' + x.ex + '">Para entenderlo, en 1 minuto →</button></p>' : "") + "</div></article>" +
+    // Columna lateral en pantallas anchas: lo último de la semana, fija al desplazar (en móvil va abajo, en «Más noticias»)
+    '<aside class="nota-as" aria-label="Lo último en política"><p class="kick">Lo último en política</p><ol>' + (SEM.notas || []).filter((y) => y.u && y !== x).slice(0, 7).map((y) => "<li>" + nLink(y, esc(y.t)) + '<span class="note">' + fCorta(y.f) + "</span></li>").join("") + '</ol><a class="lnk" href="/actualidad/">Todas las noticias de la semana →</a></aside></div>' +
     (ps.length ? '<div class="sech"><h2>Quién aparece en esta noticia</h2></div><div class="faces wrap nota-ps">' + ps.map((y) => '<a class="face sm" href="/quien-es-quien/' + y.id + '/">' + av(y) + "<b>" + esc(y.name) + "</b></a>").join("") + "</div>" : "") +
     (mas.length ? '<div class="sech"><h2>Más noticias de esa semana</h2><a class="lnk" href="/actualidad/archivo/">Todas →</a></div><div class="nl-g">' + mas.map(nwCard).join("") + "</div>" : "") +
     (rel.length ? '<div class="sech"><h2>Más sobre este asunto</h2></div><div class="nl-g">' + rel.map(nwCard).join("") + "</div>" : "") +
@@ -2559,6 +2610,7 @@ function draw() {
     if (opn.size) app.querySelectorAll("details").forEach((d) => { const t = d.querySelector("summary")?.textContent; if (t) d.open = opn.has(t); });
     if (sc) sc.scrollTop = top;
   }
+  if (S.v === "nota") (app.querySelector(".fr-top") || app.querySelector(".top"))?.insertAdjacentHTML("beforeend", '<i class="rprog" aria-hidden="true"></i>');
   if (sc) sc.style.setProperty("--stkT", -(parseFloat(getComputedStyle(sc).paddingTop) || 0) + "px");
   if (sc) { sc.addEventListener("scroll", toTopState, { passive: true }); toTopState(); }
   if (sc) motion(sc, S.v !== LASTV); LASTV = S.v;
@@ -2581,7 +2633,7 @@ function limits() {
   });
 }
 const reveal = (sel) => setTimeout(() => { const el = typeof sel === "string" ? app.querySelector(sel) : sel, sc = $(".scroll", app); if (!el || !sc) return; const r = el.getBoundingClientRect(), s = sc.getBoundingClientRect(); if (r.top < s.top + 60 || r.top > s.bottom - 80) el.scrollIntoView({ block: "start" }); }, 30);
-function toTopState() { const sc = $(".scroll", app), b = $(".totop", app); if (sc) app.classList.toggle("scd", sc.scrollTop > 4); if (sc && b) b.classList.toggle("on", sc.scrollTop > Math.min(420, sc.clientHeight * 0.6) && !S.dr && !S.menu && !S.pal); }
+function toTopState() { const sc = $(".scroll", app), b = $(".totop", app); if (sc && S.v === "nota") app.style.setProperty("--rp", Math.min(1, sc.scrollTop / Math.max(1, sc.scrollHeight - sc.clientHeight)).toFixed(3)); if (sc) app.classList.toggle("scd", sc.scrollTop > 4); if (sc && b) b.classList.toggle("on", sc.scrollTop > Math.min(420, sc.clientHeight * 0.6) && !S.dr && !S.menu && !S.pal); }
 // La rueda del ratón desplaza el contenido aunque el puntero esté sobre la cabecera, la franja o el menú lateral.
 app.addEventListener("wheel", (e) => { if (e.ctrlKey || S.dr || S.pal || S.menu || S.ui) return; const sc = $(".scroll", app); if (!sc || sc.contains(e.target)) return;
   for (let n = e.target; n && n !== app; n = n.parentElement) { const st = getComputedStyle(n); if (/(auto|scroll)/.test(st.overflowY) && n.scrollHeight > n.clientHeight + 1) return; }

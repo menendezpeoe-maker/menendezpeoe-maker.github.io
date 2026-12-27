@@ -1,5 +1,12 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-27 · Revisión completa: animaciones y diseño de noticias (petición del titular, 17:54)
+- Barrido de 33 tipos de página (una de cada familia del sitemap) a 390 px claro/oscuro y 1440 px, y de las 29 vistas de la aplicación: sin desbordes, imágenes rotas ni errores; gestos táctiles sin saltos.
+- Fallos corregidos: en las fichas de Quién es quién el nombre salía repetido (x.full igual a x.name); etiquetas de partido de «Quién lidera cada partido» con texto blanco sobre colores claros (Vox, ERC, Bildu): ahora txtOn.
+- Animaciones: transiciones con dirección (adelante entra por la derecha, atrás por la izquierda; vtRun en go() y back()); la foto de una noticia viaja de su tarjeta a la cabecera de la noticia y vuelve al ir atrás (view-transition-name mp-hero); barra de lectura bajo la franja en las noticias (--rp en toTopState); tarjetas de noticia con respuesta al pasar y al pulsar. Todo se apaga con «reducir movimiento».
+- Diseño de la noticia: entradilla con capitular, «Por qué importa» como cita, cifra destacada sin partir; en pantallas anchas, columna fija «Lo último en política» (7 noticias de la semana).
+- Capturas y vídeo en project files test29n/auditoria/propuesta-mirada/revision-27dic/. Pruebas: test, paginas y difusion 12/12 (temas y support con `sh qa/mklocal.sh` y servidor en :8765).
+
 ## 2026-12-24 · Bloque del jueves en «La semana» nº 4 (tarea programada) · PUBLICADO ~21:40 (main e89a1ed, IndexNow 200 · 372 URL, qa en directo TODO OK)
 - 6 noticias nuevas (nº 4 pasa de 12 a 18), sin foto: ERC, Junts, Bildu, BNG y Adelante Andalucía no irán a las consultas del Rey; PP y Vox anuncian reforma del Reglamento y apuntan a las lenguas cooficiales (PSOE estudia ir al TC); la Mesa releva al letrado mayor (Galindo → Sara Sieira); la AN absuelve a Ignacio González (pieza del caso Lezo); el PSOE pide prisión provisional para condenados de Kitchen; Anticorrupción pide que Calama deje Plus Ultra. Todas con dos medios (Europa Press + elDiario.es).
 - Secciones tocadas: app/semana.js (notas, upd 24 dic), sello «updated» de app/mirada.html; páginas propias y sitemap por el build.
