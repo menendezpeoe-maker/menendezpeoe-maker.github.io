@@ -1,5 +1,10 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-28 · La semana nº 5 (28 dic – 3 ene) (tarea programada del lunes) · PUBLICADO
+- nº 4 entero a SEM.arch (18 noticias); nº 5 abre con 11: consultas del Rey (28–29 dic), pacto PP–Vox alargado, plantón a la Zarzuela y réplica del PSOE, mensaje de Navidad del Rey y reacciones, reparto del dinero de los grupos en la Mesa (vuelve el 7 ene), grupo «Naciones por la Soberanía» en el Senado, PP y presupuesto europeo, archivo de Barrabés (caso Begoña Gómez), Montoro sigue en Tarragona, mensaje de Illa, récord de detenidos por yihadismo. Cada una con dos medios o más.
+- Secciones tocadas: app/semana.js (nº 5, prox = 29 dic), sello «updated» 28 dic; agenda AG sin cambios (las consultas ya tenían fecha); cola vaciada de lo publicado. Fotos: 3 de archivo reutilizadas; Wikimedia y la API de Wikipedia dan 429.
+- Pruebas: test, paginas y difusion 12/12 OK.
+
 ## 2026-12-27 · Revisión completa: animaciones y diseño de noticias (petición del titular, 17:54)
 - Barrido de 33 tipos de página (una de cada familia del sitemap) a 390 px claro/oscuro y 1440 px, y de las 29 vistas de la aplicación: sin desbordes, imágenes rotas ni errores; gestos táctiles sin saltos.
 - Fallos corregidos: en las fichas de Quién es quién el nombre salía repetido (x.full igual a x.name); etiquetas de partido de «Quién lidera cada partido» con texto blanco sobre colores claros (Vox, ERC, Bildu): ahora txtOn.
