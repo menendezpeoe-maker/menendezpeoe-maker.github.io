@@ -1,5 +1,10 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-29 · Propuesta del Rey y fecha de investidura (búsqueda diaria, noticia extremadamente importante) · PUBLICADO
+- nº 5 suma 2 noticias arriba (13 en total): el Rey propone a Feijóo como candidato y Álvarez de Toledo convoca la investidura para el 12 y 13 de enero (Europa Press ×2, elDiario.es, 20minutos; voces de PP, Vox y PSOE); el Supremo rechaza el recurso de Vox y declara válidas las elecciones en Melilla (Europa Press, elDiario.es, 20minutos; voces de Vox y PSOE).
+- Secciones tocadas: app/semana.js (2 noticias, upd y prox = investidura 12 ene), AG en app/mirada.html (consultas con la propuesta; investidura con fecha 12–13 ene y fuente), sello «updated» 29 dic, plan/semana-cola.md (6 temas para el jueves 31).
+- Pruebas: test, paginas y difusion 12/12 OK.
+
 ## 2026-12-28 · La semana nº 5 (28 dic – 3 ene) (tarea programada del lunes) · PUBLICADO ~10:30 (main a7b949b, IndexNow 200 · 383 URL, qa en directo TODO OK)
 - nº 4 entero a SEM.arch (18 noticias); nº 5 abre con 11: consultas del Rey (28–29 dic), pacto PP–Vox alargado, plantón a la Zarzuela y réplica del PSOE, mensaje de Navidad del Rey y reacciones, reparto del dinero de los grupos en la Mesa (vuelve el 7 ene), grupo «Naciones por la Soberanía» en el Senado, PP y presupuesto europeo, archivo de Barrabés (caso Begoña Gómez), Montoro sigue en Tarragona, mensaje de Illa, récord de detenidos por yihadismo. Cada una con dos medios o más.
 - Secciones tocadas: app/semana.js (nº 5, prox = 29 dic), sello «updated» 28 dic; agenda AG sin cambios (las consultas ya tenían fecha); cola vaciada de lo publicado. Fotos: 3 de archivo reutilizadas; Wikimedia y la API de Wikipedia dan 429.
