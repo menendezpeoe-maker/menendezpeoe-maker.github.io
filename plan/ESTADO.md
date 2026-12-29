@@ -1,6 +1,6 @@
 # Estado del plan (lo más reciente arriba)
 
-## 2026-12-29 · Propuesta del Rey y fecha de investidura (búsqueda diaria, noticia extremadamente importante) · PUBLICADO
+## 2026-12-29 · Propuesta del Rey y fecha de investidura (búsqueda diaria, noticia extremadamente importante) · PUBLICADO ~21:25 (main ad4a5e4, IndexNow 200 · 385 URL, qa en directo TODO OK)
 - nº 5 suma 2 noticias arriba (13 en total): el Rey propone a Feijóo como candidato y Álvarez de Toledo convoca la investidura para el 12 y 13 de enero (Europa Press ×2, elDiario.es, 20minutos; voces de PP, Vox y PSOE); el Supremo rechaza el recurso de Vox y declara válidas las elecciones en Melilla (Europa Press, elDiario.es, 20minutos; voces de Vox y PSOE).
 - Secciones tocadas: app/semana.js (2 noticias, upd y prox = investidura 12 ene), AG en app/mirada.html (consultas con la propuesta; investidura con fecha 12–13 ene y fuente), sello «updated» 29 dic, plan/semana-cola.md (6 temas para el jueves 31).
 - Pruebas: test, paginas y difusion 12/12 OK.
