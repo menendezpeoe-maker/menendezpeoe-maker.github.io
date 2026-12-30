@@ -14,6 +14,21 @@ Formato: `- AAAA-MM-DD · titular · fuente 1 (URL) · fuente 2 (URL) · importa
 
 ## Para el próximo bloque (jueves 31 dic)
 
+### Añadido el 30 dic (búsqueda diaria; para el bloque del jueves 31)
+- Alta: el Supremo rechaza investigar a Sánchez por las revelaciones de Puigdemont sobre la amnistía (querella de Manos Limpias): «No bastan conjeturas». Fuentes: elDiario.es 1_13766117, 20minutos 7079187, The Objective 30 dic. Foto: Supremo (archivo) si hay.
+- Alta: el Supremo avala no investigar a Mazón por la dana y archiva la querella contra fiscal y magistrados del TSJCV (Europa Press 20261230144205, The Objective 30 dic). Términos: «no investigado»; reacción PP/PSOE pendiente.
+- Media: la Comunidad de Madrid recurre al TC el decreto-ley estatal de vivienda (Europa Press 20261230142234, The Objective 30 dic).
+- Media: la Audiencia Nacional procesa a un capitán de la Guardia Civil y 28 personas por presunto tráfico de drogas (Europa Press 20261230125803, The Objective). Foto: institución, nunca la persona.
+- Media: Sánchez homenajea a Azaña en Montauban a dos semanas de dejar la Moncloa (Europa Press 20261230122726, elDiario.es 1_13765876, 20minutos 7079068).
+- Media: Armengol pide a la militancia del PSOE movilizarse para las elecciones de mayo (Europa Press 20261230113841, The Objective). Saiz evita decir si optará a dirigir el PSOE (Europa Press 20261230120122, 20minutos 7079130).
+- Media: PP y Vox dan más poder al letrado mayor del Senado en el registro de iniciativas (Europa Press 20261230122446; buscar segunda fuente). Grupos minoritarios contra el recorte del dinero de los grupos (elDiario.es 1_13765096).
+- Media: Feijóo presiona para acelerar el acuerdo y Abascal lo enfría (elDiario.es 1_13765093); PNV: Vox quiere «vender muy caro» su pacto (Europa Press 20261230115357, The Objective). Clavijo: Feijóo aún no ha pedido el apoyo de CC (Europa Press 20261230151629).
+- Media: Elma Saiz (PSOE) ve «falta de liderazgo» de Feijóo por las divergencias con Vox sobre Cuba (Europa Press 20261230100359, The Objective).
+- Baja: Samuel Vázquez (portavoz policial de Vox) mantiene 65 días de suspensión, confirmado por la Justicia (elDiario.es 1_13765582; buscar segunda fuente).
+- Baja: el PSOE pide en Aragón una comisión de investigación sobre renovables y Forestalia (Europa Press 20261230144932).
+- Baja: Montero ve a Moreno «muy cómodo» con Vox (Europa Press 20261230105953, The Objective).
+- Nota: The Objective publica que el Gobierno autorizó exportar 388 drones a Cuba; solo una fuente, no publicar sin confirmación oficial u otro medio.
+
 ### Añadido el 29 dic (búsqueda diaria; para el jueves 31 si se confirma con una segunda fuente)
 - PSOE: Patxi López interrogaría a Feijóo en las sesiones de control (Europa Press 29 dic, solo una fuente).
 - Feijóo hablará con todos los partidos antes de la investidura salvo Bildu; Bildu responde que le «llena de orgullo» (Europa Press y 20minutos 29 dic: se puede publicar).
