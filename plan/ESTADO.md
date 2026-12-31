@@ -1,6 +1,6 @@
 # Estado del plan (lo más reciente arriba)
 
-## 2026-12-31 · Bloque del jueves de La semana nº 5 · PUBLICADO
+## 2026-12-31 · Bloque del jueves de La semana nº 5 · PUBLICADO ~21:35 (main 8c86ef0, IndexNow y qa en directo comprobados)
 - 8 noticias nuevas (21 en total), cada una con dos medios o más: ronda de contactos de Feijóo desde el 7 ene (quién va y quién no), el Supremo inadmite la denuncia contra Sánchez por la amnistía, PP y Vox ante el ataque de EE. UU. a Cuba, el Supremo archiva la querella por no investigar a Mazón, Madrid recurre al TC el decreto ley de vivienda, Armengol moviliza al PSOE para mayo, Sánchez homenajea a Azaña, fin de la misión FINUL en Líbano.
 - Secciones tocadas: app/semana.js (upd 31 dic), sello «updated» 31 dic. Agenda sin cambios (investidura 12–13 ene ya fechada). Cola: lo publicado sale; siguen pendientes los temas con una sola fuente.
 - Pruebas: test, paginas y difusion 12/12 OK.
