@@ -1,5 +1,10 @@
 # Estado del plan (lo más reciente arriba)
 
+## 2026-12-31 · Bloque del jueves de La semana nº 5 · PUBLICADO
+- 8 noticias nuevas (21 en total), cada una con dos medios o más: ronda de contactos de Feijóo desde el 7 ene (quién va y quién no), el Supremo inadmite la denuncia contra Sánchez por la amnistía, PP y Vox ante el ataque de EE. UU. a Cuba, el Supremo archiva la querella por no investigar a Mazón, Madrid recurre al TC el decreto ley de vivienda, Armengol moviliza al PSOE para mayo, Sánchez homenajea a Azaña, fin de la misión FINUL en Líbano.
+- Secciones tocadas: app/semana.js (upd 31 dic), sello «updated» 31 dic. Agenda sin cambios (investidura 12–13 ene ya fechada). Cola: lo publicado sale; siguen pendientes los temas con una sola fuente.
+- Pruebas: test, paginas y difusion 12/12 OK.
+
 ## 2026-12-29 · Propuesta del Rey y fecha de investidura (búsqueda diaria, noticia extremadamente importante) · PUBLICADO ~21:25 (main ad4a5e4, IndexNow 200 · 385 URL, qa en directo TODO OK)
 - nº 5 suma 2 noticias arriba (13 en total): el Rey propone a Feijóo como candidato y Álvarez de Toledo convoca la investidura para el 12 y 13 de enero (Europa Press ×2, elDiario.es, 20minutos; voces de PP, Vox y PSOE); el Supremo rechaza el recurso de Vox y declara válidas las elecciones en Melilla (Europa Press, elDiario.es, 20minutos; voces de Vox y PSOE).
 - Secciones tocadas: app/semana.js (2 noticias, upd y prox = investidura 12 ene), AG en app/mirada.html (consultas con la propuesta; investidura con fecha 12–13 ene y fuente), sello «updated» 29 dic, plan/semana-cola.md (6 temas para el jueves 31).

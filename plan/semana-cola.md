@@ -12,7 +12,9 @@ Formato: `- AAAA-MM-DD · titular · fuente 1 (URL) · fuente 2 (URL) · importa
 - 2026-12-09 · El Supremo rechaza de nuevo investigar al Gobierno por la crisis de Ceuta · elDiario.es (https://www.eldiario.es/politica/supremo-rechaza-nueva-peticion-vox-imputar-sanchez-gobierno-crisis-ceuta_1_13723401.html)
 - 2026-12 · Subida de pensiones contributivas 2027 por decreto del Gobierno en funciones (esperar al BOE)
 
-## Para el próximo bloque (jueves 31 dic)
+## Para el próximo bloque (lunes 4 ene, nº 6)
+
+_Publicado el 31 dic: ronda de Feijóo, Supremo y Sánchez, Cuba, Mazón, Madrid y la vivienda, Armengol, Azaña, FINUL. Lo de abajo que no esté en esa lista sigue pendiente._
 
 ### Añadido el 30 dic (búsqueda diaria; para el bloque del jueves 31)
 - Alta: el Supremo rechaza investigar a Sánchez por las revelaciones de Puigdemont sobre la amnistía (querella de Manos Limpias): «No bastan conjeturas». Fuentes: elDiario.es 1_13766117, 20minutos 7079187, The Objective 30 dic. Foto: Supremo (archivo) si hay.
