@@ -14,6 +14,14 @@ Formato: `- AAAA-MM-DD · titular · fuente 1 (URL) · fuente 2 (URL) · importa
 
 ## Para el próximo bloque (lunes 4 ene, nº 6)
 
+### Añadido el 1 ene (búsqueda diaria; para el nº 6 del lunes 4)
+- Alta: calendario del Congreso hacia la investidura: constitución de grupos y reparto de escaños el 4 ene, ronda de Feijóo el 7 y votación el 13 (Europa Press 20270101122950, 20minutos 7079641). Comprobar si hay segunda votación prevista.
+- Media: cinco presidentes autonómicos del PP y tres del PSOE se suben el sueldo en 2027 (Europa Press 20270101111447; buscar segunda fuente).
+- Media: la UE prohíbe desde el 1 ene importar gas ruso por barco, tercer proveedor de España en 2026 (20minutos 7079624; buscar segunda fuente u oficial UE).
+- Media: mensajes de fin de año de presidentes autonómicos: Moreno omite el pacto con Vox (elDiario.es 1_13768822) y Montero lo llama «vacío e hipócrita» (The Objective); Ayuso celebra la derrota de Sánchez (elDiario.es 1_13768028); Guardiola pide una «segunda transición» (elDiario.es 1_13769242). Agrupar en una sola noticia con voces de varios partidos.
+- Media: Ceuta en los mensajes de Año Nuevo del PP (Europa Press 20270101113937, The Objective) y de Abascal (20minutos 7079674). Usar términos neutros («llegada masiva de migrantes»), no «invasión».
+- Media: la Casa Real felicita el año y apela a la convivencia (Europa Press 20270101131706, The Objective).
+
 _Publicado el 31 dic: ronda de Feijóo, Supremo y Sánchez, Cuba, Mazón, Madrid y la vivienda, Armengol, Azaña, FINUL. Lo de abajo que no esté en esa lista sigue pendiente._
 
 ### Añadido el 30 dic (búsqueda diaria; para el bloque del jueves 31)
