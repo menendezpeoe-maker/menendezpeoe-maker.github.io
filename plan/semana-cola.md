@@ -14,6 +14,15 @@ Formato: `- AAAA-MM-DD · titular · fuente 1 (URL) · fuente 2 (URL) · importa
 
 ## Para el próximo bloque (lunes 4 ene, nº 6)
 
+### Añadido el 2 ene (búsqueda diaria; para el nº 6 del lunes 4)
+- Alta: reacciones españolas a los ataques de EE. UU. e Israel contra Irán: Feijóo pide «contención» y una «negociación real» (Europa Press 20270102120131, 20minutos 7079757); Vox critica la «equidistancia» de Sánchez (Europa Press 20270102153334); Frente Amplio habla de «guerra ilegal» (Europa Press 20270102114044, The Objective); Exteriores: los españoles en la zona están bien (20minutos 7079775). Una sola noticia con voces equilibradas.
+- Alta: recta final de la negociación PP–Vox; Vox pide garantías (Europa Press 20270102092952). El PSOE exige saber qué «ideario ultra» irá al BOE (Europa Press 20270102124351, The Objective).
+- Media: Junts participará «por teléfono» en la ronda de Feijóo (The Objective 2 ene; completar con la noticia de Europa Press del 31 dic, que ya decía que no iría en persona).
+- Media: Montero prefiere una mujer al frente del PSOE y ve a Sánchez «en segundo plano» (The Objective; buscar segunda fuente).
+- Media: primera huelga nacional de repartidores a domicilio (20minutos 7079773; buscar segunda fuente).
+- Media: inversión en vivienda en los presupuestos autonómicos de 2027: lideran Madrid, País Vasco y Galicia (Europa Press 20270102101447; buscar segunda fuente).
+- Baja: Ceuta pide más policías para la Cabalgata tras los incidentes de Nochevieja (The Objective; buscar segunda fuente y usar términos neutros).
+
 ### Añadido el 1 ene (búsqueda diaria; para el nº 6 del lunes 4)
 - Alta: calendario del Congreso hacia la investidura: constitución de grupos y reparto de escaños el 4 ene, ronda de Feijóo el 7 y votación el 13 (Europa Press 20270101122950, 20minutos 7079641). Comprobar si hay segunda votación prevista.
 - Media: cinco presidentes autonómicos del PP y tres del PSOE se suben el sueldo en 2027 (Europa Press 20270101111447; buscar segunda fuente).
